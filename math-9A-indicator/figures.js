@@ -126,7 +126,10 @@ window.FIG = (function () {
     const placed = [];
     const boxOf = (l, d) => {
       const fs = l.fs || 14;
-      const w = Math.max(l.text.length, 1) * fs * 0.62, h = fs;
+
+      let w = 0;
+      for (const ch of l.text) w += (ch.charCodeAt(0) > 0x2000 ? 1 : 0.62) * fs;
+      w = Math.max(w, fs * 0.62); const h = fs;
       const cx = l.x + l.ux * d, cy = l.y + l.uy * d;
       return { x: cx - w / 2, y: cy - h / 2, w, h, cx, cy };
     };
@@ -143,6 +146,7 @@ window.FIG = (function () {
       out += T(box.cx, box.cy + (l.fs || 14) * 0.36, l.text, { fs: l.fs || 14, c: l.c, fw: l.fw });
     });
 
+    placeLabels.boxes = placed;
     placeLabels.bounds = placed.length ? {
       x0: Math.min(...placed.map(b => b.x)), y0: Math.min(...placed.map(b => b.y)),
       x1: Math.max(...placed.map(b => b.x + b.w)), y1: Math.max(...placed.map(b => b.y + b.h)),
@@ -172,7 +176,7 @@ window.FIG = (function () {
     const hasSides = f.shapes.some(s => (s.sides || []).length);
     const capDrop = 24 + (hasSides ? 16 : 0);
     const H = Math.max(...shapes.map(s => s.h)) + PAD * 2 + (f.shapes.some(s => s.caption) ? capDrop + 2 : 0);
-    let x0 = PAD, body = '', labels = [];
+    let x0 = PAD, body = '', labels = [], caps = [];
     shapes.forEach(S => {
       const { sh, pts } = S;
 
@@ -283,10 +287,22 @@ window.FIG = (function () {
 
         labels.push({ x: P[i][0], y: P[i][1], ux: vd[0], uy: vd[1], text: tx(p.label), d0: p.d0 });
       });
-      if (sh.caption) body += T(x0 + S.w / 2, PAD + Math.max(...shapes.map(s => s.h)) + capDrop, tx(sh.caption), { fs: 14, c: '#3b4a5e' });
+      if (sh.caption) caps.push({ x: x0 + S.w / 2, y: PAD + Math.max(...shapes.map(s => s.h)) + capDrop, text: tx(sh.caption) });
       x0 += S.w + gap;
     });
     body += placeLabels(labels);
+
+    const lb = placeLabels.boxes || [];
+    caps.forEach(c => {
+      let w = 0;
+      for (const ch of c.text) w += (ch.charCodeAt(0) > 0x2000 ? 1 : 0.6) * 14;
+      let y = c.y;
+      const box = () => ({ x: c.x - w / 2, y: y - 14 * 0.72, w, h: 14 });
+      const hit = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
+      for (let k = 0; k < 4 && lb.some(q => hit(q, box())); k++) y += 8;
+      body += T(c.x, y, c.text, { fs: 14, c: '#3b4a5e' });
+      if (placeLabels.bounds) placeLabels.bounds.y1 = Math.max(placeLabels.bounds.y1, y + 4);
+    });
     return growToLabels(x0 - gap + PAD, H, body);
   }
 
