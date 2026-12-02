@@ -2,6 +2,10 @@ window.DECK = window.DECK || [];
 (function () {
   const C = '#7c3aed';
 
+  const KAO_LINK = `<a href="https://claude.ai/artifact/4cK7yXypVdYk5joswP5qdW" target="_blank" rel="noopener"`
+    + ` style="display:block;margin-top:8px;padding:10px 14px;border:1.6px solid #2563eb;border-radius:11px;background:#f5f8ff;`
+    + `color:#2563eb;font-size:16px;font-weight:800;text-decoration:none;text-align:center">開啟完整的表：111～115 會考數學各章題數 ↗</a>`;
+
   const RED = '#e11d48', GRN = '#059669', BLU = '#2563eb', VIO = '#7c3aed', AMB = '#d97706';
   const INK = '#172033', GREY = '#8a94a6', LINE = '#dce3ee', XO_BAD = '#f3c4d0', XO_GOOD = '#bfe0d1';
 
@@ -190,7 +194,7 @@ window.DECK = window.DECK || [];
     ch: 2,
     title: '圓形',
     color: C,
-    sections: ['2-1 點、直線與圓之間的位置關係', '2-2 圓心角、圓周角與弧的關係', '附錄本 整章綜合', '作圖 尺規作圖', '段考 第二次（1-4～2-2）'],
+    sections: ['2-1 點、直線與圓之間的位置關係', '2-2 圓心角、圓周角與弧的關係', '附錄本 整章綜合', '作圖 尺規作圖', '段考 第二次（1-4～2-2）', '會考 111～115 各章題數'],
     slides: [
 
       {
@@ -2885,6 +2889,91 @@ window.DECK = window.DECK || [];
           ]);
         },
         caption: '一頁最多四題，投影出去看得清楚；改完卷子照題號挑。'
+      },
+
+      {
+        sec: '會考', secName: '111～115 各章題數',
+        title: '111～115 年會考數學：每一冊考幾題',
+        points: [
+          '五年的會考數學一共 <b>135 題</b>，每年 27 題。',
+          '每一題只算<b>一章</b>：解這一題最關鍵的那一章。',
+          '七年級的兩冊合起來 <b>61 題</b>，八年級 38 題，九年級 36 題。'
+        ],
+        visual: (h) => {
+          const V = [['七上', 26], ['七下', 35], ['八上', 18], ['八下', 20], ['九上', 21], ['九下', 15]];
+          h.innerHTML = `<div style="width:100%;max-width:460px;margin:0 auto;display:flex;flex-direction:column;gap:10px">`
+            + `<div style="font-size:15px;font-weight:800;color:${GREY}">各冊題數（五年合計，共 135 題）</div>`
+            + V.map(([v, n]) => `<div style="display:grid;grid-template-columns:3em 1fr 6.5em;gap:10px;align-items:center">`
+              + `<b style="font-size:18px;color:${v === '九上' ? C : INK}">${v}</b>`
+              + `<i style="display:block;height:22px;border-radius:4px;background:${v === '九上' ? C : '#b8c2d3'};width:${(n / 35 * 100).toFixed(1)}%"></i>`
+              + `<span style="font-size:17px;font-weight:800;color:${INK};white-space:nowrap">${n} 題 <small style="color:${GREY};font-weight:600">${(n / 135 * 100).toFixed(1)}%</small></span></div>`).join('')
+            + KAO_LINK + `</div>`;
+        },
+        caption: '完整的表與逐題分類在右欄最下面的連結裡（要連得上網路）。'
+      },
+
+      {
+        sec: '會考', secName: '111～115 各章題數',
+        title: '題數最多的 20 章',
+        points: [
+          '最多的是<b>七上-2 分數的運算</b>、<b>七下-3 比與比例式</b>，各 12 題。',
+          '五年<b>每一年都有考</b>的章有 13 章（右邊「5／5」）。',
+          '沒列進來的 4 章：七下-6、八上-3 各 3 題，八下-2 1 題，八上-5 0 題。'
+        ],
+        visual: (h) => {
+
+          const T = [[1, '七上-2', '分數的運算', 12, 5], [1, '七下-3', '比與比例式', 12, 5], [3, '七上-1', '整數的運算', 9, 5],
+            [3, '八下-3', '三角形的基本性質', 9, 5], [3, '九上-1', '相似形', 9, 5], [6, '九上-2', '圓', 7, 5],
+            [7, '八上-2', '平方根與畢氏定理', 6, 5], [7, '九下-2', '統計與機率', 6, 5], [9, '七上-3', '一元一次方程式', 5, 4],
+            [9, '七下-1', '二元一次聯立方程式', 5, 4], [9, '七下-2', '直角坐標與二元一次方程式的圖形', 5, 5], [9, '七下-4', '一元一次不等式', 5, 4],
+            [9, '七下-5', '統計', 5, 5], [9, '八上-4', '一元二次方程式', 5, 5], [9, '八下-1', '數列與級數', 5, 4],
+            [9, '八下-4', '平行與四邊形', 5, 4], [9, '九上-3', '幾何與證明', 5, 5], [9, '九下-1', '二次函數', 5, 5],
+            [19, '八上-1', '乘法公式與多項式', 4, 3], [19, '九下-3', '生活中的立體圖形', 4, 4]];
+          h.innerHTML = `<div style="width:100%;max-width:520px;margin:0 auto;display:flex;flex-direction:column;gap:3px">`
+            + `<div style="display:grid;grid-template-columns:2.6em minmax(0,1fr) 5.5em 2.6em 3em;gap:8px;font-size:13px;font-weight:800;color:${GREY};border-bottom:2px solid ${LINE};padding-bottom:3px">`
+            + `<span style="text-align:right">名次</span><span>章</span><span></span><span style="text-align:right">題數</span><span style="text-align:right">年數</span></div>`
+            + T.map(([r, c, nm, n, y]) => {
+              const col = c.startsWith('九上') ? C : INK;
+              return `<div style="display:grid;grid-template-columns:2.6em minmax(0,1fr) 5.5em 2.6em 3em;gap:8px;align-items:center;font-size:14.5px;line-height:1.25;border-bottom:1px solid ${LINE};padding:2px 0">`
+                + `<span style="text-align:right;font-weight:800;color:${GREY}">${r}</span>`
+                + `<span style="color:${col}"><b>${c}</b> ${nm}</span>`
+                + `<i style="display:block;height:11px;border-radius:3px;background:${c.startsWith('九上') ? C : '#b8c2d3'};width:${(n / 12 * 100).toFixed(1)}%"></i>`
+                + `<b style="text-align:right;color:${col}">${n}</b>`
+                + `<span style="text-align:right;color:${GREY}">${y}／5</span></div>`;
+            }).join('')
+            + KAO_LINK + `</div>`;
+        },
+        caption: '「年數」是五年裡有幾年至少考 1 題。'
+      },
+
+      {
+        sec: '會考', secName: '111～115 各章題數',
+        title: '九上這三章，五年每一年都有考',
+        points: [
+          '<b>九上-1 相似形</b> 9 題、<b>九上-2 圓</b> 7 題、<b>九上-3 幾何與證明</b> 5 題。',
+          '三章合起來 <b>21 題</b>，每年 3～5 題。',
+          '一個圓點是一題。'
+        ],
+        visual: (h) => {
+          const Y = ['111', '112', '113', '114', '115'];
+          const R = [['九上-1', '相似形', [2, 2, 1, 2, 2]], ['九上-2', '圓', [2, 1, 1, 1, 2]], ['九上-3', '幾何與證明', [1, 1, 1, 1, 1]]];
+          const g = 'display:grid;grid-template-columns:7.5em repeat(5,minmax(0,1fr)) 3em;gap:0;align-items:center';
+          const dot = `<i style="display:inline-block;width:13px;height:18px;border-radius:50%;background:${C};margin:0 2px"></i>`;
+          const cell = 'text-align:center;padding:8px 2px;border-left:1px dashed ' + LINE;
+          h.innerHTML = `<div style="width:100%;max-width:480px;margin:0 auto;display:flex;flex-direction:column;gap:10px">`
+            + `<div style="border:2px solid ${LINE};border-radius:10px;overflow:hidden">`
+            + `<div style="${g};background:#f4f6fa;font-size:14px;font-weight:800;color:${GREY}"><span style="padding:6px 10px">章</span>`
+            + Y.map(y => `<span style="${cell}">${y}</span>`).join('') + `<span style="${cell}">合計</span></div>`
+            + R.map(([c, nm, a]) => `<div style="${g};border-top:1px solid ${LINE}">`
+              + `<span style="padding:6px 10px;font-size:15px;line-height:1.25;color:${INK}"><b>${c}</b><br><span style="font-size:13px;color:${GREY}">${nm}</span></span>`
+              + a.map(n => `<span style="${cell}">${dot.repeat(n)}</span>`).join('')
+              + `<b style="${cell};font-size:18px;color:${C}">${a.reduce((s, x) => s + x, 0)}</b></div>`).join('')
+            + `<div style="${g};border-top:2px solid ${LINE};background:#f4f6fa;font-weight:800"><span style="padding:6px 10px;font-size:14px;color:${GREY}">九上合計</span>`
+            + [5, 4, 3, 4, 5].map(n => `<span style="${cell};font-size:16px;color:${INK}">${n}</span>`).join('')
+            + `<span style="${cell};font-size:18px;color:${C}">21</span></div>`
+            + `</div>` + KAO_LINK + `</div>`;
+        },
+        caption: '每一題只算一章；一題同時用到兩章時，算在最關鍵的那一章。'
       }
 
     ]
