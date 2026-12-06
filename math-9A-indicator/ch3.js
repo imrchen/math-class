@@ -335,6 +335,105 @@ window.DECK = window.DECK || [];
 
       {
         sec: '3-1', secName: '推理證明',
+        title: '要證兩個角或兩條邊相等：先證全等',
+        points: [
+          '要證明<b>兩個角相等</b>或<b>兩條邊相等</b>，常常會用到三角形的<b>全等</b>。',
+          '五個全等性質：SSS；<span class="k">兩邊一角</span> SAS、RHS；<span class="k">兩角一邊</span> ASA、AAS。',
+          '全等之後：<b>對應邊相等、對應角相等</b>。'
+        ],
+        formula: { label: '三角形的全等性質<span class="pgref">課本 印 135</span>', tex: '\\text{SSS}\\qquad\\text{SAS、RHS}\\qquad\\text{ASA、AAS}' },
+        visual: (h) => {
+          const SH = (T, dx) => T.map(p => [p[0] + dx, p[1]]);
+          const GEN = [[72, 92], [24, 214], [176, 214]], RT = [[38, 92], [38, 214], [180, 214]];
+          const SIDE = (T, i, j, n) => L(T[i], T[j], BLU, 4.4) + TK(T[i], T[j], n, BLU);
+          const ANG = (T, i, n) => Array.from({ length: n }, (_, j) => AN(T[i], T[(i + 1) % 3], T[(i + 2) % 3], 20 + j * 6, AMB, '', { w: 2.6 })).join('');
+
+          const P = [
+            { k: 'SSS', T: GEN, s: [[0, 1, 1], [1, 2, 2], [2, 0, 3]], a: [], t: 'SSS：三組邊相等' },
+            { k: 'SAS', T: GEN, s: [[0, 1, 1], [1, 2, 2]], a: [[1, 1]], t: 'SAS：兩組邊，加上它們的「夾角」' },
+            { k: 'RHS', T: RT, s: [[0, 2, 1], [0, 1, 2]], a: [], ra: true, t: 'RHS：直角三角形，斜邊和一股' },
+            { k: 'ASA', T: GEN, s: [[1, 2, 1]], a: [[1, 1], [2, 2]], t: 'ASA：兩組角，加上它們的「夾邊」' },
+            { k: 'AAS', T: GEN, s: [[1, 2, 1]], a: [[0, 1], [1, 2]], t: 'AAS：兩組角，加上一組「不是夾邊」的邊' },
+            { k: '', T: GEN, s: [[0, 1, 1], [1, 2, 2], [2, 0, 3]], a: [[0, 1], [1, 2], [2, 3]], t: '全等之後：對應邊相等、對應角相等' }
+          ];
+          const chip = (x, w, t, on) => BOX(x, 24, w, 32, { r: 9, fill: on ? 'rgba(37,99,235,.14)' : '#fff', stroke: on ? BLU : LINE, sw: on ? 2.4 : 1.6 })
+            + TX(x + w / 2, 46, t, { anchor: 'middle', fs: 16, c: on ? BLU : GREY });
+          const chips = (k) => TX(49, 16, '三邊', { anchor: 'middle', fs: 12.5, c: GREY })
+            + TX(190, 16, '兩邊一角', { anchor: 'middle', fs: 12.5, c: GREY }) + TX(354, 16, '兩角一邊', { anchor: 'middle', fs: 12.5, c: GREY })
+            + chip(14, 70, 'SSS', k === 'SSS' || k === '') + chip(118, 68, 'SAS', k === 'SAS' || k === '') + chip(194, 68, 'RHS', k === 'RHS' || k === '')
+            + chip(282, 68, 'ASA', k === 'ASA' || k === '') + chip(358, 68, 'AAS', k === 'AAS' || k === '')
+            + SV.seg(102, 22, 102, 58, LINE, 1.6) + SV.seg(270, 22, 270, 58, LINE, 1.6);
+          const tri = (T, p, names) => PG(T) + p.s.map(([i, j, n]) => SIDE(T, i, j, n)).join('') + p.a.map(([i, n]) => ANG(T, i, n)).join('')
+            + (p.ra ? RA(T[1], T[0], T[2], 11, AMB) : '')
+            + NM(T[0], names[0], 0, -8) + NM(T[1], names[1], -10, 18) + NM(T[2], names[2], 10, 18);
+          h.innerHTML = `<div style="width:100%"><div class="fig"></div>
+            <div class="ictrl"><label><span class="ival rv">SSS</span></label>
+              <input type="range" class="rs" min="0" max="5" step="1" value="0"></div></div>`;
+          const draw = () => {
+            const p = P[+h.querySelector('.rs').value];
+            h.querySelector('.rv').textContent = p.k || '全等之後';
+            let s = chips(p.k) + tri(p.T, p, ['A', 'B', 'C']) + tri(SH(p.T, 236), p, ['D', 'E', 'F']);
+            s += TX(220, 156, CG, { anchor: 'middle', fs: 24, c: GRN });
+            s += TX(220, 262, p.t, { anchor: 'middle', fs: 17, c: p.k ? INK : GRN });
+            h.querySelector('.fig').innerHTML = svg('0 0 440 286', s);
+          };
+          h.querySelector('.rs').oninput = draw;
+          draw();
+        },
+        caption: '五個性質分兩組記：<b>兩邊一角</b>（SAS、RHS）、<b>兩角一邊</b>（ASA、AAS）；SAS 的角一定是兩邊的<b>夾角</b>。',
+        example: {
+          q: '\\(AB=DE\\)、\\(\\angle B=\\angle E\\)、\\(BC=EF\\)，\\(\\triangle ABC\\) 和 \\(\\triangle DEF\\) 用哪一個性質全等？',
+          steps: ['兩組邊相等，加上它們的夾角 \\(\\angle B=\\angle E\\)'],
+          ans: 'SAS'
+        }
+      },
+
+      {
+        sec: '3-1', secName: '推理證明',
+        title: '為什麼 AAA 不能證全等',
+        points: [
+          '三個角都相等，兩個三角形的<b>形狀</b>一樣，<b>大小</b>可以不一樣。',
+          '拖滑桿：右邊三個角都不變，邊長一直在變。',
+          '所以 AAA 只能說<b>相似</b>；要全等，至少要有<b>一組邊</b>相等。'
+        ],
+        formula: { label: '三個角相等', tex: '\\text{AAA}\\;\\Rightarrow\\;\\text{相似，不一定全等}' },
+        visual: (h) => {
+          const rad = (d) => d * Math.PI / 180;
+
+          const T = (bx, by, k) => {
+            const bc = 120 * k, ab = bc * Math.sin(rad(50)) / Math.sin(rad(70));
+            return [[bx + ab * Math.cos(rad(60)), by - ab * Math.sin(rad(60))], [bx, by], [bx + bc, by]];
+          };
+          const fmt = (v) => (Math.round(v * 10) / 10).toString();
+          const one = (Tr, len, names) => PG(Tr, { fill: 'rgba(5,150,105,.08)', stroke: INK })
+            + AN(Tr[0], Tr[1], Tr[2], 16, AMB, '70°', { lr: 14 }) + AN(Tr[1], Tr[2], Tr[0], 20, AMB, '60°', { lr: 14 }) + AN(Tr[2], Tr[0], Tr[1], 20, AMB, '50°', { lr: 14 })
+            + NM(Tr[0], names[0], 0, -10) + NM(Tr[1], names[1], -10, 18) + NM(Tr[2], names[2], 10, 18)
+            + TX(f1((Tr[1][0] + Tr[2][0]) / 2), Tr[1][1] + 22, len, { anchor: 'middle', fs: 15, c: BLU });
+          h.innerHTML = `<div style="width:100%"><div class="fig"></div>
+            <div class="ictrl"><label>右邊的 EF ＝ <span class="ival rv">7.8</span></label>
+              <input type="range" class="rs" min="8" max="15" step="1" value="13"></div></div>`;
+          const draw = () => {
+            const k = +h.querySelector('.rs').value / 10;
+            h.querySelector('.rv').textContent = fmt(6 * k);
+            let s = TX(220, 28, '三個角都一樣：70°、60°、50°', { anchor: 'middle', fs: 16, c: AMB });
+            s += one(T(24, 214, 1), '6', ['A', 'B', 'C']) + one(T(246, 214, k), fmt(6 * k), ['D', 'E', 'F']);
+            s += TX(220, 270, k === 1 ? '這次剛好一樣大——但三個角管不住大小' : '形狀一樣、大小不一樣 → 不全等',
+              { anchor: 'middle', fs: 16.5, c: k === 1 ? GREY : RED });
+            h.querySelector('.fig').innerHTML = svg('0 0 440 286', s);
+          };
+          h.querySelector('.rs').oninput = draw;
+          draw();
+        },
+        caption: '三個角相等只保證<b>形狀</b>一樣；AAA 是<b>相似</b>，不是全等。',
+        example: {
+          q: '兩個正三角形，一個邊長 2、一個邊長 5，三個角都是 \\(60^\\circ\\)。它們全等嗎？',
+          steps: ['三個角都相等，但邊長不一樣'],
+          ans: '不全等（AAA 不能證全等）'
+        }
+      },
+
+      {
+        sec: '3-1', secName: '推理證明',
         title: '例 1：要證的角在哪兩個三角形裡，就證那兩個全等',
         points: [
           '已知 \\(AB=AC\\)、\\(AD\\perp BC\\)；求證 \\(\\angle B=\\angle C\\)。',
