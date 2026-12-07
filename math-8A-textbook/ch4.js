@@ -83,51 +83,90 @@ window.DECK = window.DECK || [];
 
       {
         sec: '4-1', secName: '因式分解法解一元二次方程式',
-        title: '請填：這一頁的單一重點（一句話，看得懂就記得住）',
+        title: '巴比倫田地：x(x＋6)＝55',
         points: [
-          '重點一（≤45 字，可用 <b>粗體</b>、<span class="k">關鍵詞</span>、行內數學 \\(a+b\\)）。',
-          '重點二。',
-          '重點三。'
+          '長方形田地面積 \\(55\\)，長比寬多 \\(6\\)。設寬 \\(x\\)，長是 \\(x+6\\)，列式 \\(x(x+6)=55\\)',
+          '展開、移項：\\(x^2+6x-55=0\\)；因式分解：\\((x+11)(x-5)=0\\)。',
+          '\\(x=-11\\) 或 \\(x=5\\)；寬不能是負的，\\(-11\\) 不合，寬是 \\(5\\)。'
         ],
-        formula: { label: '公式標籤', tex: 'a^2+b^2=c^2' },
+        formula: { label: '巴比倫田地<span class="pgref">課本 印 156</span>', tex: 'x(x+6)=55' },
         visual: (h) => {
-          h.innerHTML = svg('0 0 440 280', TX(220, 140, '請畫圖', { fs: 18, c: C, anchor: 'middle' }));
+          const u = 30, W = 11 * u, Hh = 5 * u, x0 = 220 - W / 2, y0 = 50;
+          let s = `<rect x="${x0}" y="${y0}" width="${W}" height="${Hh}" fill="${GRN}" opacity=".14" stroke="${GRN}" stroke-width="2.2"/>`;
+          s += `<line x1="${x0 + 5 * u}" y1="${y0}" x2="${x0 + 5 * u}" y2="${y0 + Hh}" stroke="${GREY}" stroke-width="1.4" stroke-dasharray="5 4"/>`;
+          s += TX(x0 + 2.5 * u, y0 - 10, 'x', { anchor: 'middle', fs: 17, c: BLU });
+          s += TX(x0 + 8 * u, y0 - 10, '6', { anchor: 'middle', fs: 17, c: AMB });
+          s += TX(x0 - 10, y0 + Hh / 2 + 6, 'x', { anchor: 'end', fs: 17, c: BLU });
+          s += TX(220, y0 + Hh / 2 + 9, '面積 55', { anchor: 'middle', fs: 24, c: GRN });
+          s += TX(220, 242, '長 x ＋ 6，寬 x', { anchor: 'middle', fs: 17, c: INK });
+          s += TX(220, 270, 'x ＝ 5：5 × 11 ＝ 55', { anchor: 'middle', fs: 17, c: GRN });
+          h.innerHTML = svg('0 0 440 284', s);
         },
-        caption: '圖下方一行說明。',
+        caption: '解出來有兩個，要回去看題目：邊長一定是正的。',
         example: {
-          q: '請填題目。',
-          steps: ['第一步。', '第二步。'],
-          ans: '答案'
+          q: '解 \\(x(x+6)=55\\)。',
+          steps: ['\\(x^2+6x-55=0\\)', '\\((x+11)(x-5)=0\\)', '\\(x=-11\\) 或 \\(x=5\\)'],
+          ans: '寬 \\(5\\)（\\(-11\\) 不合）'
         }
       },
 
       {
         sec: '4-1', secName: '因式分解法解一元二次方程式',
-        title: '請填：這一頁的單一重點（互動頁）',
+        title: '巴比倫人怎麼解：切一半、補一角',
         points: [
-          '重點一。',
-          '重點二。',
-          '拖滑桿看○○怎麼變。'
+          '把 \\(6x\\) 那條切成兩條 \\(3x\\)，貼在 \\(x^2\\) 的右邊和下面。',
+          '右下角缺一塊 \\(3\\times3=9\\)，補上再扣掉：\\(\\left(x+\\frac{6}{2}\\right)^2-9-55=0\\)',
+          '\\((x+3)^2-64=0\\)，\\(64=8^2\\)，用平方差：\\((x+3+8)(x+3-8)=0\\)'
         ],
-        formula: { label: '公式標籤', tex: 'y=ax' },
+        formula: { label: '補一角<span class="pgref">課本 印 156</span>', tex: '(x+3)^2-64=0' },
         visual: (h) => {
-          h.innerHTML = `<div style="width:100%"><div id="fig"></div>
-            <div class="ictrl"><label>參數 a ＝ <span class="ival" id="av">2</span></label>
-            <input type="range" id="as" min="1" max="6" step="1" value="2"></div></div>`;
+          h.innerHTML = `<div style="width:100%"><div class="fig"></div>
+            <div class="ictrl">
+              <label>步驟 <span class="ival sv">1</span> / 3</label>
+              <input type="range" class="ss" min="1" max="3" step="1" value="1">
+            </div></div>`;
           const draw = () => {
-            const a = +h.querySelector('#as').value;
-            h.querySelector('#av').textContent = a;
-            let s = TX(220, 40, `目前 a = ${a}`, { fs: 18, c: C, anchor: 'middle' });
-            s += BOX(80, 70, 40 * a, 90, { fill: 'rgba(37,99,235,.12)', stroke: C });
-            h.querySelector('#fig').innerHTML = svg('0 0 440 280', s);
+            const st = +h.querySelector('.ss').value, X = 120, d = 36, x0 = 40, y0 = 40;
+            h.querySelector('.sv').textContent = st;
+            const sq = `<rect x="${x0}" y="${y0}" width="${X}" height="${X}" fill="${BLU}" opacity=".16" stroke="${BLU}" stroke-width="2"/>`
+              + TX(x0 + X / 2, y0 + X / 2 + 7, 'x²', { anchor: 'middle', fs: 20, c: BLU })
+              + TX(x0 + X / 2, y0 - 8, 'x', { anchor: 'middle', fs: 15, c: GREY })
+              + TX(x0 - 8, y0 + X / 2 + 5, 'x', { anchor: 'end', fs: 15, c: GREY });
+            const strip = (x, y, w, hh, lab, lx, ly) => `<rect x="${x}" y="${y}" width="${w}" height="${hh}" fill="${AMB}" opacity=".2" stroke="${AMB}" stroke-width="2"/>`
+              + TX(lx, ly, lab, { anchor: 'middle', fs: 15, c: AMB });
+            let s = sq, R = [];
+            if (st === 1) {
+              const sx = x0 + X + 16;
+              s += strip(sx, y0, 2 * d, X, '6x', sx + d, y0 + X / 2 + 5);
+              s += TX(sx + d, y0 - 8, '6', { anchor: 'middle', fs: 15, c: GREY });
+              R = [['x² ＋ 6x ＝ 55', INK, 20], ['正方形加一條長條', GREY, 15]];
+            } else {
+              s += strip(x0 + X, y0, d, X, '3x', x0 + X + d / 2, y0 + X / 2 + 5);
+              s += strip(x0, y0 + X, X, d, '3x', x0 + X / 2, y0 + X + d / 2 + 5);
+              s += TX(x0 + X + d / 2, y0 - 8, '3', { anchor: 'middle', fs: 15, c: GREY });
+              s += TX(x0 - 8, y0 + X + d / 2 + 5, '3', { anchor: 'end', fs: 15, c: GREY });
+              const full = st === 3;
+              s += `<rect x="${x0 + X}" y="${y0 + X}" width="${d}" height="${d}" fill="${full ? GRN : '#fff'}" opacity="${full ? '.3' : '1'}" stroke="${GRN}" stroke-width="2" stroke-dasharray="5 4"/>`;
+              s += TX(x0 + X + d / 2, y0 + X + d / 2 + 6, full ? '9' : '?', { anchor: 'middle', fs: 16, c: GRN });
+              if (full) {
+                s += `<rect x="${x0}" y="${y0}" width="${X + d}" height="${X + d}" fill="none" stroke="${GRN}" stroke-width="3"/>`;
+                s += TX(x0 + (X + d) / 2, y0 + X + d + 24, '邊長 x ＋ 3', { anchor: 'middle', fs: 15, c: GRN });
+                R = [['(x ＋ 3)² − 9 − 55 ＝ 0', INK, 17], ['(x ＋ 3)² − 64 ＝ 0', GRN, 19], ['(x＋3＋8)(x＋3−8) ＝ 0', BLU, 16]];
+              } else {
+                R = [['x² ＋ 3x ＋ 3x ＝ 55', INK, 19], ['6x 切成兩條 3x', AMB, 15], ['右下角缺 3 × 3', GRN, 15]];
+              }
+            }
+            R.forEach(([t, c, fs], i) => { s += TX(330, 86 + i * 40, t, { anchor: 'middle', fs, c }); });
+            h.querySelector('.fig').innerHTML = svg('0 0 440 250', s);
           };
-          h.querySelector('#as').oninput = draw; draw();
+          h.querySelector('.ss').oninput = draw;
+          draw();
         },
-        caption: '互動頁的圖下方說明。',
+        caption: '補上那一角，\\(x^2+6x\\) 就拼成邊長 \\(x+3\\) 的正方形。',
         example: {
-          q: '請填題目。',
-          steps: ['第一步。', '第二步。'],
-          ans: '答案'
+          q: '接著解 \\((x+3+8)(x+3-8)=0\\)。',
+          steps: ['\\((x+11)(x-5)=0\\)', '\\(x=-11\\) 或 \\(x=5\\)'],
+          ans: '\\(x=5\\)（\\(-11\\) 不合），和上一頁一樣'
         }
       },
 
