@@ -118,7 +118,7 @@ window.DECK = window.DECK || [];
           '右下角缺一塊 \\(3\\times3=9\\)，補上再扣掉：\\(\\left(x+\\frac{6}{2}\\right)^2-9-55=0\\)',
           '\\((x+3)^2-64=0\\)，\\(64=8^2\\)，用平方差：\\((x+3+8)(x+3-8)=0\\)'
         ],
-        formula: { label: '補一角<span class="pgref">課本 印 156</span>', tex: '(x+3)^2-64=0' },
+        formula: { label: '補一角<span class="pgref">課本 印 156、173 圖(二)</span>', tex: '(x+3)^2-64=0' },
         visual: (h) => {
           h.innerHTML = `<div style="width:100%"><div class="fig"></div>
             <div class="ictrl">
