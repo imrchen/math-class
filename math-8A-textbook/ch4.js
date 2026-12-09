@@ -74,12 +74,45 @@ window.DECK = window.DECK || [];
     return `<svg viewBox="-8 -8 368.7 198.35" preserveAspectRatio="xMidYMid meet" style="display:block;width:100%;height:100%" font-family="'Noto Sans TC','PingFang TC',sans-serif">${g}</svg>`;
   })();
 
+  const mapCards = (rows) => svg('0 0 440 250', rows.map(([n, q, a, col], i) => {
+    const y = 6 + i * 82;
+    return BOX(20, y, 400, 68, { r: 14, fill: '#fff', stroke: col, sw: 2 }) +
+      `<circle cx="52" cy="${y + 34}" r="16" fill="${col}" opacity=".14"/>` +
+      TX(52, y + 40, n, { anchor: 'middle', fs: 18, c: col }) +
+      TX(80, y + 28, q, { fs: 15.5, c: INK }) +
+      TX(80, y + 52, a, { fs: 14, c: GREY });
+  }).join(''));
+
   window.DECK.push({
     ch: 4,
     title: '一元二次方程式',
     color: C,
     sections: ['4-1 因式分解法解一元二次方程式', '4-2 配方法與一元二次方程式的公式解', '4-3 一元二次方程式的應用', '會考練習 試卷（4-1～4-3）'],
     slides: [
+
+      {
+        sec: '4-1', secName: '因式分解法解一元二次方程式',
+        title: '這一節在做三件事',
+        points: [
+          '<b>是什麼</b>：只有一個未知數 \\(x\\)、最高是 \\(x^2\\) 的<span class="k">方程式</span>。',
+          '<b>解是什麼</b>：代進去能讓等號成立的數，叫做<span class="k">解</span>（也叫根）。',
+          '<b>怎麼解</b>：拆成兩個括號相乘等於 \\(0\\)，再讓其中一個括號等於 \\(0\\)。'
+        ],
+        formula: { label: '這一節的地圖<span class="pgref">課本 印 156–167</span>', tex: 'x^2+5x-14=0\\;\\Rightarrow\\;(x-2)(x+7)=0' },
+        visual: (h) => {
+          h.innerHTML = mapCards([
+            ['1', '什麼是一元二次方程式？', '一個未知數、最高次數是 2、有等號', VIO],
+            ['2', '什麼叫做解？', '代進去，等號兩邊一樣大', BLU],
+            ['3', '怎麼解？', '拆成兩個括號相乘＝0，一個一個讓它等於 0', GRN]
+          ]);
+        },
+        caption: '第 3 章把式子拆成兩個括號就結束了；這一章<b>拆完還要再走一步</b>。',
+        example: {
+          q: '課本溫故啟思：\\(x+5=0\\)，\\(x=\\)？',
+          steps: ['兩邊同減 \\(5\\)'],
+          ans: '\\(x=-5\\)'
+        }
+      },
 
       {
         sec: '4-1', secName: '因式分解法解一元二次方程式',
