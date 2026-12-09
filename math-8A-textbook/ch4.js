@@ -171,6 +171,165 @@ window.DECK = window.DECK || [];
       },
 
       {
+        sec: '4-1', secName: '因式分解法解一元二次方程式',
+        title: '對答案｜課堂評量 ①（選擇 1～10）',
+        points: [
+          '<b>先對答案，再檢討。</b>這一頁只給答案，不給過程。',
+          '交換改：按右上角 <b>🔍 放大</b> 投成整頁（那一層字最大），老師唸題號，學生照著改同學的卷子。',
+          '改完再往後翻——後面每一頁是<b>逐題詳解</b>，點題號就展開。'
+        ],
+        visual: (h) => {
+          if (typeof PRACTICE === 'undefined') {
+            h.innerHTML = '<div>對答案（需 practice.js）</div>'; return;
+          }
+          PRACTICE.answerKey(h, '4-1', [
+            { label: '選擇 1～10（印 31–32）', cols: 4, items: [
+              ['1', '評選1'], ['2', '評選2'], ['3', '評選3'], ['4', '評選4'], ['5', '評選5'], ['6', '評選6'], ['7', '評選7'], ['8', '評選8'], ['9', '評選9'], ['10', '評選10']
+            ] }
+          ]);
+        },
+        caption: '只到「答」這一層——為什麼錯，留到後面的詳解頁再講。'
+      },
+      {
+        sec: '4-1', secName: '因式分解法解一元二次方程式',
+        title: '對答案｜課堂評量 ②（填充、計算）',
+        points: [
+          '<b>先對答案，再檢討。</b>這一頁只給答案，不給過程。',
+          '交換改：按右上角 <b>🔍 放大</b> 投成整頁（那一層字最大），老師唸題號，學生照著改同學的卷子。',
+          '改完再往後翻——後面每一頁是<b>逐題詳解</b>，點題號就展開。'
+        ],
+        visual: (h) => {
+          if (typeof PRACTICE === 'undefined') {
+            h.innerHTML = '<div>對答案（需 practice.js）</div>'; return;
+          }
+          PRACTICE.answerKey(h, '4-1', [
+            { label: '填充（印 32）', cols: 2, items: [
+              ['填 1(1)(2)', '評填1 ①'], ['填 1(3)(4)', '評填1 ②'], ['填 1(5)(6)', '評填1 ③'],
+              ['填 1(7)', '評填1 ④'], ['填 1(8)', '評填1 ⑤'], ['填 2', '評填2'], ['填 3', '評填3']
+            ] },
+            { label: '計算（印 33）', cols: 2, items: [
+              ['計 1', '評計1'], ['計 2(1)', '評計2 ①'], ['計 2(2)', '評計2 ②']
+            ] }
+          ]);
+        },
+        caption: '只到「答」這一層——為什麼錯，留到後面的詳解頁再講。'
+      },
+      {
+        sec: '4-1', secName: '因式分解法解一元二次方程式',
+        title: '檢討｜課堂評量 ①（選擇 1～4）',
+        points: [
+          '這是<b>課堂評量卷</b>：改完卷子就用這裡逐題檢討。',
+          '題號跟紙本一樣（選 / 填 / 計），老師唸題號、學生翻卷子。',
+          '點題號看<b>逐行詳解</b>，行間留白可以直接用畫筆補寫。'
+        ],
+        formula: { label: '這一節在檢討', tex: 'AB=0\\;\\Rightarrow\\;A=0\\ \\text{或}\\ B=0' },
+        visual: (h) => {
+          if (typeof PRACTICE === 'undefined') {
+            h.innerHTML = '<div>檢討題目列表（需 practice.js）</div>'; return;
+          }
+          PRACTICE.page(h, '4-1', [
+            { src: '試卷・課堂評量', page: '印 31', sub: '選擇 1～4', tags: ['評選1', '評選2', '評選3', '評選4'] }
+          ]);
+        },
+        caption: '一頁最多四題，投影出去看得清楚；改完卷子照題號挑。'
+      },
+      {
+        sec: '4-1', secName: '因式分解法解一元二次方程式',
+        title: '檢討｜課堂評量 ②（選擇 5～7）',
+        points: [
+          '這是<b>課堂評量卷</b>：改完卷子就用這裡逐題檢討。',
+          '題號跟紙本一樣（選 / 填 / 計），老師唸題號、學生翻卷子。',
+          '點題號看<b>逐行詳解</b>，行間留白可以直接用畫筆補寫。'
+        ],
+        formula: { label: '這一節在檢討', tex: 'AB=0\\;\\Rightarrow\\;A=0\\ \\text{或}\\ B=0' },
+        visual: (h) => {
+          if (typeof PRACTICE === 'undefined') {
+            h.innerHTML = '<div>檢討題目列表（需 practice.js）</div>'; return;
+          }
+          PRACTICE.page(h, '4-1', [
+            { src: '試卷・課堂評量', page: '印 31', sub: '選擇 5～7', tags: ['評選5', '評選6', '評選7'] }
+          ]);
+        },
+        caption: '一頁最多四題，投影出去看得清楚；改完卷子照題號挑。'
+      },
+      {
+        sec: '4-1', secName: '因式分解法解一元二次方程式',
+        title: '檢討｜課堂評量 ③（選擇 8～10）',
+        points: [
+          '這是<b>課堂評量卷</b>：改完卷子就用這裡逐題檢討。',
+          '題號跟紙本一樣（選 / 填 / 計），老師唸題號、學生翻卷子。',
+          '點題號看<b>逐行詳解</b>，行間留白可以直接用畫筆補寫。'
+        ],
+        formula: { label: '這一節在檢討', tex: 'AB=0\\;\\Rightarrow\\;A=0\\ \\text{或}\\ B=0' },
+        visual: (h) => {
+          if (typeof PRACTICE === 'undefined') {
+            h.innerHTML = '<div>檢討題目列表（需 practice.js）</div>'; return;
+          }
+          PRACTICE.page(h, '4-1', [
+            { src: '試卷・課堂評量', page: '印 32', sub: '選擇 8～10', tags: ['評選8', '評選9', '評選10'] }
+          ]);
+        },
+        caption: '一頁最多四題，投影出去看得清楚；改完卷子照題號挑。'
+      },
+      {
+        sec: '4-1', secName: '因式分解法解一元二次方程式',
+        title: '檢討｜課堂評量 ④（填充 1）',
+        points: [
+          '這是<b>課堂評量卷</b>：改完卷子就用這裡逐題檢討。',
+          '題號跟紙本一樣（選 / 填 / 計），老師唸題號、學生翻卷子。',
+          '點題號看<b>逐行詳解</b>，行間留白可以直接用畫筆補寫。'
+        ],
+        formula: { label: '這一節在檢討', tex: 'AB=0\\;\\Rightarrow\\;A=0\\ \\text{或}\\ B=0' },
+        visual: (h) => {
+          if (typeof PRACTICE === 'undefined') {
+            h.innerHTML = '<div>檢討題目列表（需 practice.js）</div>'; return;
+          }
+          PRACTICE.page(h, '4-1', [
+            { src: '試卷・課堂評量', page: '印 32', sub: '填充 1（八小題）', tags: ['評填1'] }
+          ]);
+        },
+        caption: '一頁最多四題，投影出去看得清楚；改完卷子照題號挑。'
+      },
+      {
+        sec: '4-1', secName: '因式分解法解一元二次方程式',
+        title: '檢討｜課堂評量 ⑤（填充 2、3）',
+        points: [
+          '這是<b>課堂評量卷</b>：改完卷子就用這裡逐題檢討。',
+          '題號跟紙本一樣（選 / 填 / 計），老師唸題號、學生翻卷子。',
+          '點題號看<b>逐行詳解</b>，行間留白可以直接用畫筆補寫。'
+        ],
+        formula: { label: '這一節在檢討', tex: 'AB=0\\;\\Rightarrow\\;A=0\\ \\text{或}\\ B=0' },
+        visual: (h) => {
+          if (typeof PRACTICE === 'undefined') {
+            h.innerHTML = '<div>檢討題目列表（需 practice.js）</div>'; return;
+          }
+          PRACTICE.page(h, '4-1', [
+            { src: '試卷・課堂評量', page: '印 32', sub: '填充 2、3', tags: ['評填2', '評填3'] }
+          ]);
+        },
+        caption: '一頁最多四題，投影出去看得清楚；改完卷子照題號挑。'
+      },
+      {
+        sec: '4-1', secName: '因式分解法解一元二次方程式',
+        title: '檢討｜課堂評量 ⑥（計算 1、2）',
+        points: [
+          '這是<b>課堂評量卷</b>：改完卷子就用這裡逐題檢討。',
+          '題號跟紙本一樣（選 / 填 / 計），老師唸題號、學生翻卷子。',
+          '點題號看<b>逐行詳解</b>，行間留白可以直接用畫筆補寫。'
+        ],
+        formula: { label: '這一節在檢討', tex: 'AB=0\\;\\Rightarrow\\;A=0\\ \\text{或}\\ B=0' },
+        visual: (h) => {
+          if (typeof PRACTICE === 'undefined') {
+            h.innerHTML = '<div>檢討題目列表（需 practice.js）</div>'; return;
+          }
+          PRACTICE.page(h, '4-1', [
+            { src: '試卷・課堂評量', page: '印 33', sub: '計算 1、2', tags: ['評計1', '評計2'] }
+          ]);
+        },
+        caption: '一頁最多四題，投影出去看得清楚；改完卷子照題號挑。'
+      },
+
+      {
         sec: '4-2', secName: '配方法與一元二次方程式的公式解',
         title: '請填：這一頁的單一重點（一句話，看得懂就記得住）',
         points: [
