@@ -488,7 +488,7 @@ window.DECK = window.DECK || [];
         example: {
           q: '\\((x-3)(x+6)=0\\)',
           steps: ['\\(x-3=0\\) 或 \\(x+6=0\\)'],
-          ans: '\\(x=3\\) 或 \\(x=-6\\)'
+          ans: '\\(x=3\\) 和 \\(x=-6\\)'
         }
       },
 
@@ -555,7 +555,7 @@ window.DECK = window.DECK || [];
         example: {
           q: '\\(x(x-3)=10\\)，可以寫 \\(x=10\\) 或 \\(x-3=10\\) 嗎？',
           steps: ['不行，右邊不是 \\(0\\)', '\\(x^2-3x-10=0\\Rightarrow(x-5)(x+2)=0\\)'],
-          ans: '\\(x=5\\) 或 \\(x=-2\\)'
+          ans: '\\(x=5\\) 和 \\(x=-2\\)'
         }
       },
 
@@ -602,7 +602,7 @@ window.DECK = window.DECK || [];
         example: {
           q: '\\(x^2+4x=0\\)',
           steps: ['\\(x(x+4)=0\\)', '\\(x=0\\) 或 \\(x+4=0\\)'],
-          ans: '\\(x=0\\) 或 \\(x=-4\\)'
+          ans: '\\(x=0\\) 和 \\(x=-4\\)'
         }
       },
 
@@ -626,7 +626,7 @@ window.DECK = window.DECK || [];
         example: {
           q: '\\(x^2=6x\\)，可以兩邊同除 \\(x\\) 嗎？',
           steps: ['不行，\\(x\\) 可能是 \\(0\\)', '\\(x^2-6x=0\\Rightarrow x(x-6)=0\\)'],
-          ans: '\\(x=0\\) 或 \\(x=6\\)'
+          ans: '\\(x=0\\) 和 \\(x=6\\)'
         }
       },
 
@@ -689,7 +689,7 @@ window.DECK = window.DECK || [];
         example: {
           q: '\\(8x^2-50=0\\)',
           steps: ['\\(2(4x^2-25)=0\\)', '\\((2x+5)(2x-5)=0\\)'],
-          ans: '\\(x=-\\frac52\\) 或 \\(x=\\frac52\\)'
+          ans: '\\(x=-\\frac52\\) 和 \\(x=\\frac52\\)'
         }
       },
 
@@ -801,7 +801,7 @@ window.DECK = window.DECK || [];
         example: {
           q: '\\(5x^2+7x=6\\)',
           steps: ['移項：\\(5x^2+7x-6=0\\)', '\\((5x-3)(x+2)=0\\)'],
-          ans: '\\(x=\\frac35\\) 或 \\(x=-2\\)'
+          ans: '\\(x=\\frac35\\) 和 \\(x=-2\\)'
         }
       },
 
@@ -901,7 +901,7 @@ window.DECK = window.DECK || [];
         example: {
           q: '\\(4(2+x)=x(x-3)\\)',
           steps: ['展開：\\(8+4x=x^2-3x\\)', '移項：\\(0=x^2-7x-8=(x+1)(x-8)\\)'],
-          ans: '\\(x=-1\\) 或 \\(x=8\\)'
+          ans: '\\(x=-1\\) 和 \\(x=8\\)'
         }
       },
 
@@ -958,7 +958,7 @@ window.DECK = window.DECK || [];
         example: {
           q: '\\(\\frac{x^2-4}{2}=\\frac{x(x+2)}{3}\\)',
           steps: ['同乘 \\(6\\)：\\(3(x^2-4)=2x(x+2)\\)', '整理：\\(x^2-4x-12=0\\)'],
-          ans: '\\(x=6\\) 或 \\(x=-2\\)'
+          ans: '\\(x=6\\) 和 \\(x=-2\\)'
         }
       },
 
@@ -1060,7 +1060,7 @@ window.DECK = window.DECK || [];
         example: {
           q: '下課前一分鐘：\\(x^2=5x\\)',
           steps: ['移項：\\(x^2-5x=0\\)', '\\(x(x-5)=0\\)'],
-          ans: '\\(x=0\\) 或 \\(x=5\\)'
+          ans: '\\(x=0\\) 和 \\(x=5\\)'
         }
       },
 
@@ -1235,8 +1235,8 @@ window.DECK = window.DECK || [];
             let ans, why, col = GRN;
             if (k < 0) { ans = '無解'; why = '正數、負數的平方都是正的，0² ＝ 0'; col = RED; }
             else if (k === 0) { ans = 'x ＝ 0（只有一個）'; why = '只有 0 的平方是 0'; }
-            else if (sq) { ans = `x ＝ ${r} 或 x ＝ −${r}`; why = `${r}² ＝ ${k}，(−${r})² ＝ ${k}`; }
-            else { ans = `x ＝ ${RT(k)} 或 x ＝ −${RT(k)}`; why = '開不盡，就留著根號'; }
+            else if (sq) { ans = `x ＝ ${r} 和 x ＝ −${r}`; why = `${r}² ＝ ${k}，(−${r})² ＝ ${k}`; }
+            else { ans = `x ＝ ${RT(k)} 和 x ＝ −${RT(k)}`; why = '開不盡，就留著根號'; }
             s += TX(220, 90, ans, { anchor: 'middle', fs: 22, c: col });
             s += TX(220, 122, why, { anchor: 'middle', fs: 14.5, c: GREY });
             const X = (t) => 220 + t * 30, Y = 186;
@@ -1298,7 +1298,7 @@ window.DECK = window.DECK || [];
         example: {
           q: '\\((x-1)^2=9\\)',
           steps: ['\\(x-1=\\pm3\\)', '\\(x=1\\pm3\\)'],
-          ans: '\\(x=4\\) 或 \\(x=-2\\)'
+          ans: '\\(x=4\\) 和 \\(x=-2\\)'
         }
       },
 
@@ -1351,7 +1351,7 @@ window.DECK = window.DECK || [];
         example: {
           q: '\\(3(x+2)^2=27\\)',
           steps: ['同除 \\(3\\)：\\((x+2)^2=9\\)', '\\(x+2=\\pm3\\)'],
-          ans: '\\(x=1\\) 或 \\(x=-5\\)'
+          ans: '\\(x=1\\) 和 \\(x=-5\\)'
         }
       },
 
@@ -1558,7 +1558,7 @@ window.DECK = window.DECK || [];
         example: {
           q: '\\(x^2+3x+2=0\\) 用公式解',
           steps: ['\\(a=1,\\ b=3,\\ c=2\\)', '\\(b^2-4ac=9-8=1\\)，\\(x=\\frac{-3\\pm1}{2}\\)'],
-          ans: '\\(x=-1\\) 或 \\(x=-2\\)'
+          ans: '\\(x=-1\\) 和 \\(x=-2\\)'
         }
       },
 
@@ -1605,7 +1605,7 @@ window.DECK = window.DECK || [];
         example: {
           q: '\\(x^2-6x+5=0\\) 兩種方法都試',
           steps: ['分解：\\((x-1)(x-5)=0\\)', '公式：\\(x=\\frac{6\\pm4}{2}\\)'],
-          ans: '\\(x=1\\) 或 \\(x=5\\)'
+          ans: '\\(x=1\\) 和 \\(x=5\\)'
         }
       },
 
@@ -1689,7 +1689,7 @@ window.DECK = window.DECK || [];
         ],
         formula: { label: '負的就停<span class="pgref">課本 印 180、181 例 8</span>', tex: 'b^2-4ac\\lt 0\\;\\Rightarrow\\;\\text{無解}' },
         visual: (h) => {
-          const ANS = { '-3': 'x ＝ 1 或 x ＝ −3', '-2': `x ＝ −1 ± ${RT(3)}`, '-1': `x ＝ −1 ± ${RT(2)}`, '0': 'x ＝ 0 或 x ＝ −2', '1': 'x ＝ −1（只有一個）' };
+          const ANS = { '-3': 'x ＝ 1 和 x ＝ −3', '-2': `x ＝ −1 ± ${RT(3)}`, '-1': `x ＝ −1 ± ${RT(2)}`, '0': 'x ＝ 0 和 x ＝ −2', '1': 'x ＝ −1（只有一個）' };
           h.innerHTML = `<div style="width:100%"><div class="fig"></div>
             <div class="ictrl">
               <label>常數項 c ＝ <span class="ival cv">−3</span></label>
