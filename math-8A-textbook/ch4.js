@@ -83,6 +83,38 @@ window.DECK = window.DECK || [];
       TX(80, y + 52, a, { fs: 14, c: GREY });
   }).join(''));
 
+  function drillList(items, keys) {
+    const row = (it, i) => `<div style="display:flex;gap:12px;align-items:baseline;padding:8px 4px;border-bottom:1px dashed #cbd5e1">
+        <span style="flex:0 0 1.6em;text-align:right;font-size:22px;font-weight:900;color:${C}">${it[0]}</span>
+        <span style="flex:1;min-width:0;font-size:21px;color:${INK}">${it[1]}${keys ? `<div style="color:${GRN};font-weight:800;margin-top:4px">${keys[i]}</div>` : ''}</span></div>`;
+    return `<div style="width:99.5%;margin:0 auto">
+      <div style="border:1.5px solid ${LINE};border-radius:12px;background:#fff;padding:6px 16px">${items.map(row).join('')}</div></div>`;
+  }
+  function workCards(cards) {
+    const card = ([n, q, steps, ans]) => `<div style="flex:1;min-width:0;border:1.5px solid ${LINE};border-radius:12px;background:#fff;padding:10px 14px">
+        <div style="font-size:19px;color:${INK};padding-bottom:6px;border-bottom:1px dashed #cbd5e1"><b style="color:${C};margin-right:6px">${n}</b>${q}</div>
+        ${steps.map((s) => `<div style="font-size:19px;color:${INK};padding:7px 0 9px">${s}</div>`).join('')}
+        <div style="font-size:19px;color:${GRN};font-weight:800;padding-top:4px">${ans}</div></div>`;
+    return `<div style="width:640px;max-width:100%;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:stretch">${cards.map(card).join('')}</div>`;
+  }
+
+  const DRILL42 = [
+    ['①', '\\(x^2+8x+\\square=(x+\\triangle)^2\\)'],
+    ['②', '\\(x^2-\\dfrac{1}{4}x+\\square=(x-\\triangle)^2\\)'],
+    ['③', '解 \\(x^2+2x-1599=0\\)'],
+    ['④', '解 \\(x^2-10x+8=0\\)'],
+    ['⑤', '解 \\(x^2-7x+4=0\\)'],
+    ['⑥', '一元二次方程式 \\(x^2-8x=48\\) 可表示為 \\((x-a)^2=48+b\\)，其中 \\(a\\)、\\(b\\) 為整數，求 \\(a+b\\)。（106 會考）']
+  ];
+  const DRILL42_KEY = [
+    '\\(\\square=16\\)，\\(\\triangle=4\\)',
+    '\\(\\square=\\dfrac{1}{64}\\)，\\(\\triangle=\\dfrac{1}{8}\\)',
+    '\\(x=39\\) 和 \\(x=-41\\)',
+    '\\(x=5\\pm\\sqrt{17}\\)',
+    '\\(x=\\dfrac{7\\pm\\sqrt{33}}{2}\\)',
+    '\\(a+b=20\\)'
+  ];
+
   window.DECK.push({
     ch: 4,
     title: '一元二次方程式',
@@ -140,66 +172,6 @@ window.DECK = window.DECK || [];
           q: '解 \\(x(x+6)=55\\)。',
           steps: ['\\(x^2+6x-55=0\\)', '\\((x+11)(x-5)=0\\)', '\\(x=-11\\) 或 \\(x=5\\)'],
           ans: '寬 \\(5\\)（\\(-11\\) 不合）'
-        }
-      },
-
-      {
-        sec: '4-1', secName: '因式分解法解一元二次方程式',
-        title: '巴比倫人怎麼解：切一半、補一角',
-        points: [
-          '把 \\(6x\\) 那條切成兩條 \\(3x\\)，貼在 \\(x^2\\) 的右邊和下面。',
-          '右下角缺一塊 \\(3\\times3=9\\)，補上再扣掉：\\(\\left(x+\\frac{6}{2}\\right)^2-9-55=0\\)',
-          '\\((x+3)^2-64=0\\)，\\(64=8^2\\)，用平方差：\\((x+3+8)(x+3-8)=0\\)'
-        ],
-        formula: { label: '補一角<span class="pgref">課本 印 156、173 圖(二)</span>', tex: '(x+3)^2-64=0' },
-        visual: (h) => {
-          h.innerHTML = `<div style="width:100%"><div class="fig"></div>
-            <div class="ictrl">
-              <label>步驟 <span class="ival sv">1</span> / 3</label>
-              <input type="range" class="ss" min="1" max="3" step="1" value="1">
-            </div></div>`;
-          const draw = () => {
-            const st = +h.querySelector('.ss').value, X = 120, d = 36, x0 = 40, y0 = 40;
-            h.querySelector('.sv').textContent = st;
-            const sq = `<rect x="${x0}" y="${y0}" width="${X}" height="${X}" fill="${BLU}" opacity=".16" stroke="${BLU}" stroke-width="2"/>`
-              + TX(x0 + X / 2, y0 + X / 2 + 7, 'x²', { anchor: 'middle', fs: 20, c: BLU })
-              + TX(x0 + X / 2, y0 - 8, 'x', { anchor: 'middle', fs: 15, c: GREY })
-              + TX(x0 - 8, y0 + X / 2 + 5, 'x', { anchor: 'end', fs: 15, c: GREY });
-            const strip = (x, y, w, hh, lab, lx, ly) => `<rect x="${x}" y="${y}" width="${w}" height="${hh}" fill="${AMB}" opacity=".2" stroke="${AMB}" stroke-width="2"/>`
-              + TX(lx, ly, lab, { anchor: 'middle', fs: 15, c: AMB });
-            let s = sq, R = [];
-            if (st === 1) {
-              const sx = x0 + X + 16;
-              s += strip(sx, y0, 2 * d, X, '6x', sx + d, y0 + X / 2 + 5);
-              s += TX(sx + d, y0 - 8, '6', { anchor: 'middle', fs: 15, c: GREY });
-              R = [['x² ＋ 6x ＝ 55', INK, 20], ['正方形加一條長條', GREY, 15]];
-            } else {
-              s += strip(x0 + X, y0, d, X, '3x', x0 + X + d / 2, y0 + X / 2 + 5);
-              s += strip(x0, y0 + X, X, d, '3x', x0 + X / 2, y0 + X + d / 2 + 5);
-              s += TX(x0 + X + d / 2, y0 - 8, '3', { anchor: 'middle', fs: 15, c: GREY });
-              s += TX(x0 - 8, y0 + X + d / 2 + 5, '3', { anchor: 'end', fs: 15, c: GREY });
-              const full = st === 3;
-              s += `<rect x="${x0 + X}" y="${y0 + X}" width="${d}" height="${d}" fill="${full ? GRN : '#fff'}" opacity="${full ? '.3' : '1'}" stroke="${GRN}" stroke-width="2" stroke-dasharray="5 4"/>`;
-              s += TX(x0 + X + d / 2, y0 + X + d / 2 + 6, full ? '9' : '?', { anchor: 'middle', fs: 16, c: GRN });
-              if (full) {
-                s += `<rect x="${x0}" y="${y0}" width="${X + d}" height="${X + d}" fill="none" stroke="${GRN}" stroke-width="3"/>`;
-                s += TX(x0 + (X + d) / 2, y0 + X + d + 24, '邊長 x ＋ 3', { anchor: 'middle', fs: 15, c: GRN });
-                R = [['(x ＋ 3)² − 9 − 55 ＝ 0', INK, 17], ['(x ＋ 3)² − 64 ＝ 0', GRN, 19], ['(x＋3＋8)(x＋3−8) ＝ 0', BLU, 16]];
-              } else {
-                R = [['x² ＋ 3x ＋ 3x ＝ 55', INK, 19], ['6x 切成兩條 3x', AMB, 15], ['右下角缺 3 × 3', GRN, 15]];
-              }
-            }
-            R.forEach(([t, c, fs], i) => { s += TX(330, 86 + i * 40, t, { anchor: 'middle', fs, c }); });
-            h.querySelector('.fig').innerHTML = svg('0 0 440 250', s);
-          };
-          h.querySelector('.ss').oninput = draw;
-          draw();
-        },
-        caption: '補上那一角，\\(x^2+6x\\) 就拼成邊長 \\(x+3\\) 的正方形。',
-        example: {
-          q: '接著解 \\((x+3+8)(x+3-8)=0\\)。',
-          steps: ['\\((x+11)(x-5)=0\\)', '\\(x=-11\\) 或 \\(x=5\\)'],
-          ans: '\\(x=5\\)（\\(-11\\) 不合），和上一頁一樣'
         }
       },
 
@@ -364,52 +336,223 @@ window.DECK = window.DECK || [];
 
       {
         sec: '4-2', secName: '配方法與一元二次方程式的公式解',
-        title: '請填：這一頁的單一重點（一句話，看得懂就記得住）',
+        title: '巴比倫人怎麼解：切一半、補一角',
         points: [
-          '重點一（≤45 字，可用 <b>粗體</b>、<span class="k">關鍵詞</span>、行內數學 \\(a+b\\)）。',
-          '重點二。',
-          '重點三。'
+          '把 \\(6x\\) 那條切成兩條 \\(3x\\)，貼在 \\(x^2\\) 的右邊和下面。',
+          '右下角缺一塊 \\(3\\times3=9\\)，補上再扣掉：\\(\\left(x+\\frac{6}{2}\\right)^2-9-55=0\\)',
+          '\\((x+3)^2-64=0\\)，\\(64=8^2\\)，用平方差：\\((x+3+8)(x+3-8)=0\\)'
         ],
-        formula: { label: '公式標籤', tex: 'a^2+b^2=c^2' },
+        formula: { label: '補一角<span class="pgref">課本 印 156、173 圖(二)</span>', tex: '(x+3)^2-64=0' },
         visual: (h) => {
-          h.innerHTML = svg('0 0 440 280', TX(220, 140, '請畫圖', { fs: 18, c: C, anchor: 'middle' }));
+          h.innerHTML = `<div style="width:100%"><div class="fig"></div>
+            <div class="ictrl">
+              <label>步驟 <span class="ival sv">1</span> / 3</label>
+              <input type="range" class="ss" min="1" max="3" step="1" value="1">
+            </div></div>`;
+          const draw = () => {
+            const st = +h.querySelector('.ss').value, X = 120, d = 36, x0 = 40, y0 = 40;
+            h.querySelector('.sv').textContent = st;
+            const sq = `<rect x="${x0}" y="${y0}" width="${X}" height="${X}" fill="${BLU}" opacity=".16" stroke="${BLU}" stroke-width="2"/>`
+              + TX(x0 + X / 2, y0 + X / 2 + 7, 'x²', { anchor: 'middle', fs: 20, c: BLU })
+              + TX(x0 + X / 2, y0 - 8, 'x', { anchor: 'middle', fs: 15, c: GREY })
+              + TX(x0 - 8, y0 + X / 2 + 5, 'x', { anchor: 'end', fs: 15, c: GREY });
+            const strip = (x, y, w, hh, lab, lx, ly) => `<rect x="${x}" y="${y}" width="${w}" height="${hh}" fill="${AMB}" opacity=".2" stroke="${AMB}" stroke-width="2"/>`
+              + TX(lx, ly, lab, { anchor: 'middle', fs: 15, c: AMB });
+            let s = sq, R = [];
+            if (st === 1) {
+              const sx = x0 + X + 16;
+              s += strip(sx, y0, 2 * d, X, '6x', sx + d, y0 + X / 2 + 5);
+              s += TX(sx + d, y0 - 8, '6', { anchor: 'middle', fs: 15, c: GREY });
+              R = [['x² ＋ 6x ＝ 55', INK, 20], ['正方形加一條長條', GREY, 15]];
+            } else {
+              s += strip(x0 + X, y0, d, X, '3x', x0 + X + d / 2, y0 + X / 2 + 5);
+              s += strip(x0, y0 + X, X, d, '3x', x0 + X / 2, y0 + X + d / 2 + 5);
+              s += TX(x0 + X + d / 2, y0 - 8, '3', { anchor: 'middle', fs: 15, c: GREY });
+              s += TX(x0 - 8, y0 + X + d / 2 + 5, '3', { anchor: 'end', fs: 15, c: GREY });
+              const full = st === 3;
+              s += `<rect x="${x0 + X}" y="${y0 + X}" width="${d}" height="${d}" fill="${full ? GRN : '#fff'}" opacity="${full ? '.3' : '1'}" stroke="${GRN}" stroke-width="2" stroke-dasharray="5 4"/>`;
+              s += TX(x0 + X + d / 2, y0 + X + d / 2 + 6, full ? '9' : '?', { anchor: 'middle', fs: 16, c: GRN });
+              if (full) {
+                s += `<rect x="${x0}" y="${y0}" width="${X + d}" height="${X + d}" fill="none" stroke="${GRN}" stroke-width="3"/>`;
+                s += TX(x0 + (X + d) / 2, y0 + X + d + 24, '邊長 x ＋ 3', { anchor: 'middle', fs: 15, c: GRN });
+                R = [['(x ＋ 3)² − 9 − 55 ＝ 0', INK, 17], ['(x ＋ 3)² − 64 ＝ 0', GRN, 19], ['(x＋3＋8)(x＋3−8) ＝ 0', BLU, 16]];
+              } else {
+                R = [['x² ＋ 3x ＋ 3x ＝ 55', INK, 19], ['6x 切成兩條 3x', AMB, 15], ['右下角缺 3 × 3', GRN, 15]];
+              }
+            }
+            R.forEach(([t, c, fs], i) => { s += TX(330, 86 + i * 40, t, { anchor: 'middle', fs, c }); });
+            h.querySelector('.fig').innerHTML = svg('0 0 440 250', s);
+          };
+          h.querySelector('.ss').oninput = draw;
+          draw();
         },
-        caption: '圖下方一行說明。',
+        caption: '補上那一角，\\(x^2+6x\\) 就拼成邊長 \\(x+3\\) 的正方形。',
         example: {
-          q: '請填題目。',
-          steps: ['第一步。', '第二步。'],
-          ans: '答案'
+          q: '接著解 \\((x+3+8)(x+3-8)=0\\)。',
+          steps: ['\\((x+11)(x-5)=0\\)', '\\(x=-11\\) 或 \\(x=5\\)'],
+          ans: '\\(x=5\\)（\\(-11\\) 不合），和 4-1 巴比倫田地一樣'
         }
       },
 
       {
         sec: '4-2', secName: '配方法與一元二次方程式的公式解',
-        title: '請填：這一頁的單一重點（互動頁）',
+        title: 'x² ＋ mx：m 砍一半，平方補上去',
         points: [
-          '重點一。',
-          '重點二。',
-          '拖滑桿看○○怎麼變。'
+          '\\(x^2+mx\\) 加上 \\(\\left(\\frac{m}{2}\\right)^2\\)，可配成完全平方式 \\(\\left(x+\\frac{m}{2}\\right)^2\\)。',
+          '\\(x^2-mx\\) 加上 \\(\\left(\\frac{m}{2}\\right)^2\\)，可配成完全平方式 \\(\\left(x-\\frac{m}{2}\\right)^2\\)。',
+          '當 \\(x^2\\) 項係數為 \\(1\\) 時，只要加上 <b>\\(x\\) 項係數一半的平方</b>，就配成一個完全平方式。'
         ],
-        formula: { label: '公式標籤', tex: 'y=ax' },
+        formula: { label: '配成完全平方式<span class="pgref">課本 印 174</span>', tex: 'x^2+mx+\\left(\\frac{m}{2}\\right)^2=\\left(x+\\frac{m}{2}\\right)^2' },
         visual: (h) => {
-          h.innerHTML = `<div style="width:100%"><div id="fig"></div>
-            <div class="ictrl"><label>參數 a ＝ <span class="ival" id="av">2</span></label>
-            <input type="range" id="as" min="1" max="6" step="1" value="2"></div></div>`;
+          h.innerHTML = `<div style="width:100%"><div class="fig"></div>
+            <div class="ictrl">
+              <label>x 項係數 m ＝ <span class="ival mv">6</span></label>
+              <input type="range" class="ms" min="1" max="10" step="1" value="6">
+            </div></div>`;
           const draw = () => {
-            const a = +h.querySelector('#as').value;
-            h.querySelector('#av').textContent = a;
-            let s = TX(220, 40, `目前 a = ${a}`, { fs: 18, c: C, anchor: 'middle' });
-            s += BOX(80, 70, 40 * a, 90, { fill: 'rgba(37,99,235,.12)', stroke: C });
-            h.querySelector('#fig').innerHTML = svg('0 0 440 280', s);
+            const m = +h.querySelector('.ms').value, X = 120, d = m * 6, x0 = 34, y0 = 34;
+            h.querySelector('.mv').textContent = m;
+            const half = m % 2 ? `${m}/2` : `${m / 2}`, sq = m % 2 ? `${m * m}/4` : `${m * m / 4}`;
+            const hp = m % 2 ? `(${half})` : half;
+            let s = `<rect x="${x0}" y="${y0}" width="${X}" height="${X}" fill="${BLU}" opacity=".16" stroke="${BLU}" stroke-width="2"/>`
+              + TX(x0 + X / 2, y0 + X / 2 + 7, 'x²', { anchor: 'middle', fs: 20, c: BLU })
+              + TX(x0 + X / 2, y0 - 8, 'x', { anchor: 'middle', fs: 15, c: GREY })
+              + TX(x0 - 8, y0 + X / 2 + 5, 'x', { anchor: 'end', fs: 15, c: GREY });
+            s += `<rect x="${x0 + X}" y="${y0}" width="${d}" height="${X}" fill="${AMB}" opacity=".2" stroke="${AMB}" stroke-width="2"/>`;
+            s += `<rect x="${x0}" y="${y0 + X}" width="${X}" height="${d}" fill="${AMB}" opacity=".2" stroke="${AMB}" stroke-width="2"/>`;
+            s += `<rect x="${x0 + X}" y="${y0 + X}" width="${d}" height="${d}" fill="${GRN}" opacity=".3" stroke="${GRN}" stroke-width="2" stroke-dasharray="5 4"/>`;
+            s += TX(x0 + X + d / 2, y0 - 8, half, { anchor: 'middle', fs: 15, c: AMB });
+            s += TX(x0 - 8, y0 + X + d / 2 + 5, half, { anchor: 'end', fs: 15, c: AMB });
+            s += `<rect x="${x0}" y="${y0}" width="${X + d}" height="${X + d}" fill="none" stroke="${GRN}" stroke-width="3"/>`;
+            s += TX(x0 + (X + d) / 2, y0 + X + d + 22, `邊長 x ＋ ${half}`, { anchor: 'middle', fs: 15, c: GRN });
+            const R = [[`m ＝ ${m}，一半是 ${half}`, AMB, 17], [`補一角：${hp}² ＝ ${sq}`, GRN, 17],
+              [`x² ＋ ${m}x ＋ ${sq}`, INK, 19], [`＝ (x ＋ ${half})²`, GRN, 20]];
+            R.forEach(([t, c, fs], i) => { s += TX(335, 70 + i * 40, t, { anchor: 'middle', fs, c }); });
+            h.querySelector('.fig').innerHTML = svg('0 0 440 250', s);
           };
-          h.querySelector('#as').oninput = draw; draw();
+          h.querySelector('.ms').oninput = draw;
+          draw();
         },
-        caption: '互動頁的圖下方說明。',
+        caption: '\\(mx\\) 切成兩條 \\(\\frac{m}{2}x\\) 貼兩邊，缺的那一角就是 \\(\\left(\\frac{m}{2}\\right)^2\\)。',
         example: {
-          q: '請填題目。',
-          steps: ['第一步。', '第二步。'],
-          ans: '答案'
+          q: '\\(x^2+\\frac{1}{5}x+\\square=(x+\\triangle)^2\\)',
+          steps: ['\\(\\frac{1}{5}\\) 的一半是 \\(\\frac{1}{10}\\)', '\\(\\square=\\left(\\frac{1}{10}\\right)^2=\\frac{1}{100}\\)'],
+          ans: '\\(\\square=\\frac{1}{100}\\)，\\(\\triangle=\\frac{1}{10}\\)'
         }
+      },
+
+      {
+        sec: '4-2', secName: '配方法與一元二次方程式的公式解',
+        title: '這就是配方法',
+        points: [
+          '常數項移到右邊：\\(x^2+6x=55\\)。',
+          '兩邊同加 \\(\\left(\\frac{6}{2}\\right)^2=9\\)，左邊配成 \\((x+3)^2\\)，再開平方。',
+          '像這樣把一邊配成完全平方式再開平方求解，這種方法叫做<span class="k">配方法</span>。'
+        ],
+        formula: { label: '配方法<span class="pgref">課本 印 175</span>', tex: '(x+3)^2=64\\;\\Rightarrow\\;x+3=\\pm 8' },
+        visual: (h) => {
+          h.innerHTML = `<div style="width:100%"><div class="fig"></div>
+            <div class="ictrl">
+              <label>步驟 <span class="ival sv">1</span> / 5</label>
+              <input type="range" class="ss" min="1" max="5" step="1" value="1">
+            </div></div>`;
+          const L = [
+            ['x² ＋ 6x − 55 ＝ 0', '巴比倫田地'],
+            ['x² ＋ 6x ＝ 55', '常數項移到右邊'],
+            ['x² ＋ 6x ＋ 9 ＝ 55 ＋ 9', '兩邊同加 (6/2)² ＝ 9'],
+            ['(x ＋ 3)² ＝ 64', '左邊收成平方'],
+            ['x ＋ 3 ＝ 8 或 x ＋ 3 ＝ −8', '開平方，正負都要']
+          ];
+          const draw = () => {
+            const st = +h.querySelector('.ss').value;
+            h.querySelector('.sv').textContent = st;
+            let s = '';
+            L.slice(0, st).forEach(([eq, note], i) => {
+              const y = 34 + i * 42, last = i === st - 1;
+              s += TX(150, y, note, { anchor: 'end', fs: 14, c: last ? AMB : GREY, fw: 700 });
+              s += TX(166, y, eq, { fs: 19, c: last ? INK : GREY });
+            });
+            if (st === 5) s += TX(220, 244, 'x ＝ 5 和 x ＝ −11', { anchor: 'middle', fs: 21, c: GRN });
+            h.querySelector('.fig').innerHTML = svg('0 0 440 250', s);
+          };
+          h.querySelector('.ss').oninput = draw;
+          draw();
+        },
+        caption: '補上的 \\(9\\) 就是巴比倫人缺的那一角，<b>兩邊都要加</b>。',
+        example: {
+          q: '用配方法解 \\(x^2+4x-5=0\\)。',
+          steps: ['\\(x^2+4x=5\\)', '兩邊同加 \\(\\left(\\frac{4}{2}\\right)^2=4\\)：\\((x+2)^2=9\\)', '\\(x+2=3\\) 或 \\(x+2=-3\\)'],
+          ans: '\\(x=1\\) 和 \\(x=-5\\)'
+        }
+      },
+
+      {
+        sec: '4-2', secName: '配方法與一元二次方程式的公式解',
+        title: '練習｜配方與配方法',
+        points: [
+          '①② 填出 \\(\\square\\) 和 \\(\\triangle\\)；③④⑤ 用配方法解，寫在紙上。',
+          '按右上角 <b>🔍 放大</b> 投成整頁。'
+        ],
+        visual: (h) => { h.innerHTML = drillList(DRILL42); },
+        caption: '共 6 題。'
+      },
+      {
+        sec: '4-2', secName: '配方法與一元二次方程式的公式解',
+        title: '對答案｜練習（配方與配方法）',
+        points: [
+          '交換改：照題號改同學的紙。',
+          '答案不一樣的，往後翻看詳解。'
+        ],
+        visual: (h) => { h.innerHTML = drillList(DRILL42, DRILL42_KEY); },
+        caption: '③ 的兩個解前後對調也對。'
+      },
+      {
+        sec: '4-2', secName: '配方法與一元二次方程式的公式解',
+        title: '詳解｜練習 ①②',
+        points: ['\\(x\\) 項係數砍一半是 \\(\\triangle\\)，再平方是 \\(\\square\\)。', '② 是減號，括號裡也是減號。'],
+        visual: (h) => {
+          h.innerHTML = workCards([
+            ['①', '\\(x^2+8x+\\square=(x+\\triangle)^2\\)',
+              ['\\(8\\) 的一半是 \\(4\\)', '\\(4^2=16\\)', '\\(x^2+8x+16=(x+4)^2\\)'],
+              '\\(\\square=16\\)，\\(\\triangle=4\\)'],
+            ['②', '\\(x^2-\\dfrac{1}{4}x+\\square=(x-\\triangle)^2\\)',
+              ['\\(\\dfrac{1}{4}\\) 的一半是 \\(\\dfrac{1}{8}\\)', '\\(\\left(\\dfrac{1}{8}\\right)^2=\\dfrac{1}{64}\\)', '\\(x^2-\\dfrac{1}{4}x+\\dfrac{1}{64}=\\left(x-\\dfrac{1}{8}\\right)^2\\)'],
+              '\\(\\square=\\dfrac{1}{64}\\)，\\(\\triangle=\\dfrac{1}{8}\\)']
+          ]);
+        },
+        caption: '一半的一半要小心：\\(\\dfrac{1}{4}\\div 2=\\dfrac{1}{8}\\)。'
+      },
+      {
+        sec: '4-2', secName: '配方法與一元二次方程式的公式解',
+        title: '詳解｜練習 ③④',
+        points: ['常數項先移到右邊，再兩邊同加。', '開平方，正負都要。'],
+        visual: (h) => {
+          h.innerHTML = workCards([
+            ['③', '\\(x^2+2x-1599=0\\)',
+              ['\\(x^2+2x=1599\\)', '兩邊同加 \\(\\left(\\dfrac{2}{2}\\right)^2=1\\)', '\\((x+1)^2=1600\\)', '\\(x+1=40\\) 或 \\(x+1=-40\\)'],
+              '\\(x=39\\) 和 \\(x=-41\\)'],
+            ['④', '\\(x^2-10x+8=0\\)',
+              ['\\(x^2-10x=-8\\)', '兩邊同加 \\(\\left(\\dfrac{10}{2}\\right)^2=25\\)', '\\((x-5)^2=17\\)', '\\(x-5=\\pm\\sqrt{17}\\)'],
+              '\\(x=5\\pm\\sqrt{17}\\)']
+          ]);
+        },
+        caption: '\\(1600=40^2\\)；\\(17\\) 不是完全平方數，答案留根號。'
+      },
+      {
+        sec: '4-2', secName: '配方法與一元二次方程式的公式解',
+        title: '詳解｜練習 ⑤⑥',
+        points: ['⑤ 的 \\(7\\) 砍一半是 \\(\\dfrac{7}{2}\\)，照樣平方再加。', '⑥ 配方後，對照 \\((x-a)^2=48+b\\) 找 \\(a\\)、\\(b\\)。'],
+        visual: (h) => {
+          h.innerHTML = workCards([
+            ['⑤', '\\(x^2-7x+4=0\\)',
+              ['\\(x^2-7x=-4\\)', '兩邊同加 \\(\\left(\\dfrac{7}{2}\\right)^2=\\dfrac{49}{4}\\)', '\\(\\left(x-\\dfrac{7}{2}\\right)^2=\\dfrac{33}{4}\\)', '\\(x-\\dfrac{7}{2}=\\pm\\dfrac{\\sqrt{33}}{2}\\)'],
+              '\\(x=\\dfrac{7\\pm\\sqrt{33}}{2}\\)'],
+            ['⑥', '\\(x^2-8x=48\\)',
+              ['兩邊同加 \\(\\left(\\dfrac{8}{2}\\right)^2=16\\)', '\\(x^2-8x+16=48+16\\)', '\\((x-4)^2=48+16\\)', '\\(a=4\\)，\\(b=16\\)'],
+              '\\(a+b=20\\)']
+          ]);
+        },
+        caption: '⑤ 右邊 \\(-4+\\dfrac{49}{4}=\\dfrac{-16+49}{4}=\\dfrac{33}{4}\\)。'
       },
 
       {
