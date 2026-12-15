@@ -171,6 +171,42 @@ window.DECK = window.DECK || [];
   const CG = '<tspan font-family="Cambria Math, STIX Two Math, Times New Roman, serif" font-size="1.5em">≅</tspan>';
   const PRAC = (h) => { if (typeof PRACTICE === 'undefined') { h.innerHTML = '<div>練習題目列表（需 practice.js）</div>'; return false; } return true; };
 
+  const FRC = (n, d) => `<span style="display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.15;font-size:.9em;margin:0 .12em"><span>${n}</span><span style="border-top:1.6px solid currentColor;padding:0 .18em">${d}</span></span>`;
+  const FILLREV = (h, body, tips) => {
+    const N = tips.length - 1;
+    const open = new Set();
+    let cur = 0, fs = 24;
+    h.innerHTML = `<div style="width:100%"><div class="fr-body"></div>
+      <div class="ictrl"><div class="step-txt fr-txt" style="font-size:16px;max-width:440px"></div>
+        <label>答案 <span class="ival frv">0</span> / ${N}　<span class="step-hint">→ 拖滑桿，或點空格</span></label>
+        <input type="range" class="fr-r" min="0" max="${N}" step="1" value="0"></div></div>`;
+    const sl = h.querySelector('.fr-r');
+    const level = () => { const v = Math.round(+sl.value); return v >= 0 ? Math.min(v, N) : 0; };
+    const draw = () => {
+      const i = level();
+      const shown = (n) => n <= i || open.has(n);
+      const B = (n, ans, w) => `<span data-fr="${n}" style="display:inline-block;min-width:${w || 2.2}em;text-align:center;border-bottom:2px solid ${INK};margin:0 .25em;padding:0 .2em;line-height:1.5;cursor:pointer;color:${shown(n) ? GRN : 'transparent'};${n === cur && shown(n) ? 'background:rgba(5,150,105,.14);border-radius:6px 6px 0 0;' : ''}">${ans}</span>`;
+      h.querySelector('.fr-body').innerHTML = `<div class="fr-box" style="border:1.8px solid ${LINE};border-radius:14px;background:#fff;padding:16px 22px;font-size:${fs}px;font-weight:700;color:${INK};line-height:2.3;text-align:left;white-space:nowrap;overflow:hidden">${body(B)}</div>`;
+
+      const box = h.querySelector('.fr-box');
+      if (box && box.clientWidth) while (fs > 16 && box.scrollWidth > box.clientWidth + 1) { fs -= 1; box.style.fontSize = fs + 'px'; }
+      let k = 0; for (let n = 1; n <= N; n++) if (shown(n)) k++;
+      h.querySelector('.frv').textContent = k;
+      h.querySelector('.fr-txt').innerHTML = tips[cur] || tips[0];
+    };
+    sl.oninput = () => { open.clear(); cur = level(); draw(); };
+    h.querySelector('.fr-body').onclick = (e) => {
+      const b = e.target && e.target.closest ? e.target.closest('[data-fr]') : null;
+      if (!b) return;
+      const n = +b.dataset.fr;
+      if (n <= level()) cur = n;
+      else if (open.has(n)) { open.delete(n); cur = 0; }
+      else { open.add(n); cur = n; }
+      draw();
+    };
+    draw();
+  };
+
   window.DECK.push({
     ch: 3,
     title: '推理證明與三角形的心',
@@ -1027,6 +1063,102 @@ window.DECK = window.DECK || [];
           ]);
         },
         caption: '只到「答」這一層——<b>為什麼錯，回前面的自我評量頁點題號看詳解</b>。'
+      },
+
+      {
+        sec: '3-1', secName: '推理證明',
+        title: '練習卷 48：平方、倒數，比大小',
+        points: [
+          '在空格填入「＞」、「＝」或「＜」。',
+          '先看 a、b 是<b>正數</b>還是<b>負數</b>，四小題不一樣。',
+          '拿不準就代數字：正數試 3、2，負數試 −3、−2。'
+        ],
+        formula: { label: '比大小<span class="pgref">練習卷 第 48 題</span>', tex: 'a^2\\quad\\square\\quad b^2,\\qquad \\frac{1}{a}\\quad\\square\\quad\\frac{1}{b}' },
+        visual: (h) => {
+          const R = (no, cond, l, b, r) => `<div style="display:flex;align-items:center;gap:.6em"><span style="flex:0 0 auto;color:${GREY}">(${no})</span><span style="flex:1">${cond}</span><span style="flex:0 0 auto">則 ${l}${b}${r}</span></div>`;
+          FILLREV(h, (B) =>
+            R(1, 'a、b 是正數，a ＞ b，', 'a²', B(1, '＞'), 'b²') +
+            R(2, 'a、b 是負數，a ＜ b，', 'a²', B(2, '＞'), 'b²') +
+            R(3, 'a、b 是正數，a ＞ b，', FRC(1, 'a'), B(3, '＜'), FRC(1, 'b')) +
+            R(4, 'a、b 是負數，a ＜ b，', FRC(1, 'a'), B(4, '＞'), FRC(1, 'b')), [
+            '先自己填四格，再對答案：拖滑桿一格一格對，或點空格只看那一格。',
+            '(1) 代 3、2：3² ＝ 9，2² ＝ 4，9 ＞ 4。',
+            '(2) 代 −3、−2：(−3)² ＝ 9，(−2)² ＝ 4，9 ＞ 4。離 0 越遠，平方越大。',
+            `(3) 代 3、2：${FRC(1, 3)} ＜ ${FRC(1, 2)}。分母越大，倒數越小。`,
+            `(4) 代 −3、−2：−${FRC(1, 3)} ＞ −${FRC(1, 2)}，在數線上 −${FRC(1, 3)} 比較靠右。`
+          ]);
+        },
+        caption: '對錯的那一格，代兩個數字再算一次。'
+      },
+
+      {
+        sec: '3-1', secName: '推理證明',
+        title: '練習卷 49：a² − b² 是正數還是負數',
+        points: [
+          '已知 a、b 是負數，而且 |a| ＞ |b|。',
+          '問：a² − b² 是正數還是負數？',
+          '先寫出 a²、b² 和絕對值的關係。'
+        ],
+        formula: { label: '平方與絕對值<span class="pgref">練習卷 第 49 題</span>', tex: 'a^2=|a|^2' },
+        visual: (h) => {
+          FILLREV(h, (B) =>
+            `<div>∵ a² ＝ |a|²，b² ＝ |b|²，又 |a| ＞ |b|，</div>` +
+            `<div>∴ a²${B(1, '＞')}b²，即 a² − b² 是${B(2, '正')}數。</div>`, [
+            '先自己填兩格，再對答案：拖滑桿一格一格對，或點空格只看那一格。',
+            '絕對值大的那個，平方也大。',
+            '大的減小的，是正數。代 a ＝ −3、b ＝ −2：9 − 4 ＝ 5。'
+          ]);
+        },
+        caption: '平方的大小看絕對值，不看正負號。'
+      },
+
+      {
+        sec: '3-1', secName: '推理證明',
+        title: '練習卷 50：a、b 是正數，a ＜ b，證 a² ＜ b²',
+        points: [
+          '已知 a、b 是正數，a ＜ b。',
+          '求證：a² ＜ b²。',
+          '把 a² − b² 寫成兩個括號相乘，再看每個括號的正負。'
+        ],
+        formula: { label: '相乘的正負<span class="pgref">練習卷 第 50 題</span>', tex: '\\text{正}\\times\\text{正}=\\text{正},\\quad\\text{正}\\times\\text{負}=\\text{負}' },
+        visual: (h) => {
+          FILLREV(h, (B) =>
+            `<div>∵ a² − b² ＝ (a ＋ b)(${B(1, 'a − b', 3.4)})，</div>` +
+            `<div>已知 a ＜ b　∴ a − b 是${B(2, '負')}數，</div>` +
+            `<div>又 a ＋ b 是${B(3, '正')}數，</div>` +
+            `<div>故 a² − b²${B(4, '＜')}0，即 a² ＜ b²。</div>`, [
+            '先自己填四格，再對答案：拖滑桿一格一格對，或點空格只看那一格。',
+            '平方差公式：a² − b² ＝ (a ＋ b)(a − b)。',
+            '小的減大的，是負數。',
+            '兩個正數相加，還是正數。',
+            '正 × 負 ＝ 負，所以 a² − b² ＜ 0。代 a ＝ 2、b ＝ 3：4 − 9 ＝ −5。'
+          ]);
+        },
+        caption: '最後一句要回到求證：a² ＜ b²。'
+      },
+
+      {
+        sec: '3-1', secName: '推理證明',
+        title: '練習卷 51：a、b 是負數，a ＞ b，證 a² ＜ b²',
+        points: [
+          '已知 a、b 是負數，a ＞ b。',
+          '求證：a² ＜ b²。',
+          '和第 50 題同一個方法，這次 a、b 是負數。'
+        ],
+        formula: { label: '相乘的正負<span class="pgref">練習卷 第 51 題</span>', tex: '\\text{負}\\times\\text{正}=\\text{負}' },
+        visual: (h) => {
+          FILLREV(h, (B) =>
+            `<div>∵ a² − b² ＝ (a ＋ b)(a − b)，</div>` +
+            `<div>已知 a ＞ b　∴ a − b 是${B(1, '正')}數，</div>` +
+            `<div>又 a ＋ b 是${B(2, '負')}數，</div>` +
+            `<div>故 a² − b²${B(3, '＜')}0，即 a² ＜ b²。</div>`, [
+            '先自己填三格，再對答案：拖滑桿一格一格對，或點空格只看那一格。',
+            '大的減小的，是正數。',
+            '兩個負數相加，還是負數。',
+            '負 × 正 ＝ 負，所以 a² − b² ＜ 0。代 a ＝ −2、b ＝ −3：4 − 9 ＝ −5。'
+          ]);
+        },
+        caption: '最後一句要回到求證：a² ＜ b²。'
       },
 
       {
