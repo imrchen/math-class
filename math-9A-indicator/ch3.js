@@ -246,6 +246,10 @@ window.DECK = window.DECK || [];
 
   const RULER = `<span style="color:${CPL}">【直尺】</span>`, COMPASS = `<span style="color:${CPA}">【圓規】</span>`;
 
+  const GGB_LINK = `<a href="https://www.geogebra.org/m/ykvd5aph" target="_blank" rel="noopener"`
+    + ` style="display:block;margin-top:8px;padding:10px 14px;border:1.6px solid ${BLU};border-radius:11px;background:#f5f8ff;`
+    + `color:${BLU};font-size:16px;font-weight:800;text-decoration:none;text-align:center">開啟 GeoGebra：三角形的心 ↗</a>`;
+
   window.DECK.push({
     ch: 3,
     title: '推理證明與三角形的心',
@@ -1881,6 +1885,7 @@ window.DECK = window.DECK || [];
                     ['② 再用它的性質', '外頂內邊、重心 2：1、面積公式', BLU]
                   ], ['外接圓、內切圓搞混時，回到「外頂內邊」']) }
           ], { acc: false });
+          if (h.insertAdjacentHTML) h.insertAdjacentHTML('beforeend', GGB_LINK);
         },
         caption: '三心混在一起時，<b>只答名稱不算會</b>——要說得出「畫哪三條線」。'
       },
