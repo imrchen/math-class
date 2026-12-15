@@ -447,6 +447,95 @@ window.DECK = window.DECK || [];
 
       {
         sec: '4-1', secName: '因式分解法解一元二次方程式',
+        title: '「x ＝ 2 是解」：把 2 放進 x 的位置',
+        points: [
+          '題目說「\\(x=2\\) 是解」，意思是：<b>把 \\(2\\) 放進 \\(x\\) 的位置，等號會成立</b>。',
+          '方程式裡有一格不知道，就用這句話把它找出來。',
+          '先寫出「把 \\(2\\) 放進 \\(x\\)」那一行，再開始算。'
+        ],
+        formula: { label: '是解，就代進去<span class="pgref">課本 印 157</span>', tex: '2^2-5\\times2+\\square=0' },
+        visual: (h) => {
+          const B2 = `<tspan fill="${BLU}">2</tspan>`;
+          SV.stepper(h, '0 0 440 272', [
+            {
+              t: '題目：x ＝ 2 是解，□ 是多少？', d: k =>
+                TX(220, 38, 'x² − 5x ＋ □ ＝ 0', { anchor: 'middle', fs: 24, c: INK }) +
+                TX(220, 70, 'x ＝ 2 是解', { anchor: 'middle', fs: 17, c: BLU })
+            },
+            {
+              t: '把 2 放進 x 的位置（兩個 x 都要換）', d: k =>
+                TX(220, 116, `${B2}² − 5 × ${B2} ＋ □ ＝ 0`, { anchor: 'middle', fs: 21, c: INK, op: k })
+            },
+            {
+              t: '先把算得出來的算完', d: k =>
+                TX(220, 150, '4 − 10 ＋ □ ＝ 0', { anchor: 'middle', fs: 19, c: INK, op: k }) +
+                TX(220, 180, '−6 ＋ □ ＝ 0', { anchor: 'middle', fs: 19, c: INK, op: k })
+            },
+            {
+              t: '□ 要補多少，左邊才會是 0？', d: k =>
+                BOX(150, 196, 140, 36, { r: 10, fill: 'rgba(5,150,105,.10)', stroke: GRN, sw: 2, op: k }) +
+                TX(220, 221, '□ ＝ 6', { anchor: 'middle', fs: 20, c: GRN, op: k })
+            },
+            {
+              t: '代回去檢查', d: k =>
+                TX(220, 260, '4 − 10 ＋ 6 ＝ 0　✓', { anchor: 'middle', fs: 17, c: GRN, op: k })
+            }
+          ]);
+        },
+        caption: '課本常把 □ 寫成 \\(a\\)、\\(k\\)、\\(m\\)，做法一樣——下一頁換成字母。',
+        example: {
+          q: '\\(x=1\\) 是 \\(x^2-4x+\\square=0\\) 的解，\\(\\square\\) 是多少？',
+          steps: ['把 \\(1\\) 放進 \\(x\\)：\\(1^2-4\\times1+\\square=0\\)', '\\(-3+\\square=0\\)'],
+          ans: '\\(\\square=3\\)'
+        }
+      },
+
+      {
+        sec: '4-1', secName: '因式分解法解一元二次方程式',
+        title: '把 □ 換成字母：句子拆成三個動作',
+        points: [
+          '「\\(x=2\\) 為 \\(x^2+ax-6=0\\) 的一個解」：<b>拿 \\(2\\)、放進 \\(x\\)、解出 \\(a\\)</b>。',
+          '\\(2\\) 放進 \\(x\\)，<b>不是放進 \\(a\\)</b>；\\(a\\) 就是上一頁的 □。',
+          '「一個解」「一根」「有一解」說的都是同一件事。'
+        ],
+        formula: { label: '把句子變成算式<span class="pgref">課本 印 157</span>', tex: '2^2+a\\times2-6=0' },
+        visual: (h) => {
+          const B2 = `<tspan fill="${BLU}">2</tspan>`;
+          const row = (y, say, act, k) =>
+            BOX(18, y, 168, 38, { r: 10, fill: '#fff', stroke: VIO, sw: 1.8, op: k }) +
+            TX(102, y + 25, say, { anchor: 'middle', fs: 15, c: VIO, op: k }) +
+            TX(204, y + 25, '→', { anchor: 'middle', fs: 18, c: GREY, op: k }) +
+            TX(224, y + 25, act, { fs: 16, c: INK, op: k });
+          SV.stepper(h, '0 0 440 266', [
+            {
+              t: '讀題目', d: k =>
+                TX(220, 30, 'x ＝ 2 為 x² ＋ ax − 6 ＝ 0 的一個解，求 a', { anchor: 'middle', fs: 16, c: INK })
+            },
+            {
+              t: '「x ＝ 2」：拿 2', d: k => row(48, '「x ＝ 2」', '拿 2', k)
+            },
+            {
+              t: '「為……的一個解」：放進 x，等號要成立', d: k =>
+                row(96, '「為……的一個解」', '放進 x，等號成立', k) +
+                TX(220, 208, `${B2}² ＋ a × ${B2} − 6 ＝ 0`, { anchor: 'middle', fs: 19, c: INK, op: k })
+            },
+            {
+              t: '「求 a」：剩下 a 不知道，解它', d: k =>
+                row(144, '「求 a」', '剩下 a，解它', k) +
+                TX(220, 246, '4 ＋ 2a − 6 ＝ 0　→　2a ＝ 2　→　a ＝ 1', { anchor: 'middle', fs: 17, c: GRN, op: k })
+            }
+          ]);
+        },
+        caption: '⚠ 常見錯法：把 \\(2\\) 放進 \\(a\\)，寫成 \\(x^2+2x-6=0\\)。題目說的是「\\(x=2\\)」，\\(2\\) 要放在 \\(x\\) 的位置。',
+        example: {
+          q: '\\(x=3\\) 為 \\(2x^2-7x+k=0\\) 的一個解，求 \\(k\\)。',
+          steps: ['把 \\(3\\) 放進 \\(x\\)：\\(2\\times3\\times3-7\\times3+k=0\\)', '\\(18-21+k=0\\)'],
+          ans: '\\(k=3\\)'
+        }
+      },
+
+      {
+        sec: '4-1', secName: '因式分解法解一元二次方程式',
         title: '相乘等於 0：至少有一個是 0',
         points: [
           '兩個數相乘是 \\(0\\)，<b>至少有一個是 \\(0\\)</b>。',
