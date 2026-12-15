@@ -207,6 +207,45 @@ window.DECK = window.DECK || [];
     draw();
   };
 
+  const DOT = (p, col, r) => `<circle cx="${p[0]}" cy="${p[1]}" r="${r || 4.4}" fill="#fff" stroke="${col || INK}" stroke-width="2.4"/>`;
+  const SEG = (p, q, col, w, dash) => SV.seg(p[0], p[1], q[0], q[1], col || INK, w || 2.4, dash || '');
+  const CPA = AMB, CPL = BLU;
+  const LERP = (p, q, k) => [p[0] + (q[0] - p[0]) * k, p[1] + (q[1] - p[1]) * k];
+  const DIST = (p, q) => Math.hypot(q[0] - p[0], q[1] - p[1]);
+  const ANG = (c, p) => SV.angleOf(c[0], c[1], p[0], p[1]);
+
+  const CARC = (c, r, d0, d1, k, col, w) => {
+    const kk = k === undefined ? 1 : k;
+    if (kk <= 0.001) return '';
+    const e = d1 < d0 ? d1 + 360 : d1;
+    return `<polyline points="${SV.arcPoints(c[0], c[1], r, d0, d0 + (e - d0) * kk, 72)}" fill="none" stroke="${col || CPA}" stroke-width="${w || 2.2}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  };
+
+  const CARCAT = (c, p, sp, k, col) => { const a = ANG(c, p); return CARC(c, DIST(c, p), a - sp, a + sp, k, col); };
+
+  const RL = (p, q, k, col, w, dash) => {
+    const kk = k === undefined ? 1 : k;
+    return kk <= 0.001 ? '' : SEG(p, LERP(p, q, kk), col || CPL, w || 2.4, dash);
+  };
+
+  const EXT = (p, q, a, b) => [LERP(p, q, -a), LERP(p, q, 1 + b)];
+
+  const XM = (p, col) => {
+    const s = 5.5, c = col || CPA;
+    return SV.seg(p[0] - s, p[1] - s, p[0] + s, p[1] + s, c, 2.4) + SV.seg(p[0] - s, p[1] + s, p[0] + s, p[1] - s, c, 2.4);
+  };
+
+  const PN = (p, name, dx, dy, col) => DOT(p, col || INK, 3.8) + TX(p[0] + dx, p[1] + dy, name, { fs: 16, c: col || INK });
+
+  const CCI = (c1, r1, c2, r2) => {
+    const d = DIST(c1, c2), a = (r1 * r1 - r2 * r2 + d * d) / (2 * d), hh = Math.sqrt(Math.max(0, r1 * r1 - a * a));
+    const m = LERP(c1, c2, a / d), ux = (c2[0] - c1[0]) / d, uy = (c2[1] - c1[1]) / d;
+    const p1 = [m[0] - hh * uy, m[1] + hh * ux], p2 = [m[0] + hh * uy, m[1] - hh * ux];
+    return p1[1] <= p2[1] ? [p1, p2] : [p2, p1];
+  };
+
+  const RULER = `<span style="color:${CPL}">【直尺】</span>`, COMPASS = `<span style="color:${CPA}">【圓規】</span>`;
+
   window.DECK.push({
     ch: 3,
     title: '推理證明與三角形的心',
@@ -1231,6 +1270,36 @@ window.DECK = window.DECK || [];
           steps: ['頂點 → 對邊中點：中線'],
           ans: '中線；不一定垂直'
         }
+      },
+
+      {
+        sec: '3-2', secName: '三角形的外心、內心與重心',
+        title: '基本功｜找中點：畫中垂線',
+        points: [
+          '找線段的<b>中點</b>，不能用尺量了再除以 2。',
+          '兩次畫弧，圓規<b>張開的大小要一樣</b>，而且要超過線段的一半。',
+          '兩個交點 C、D 連起來就是<b>中垂線</b>：和線段垂直，又剛好穿過中點。',
+          'C、D 到 A、B 都一樣遠，所以都在中垂線上。'
+        ],
+        formula: { label: '八年級學過', tex: '\\overline{AM}=\\overline{MB}' },
+        visual: (h) => {
+          const A = [100, 150], B = [340, 150], r = 150;
+          const [X1, X2] = CCI(A, r, B, r), M = LERP(A, B, 0.5), [L1, L2] = EXT(X1, X2, 0.1, 0.1);
+          SV.stepper(h, SECVB, [
+            { t: '題目給一條線段 AB，要找它的中點。',
+              d: () => SECBG + SEG(A, B, INK, 2.8) + PN(A, 'A', -22, 6) + PN(B, 'B', 10, 6) },
+            { t: COMPASS + '以 A 為圓心，張開<b>超過 AB 的一半</b>，在上方、下方各畫一段弧。',
+              d: (k) => CARCAT(A, X1, 16, k) + CARCAT(A, X2, 16, k) },
+            { t: COMPASS + '<b>張開的大小不變</b>，改以 B 為圓心，上下各畫一段弧，交出兩點 C、D。',
+              d: (k) => CARCAT(B, X1, 16, k) + CARCAT(B, X2, 16, k)
+                + (k > 0.95 ? XM(X1) + XM(X2) + TX(X1[0] + 10, X1[1] - 6, 'C', { fs: 16, c: CPA }) + TX(X2[0] + 10, X2[1] + 16, 'D', { fs: 16, c: CPA }) : '') },
+            { t: RULER + '連接 C、D 畫成直線：這是 AB 的<b>中垂線</b>，和 AB 交在中點 M。',
+              d: (k) => RL(L1, L2, k) + (k > 0.9
+                ? SV.rightAngle(M[0], M[1], 0, 90, 12, GRN) + SV.ticks(A[0], A[1], M[0], M[1], 1, GRN) + SV.ticks(M[0], M[1], B[0], B[1], 1, GRN)
+                  + PN(M, 'M', 8, 22, GRN) : '') }
+          ]);
+        },
+        caption: '⚠ 弧要畫得<b>夠長</b>才交得到；交不到就把弧再畫長一點。'
       },
 
       {
