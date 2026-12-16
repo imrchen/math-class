@@ -927,102 +927,105 @@ window.DECK = window.DECK || [];
         sec: '4-1', secName: '因式分解法解一元二次方程式',
         title: '上節課我們學會什麼',
         points: [
-          '① 把所有的數字和符號都放到一邊，另一邊剩下「\\(=0\\)」。',
-          '② 用<b>因式分解</b>解一元二次方程式。'
+          '<span style="font-size:1.4em;line-height:1.5">① 把所有的數字和符號都放到一邊，另一邊剩下「\\(=0\\)」。</span>',
+          '<span style="font-size:1.4em;line-height:1.5">② 用<b>因式分解</b>解一元二次方程式。</span>'
         ],
         formula: { label: '上節課的兩步<span class="pgref">課本 印 163 例 5</span>', tex: 'x^2+6x=55\\;\\Rightarrow\\;x^2+6x-55=0' },
         visual: (h) => {
-          const row = (y, eq, tag, col, k) =>
-            TX(190, y, eq, { anchor: 'middle', fs: 20, c: col, op: k }) +
-            (tag ? TX(338, y - 2, tag, { fs: 13.5, c: GREY, op: k }) : '');
-          SV.stepper(h, '0 0 440 250', [
-            { t: '原式：右邊是 55', d: k => row(38, 'x² ＋ 6x ＝ 55', '', INK, 1) },
-            { t: '① 全部放到左邊，右邊剩下 0', d: k => row(82, 'x² ＋ 6x − 55 ＝ 0', '← ① ＝0', BLU, k) },
-            { t: '② 因式分解', d: k => row(126, '(x ＋ 11)(x − 5) ＝ 0', '← ② 分解', INK, k) },
-            { t: '每一塊等於 0', d: k => row(170, 'x ＋ 11 ＝ 0 或 x − 5 ＝ 0', '', INK, k) },
-            { t: '答案', d: k => row(220, 'x ＝ −11 和 5', '', GRN, k) }
+
+          const row = (y, eq, tag, col, k, fs = 30) =>
+            TX(200, y, eq, { anchor: 'middle', fs, c: col, op: k }) +
+            (tag ? TX(368, y - 3, tag, { fs: 18, c: GREY, op: k }) : '');
+          SV.stepper(h, '0 0 440 340', [
+            { t: '原式：右邊是 55', d: k => row(48, 'x² ＋ 6x ＝ 55', '', INK, 1) },
+            { t: '① 全部放到左邊，右邊剩下 0', d: k => row(112, 'x² ＋ 6x − 55 ＝ 0', '← ①', BLU, k) },
+            { t: '② 因式分解', d: k => row(176, '(x ＋ 11)(x − 5) ＝ 0', '← ②', INK, k) },
+            { t: '每一塊等於 0', d: k => row(240, 'x ＋ 11 ＝ 0 或 x − 5 ＝ 0', '', INK, k, 26) },
+            { t: '答案', d: k => row(312, 'x ＝ −11 和 5', '', GRN, k, 32) }
           ]);
         },
-        caption: '右邊不是 \\(0\\)，就先移項，讓右邊變成 \\(0\\)，再分解。'
+        caption: '<span style="font-size:1.3em">右邊不是 \\(0\\)，就先移項，讓右邊變成 \\(0\\)，再分解。</span>'
       },
 
       {
         sec: '4-1', secName: '因式分解法解一元二次方程式',
         title: '遇到分數係數怎麼辦？',
         points: [
-          '\\(\\frac14x^2-\\frac54x-6=0\\)：右邊已經是 \\(0\\)。',
-          '可是 \\(x^2\\) 和 \\(x\\) 前面的數是<b>分數</b>。',
-          '在上節課的兩步之前，要先多做一步。'
+          '<span style="font-size:1.4em;line-height:1.5">\\(\\frac14x^2-\\frac54x-6=0\\)：右邊已經是 \\(0\\)。</span>',
+          '<span style="font-size:1.4em;line-height:1.5">可是 \\(x^2\\) 和 \\(x\\) 前面的數是<b>分數</b>。</span>',
+          '<span style="font-size:1.4em;line-height:1.5">在上節課的兩步之前，要先多做一步。</span>'
         ],
         formula: { label: '如果遇到<span class="pgref">課本 印 164 例 6</span>', tex: '\\tfrac14x^2-\\tfrac54x-6=0' },
         visual: (h) => {
-          const dx = 86, fs = 22, y = 104;
+
+          const dx = 40, fs = 30, ff = 24, y = 96;
           const eq =
-            FR(dx + 14, y, '1', '4', { fs: 18 }) + TX(dx + 34, y + 6, 'x²', { fs }) +
-            TX(dx + 78, y + 6, '−', { anchor: 'middle', fs }) +
-            FR(dx + 106, y, '5', '4', { fs: 18 }) + TX(dx + 126, y + 6, 'x', { fs }) +
-            TX(dx + 158, y + 6, '−', { anchor: 'middle', fs }) + TX(dx + 182, y + 6, '6', { anchor: 'middle', fs }) +
-            TX(dx + 216, y + 6, '＝', { anchor: 'middle', fs }) + TX(dx + 248, y + 6, '0', { anchor: 'middle', fs });
+            FR(dx + 19, y, '1', '4', { fs: ff }) + TX(dx + 46, y + 8, 'x²', { fs }) +
+            TX(dx + 105, y + 8, '−', { anchor: 'middle', fs }) +
+            FR(dx + 143, y, '5', '4', { fs: ff }) + TX(dx + 170, y + 8, 'x', { fs }) +
+            TX(dx + 213, y + 8, '−', { anchor: 'middle', fs }) + TX(dx + 246, y + 8, '6', { anchor: 'middle', fs }) +
+            TX(dx + 292, y + 8, '＝', { anchor: 'middle', fs }) + TX(dx + 335, y + 8, '0', { anchor: 'middle', fs });
           const ring = (cx, k) =>
-            `<ellipse cx="${cx}" cy="${y + 2}" rx="14" ry="32" fill="none" stroke="${AMB}" stroke-width="2.2" opacity="${k}"/>`;
-          SV.stepper(h, '0 0 440 250', [
+            `<ellipse cx="${cx}" cy="${y + 3}" rx="19" ry="42" fill="none" stroke="${AMB}" stroke-width="2.6" opacity="${k}"/>`;
+          SV.stepper(h, '0 0 440 290', [
             { t: '題目', d: k => eq },
             {
               t: '係數是分數', d: k =>
-                ring(dx + 14, k) + ring(dx + 106, k) +
-                TX(dx + 60, 172, '係數是分數', { anchor: 'middle', fs: 15, c: AMB, op: k })
+                ring(dx + 19, k) + ring(dx + 143, k) +
+                TX(dx + 81, 186, '係數是分數', { anchor: 'middle', fs: 21, c: AMB, op: k })
             },
             {
               t: '怎麼辦？', d: k =>
-                TX(220, 222, '先讓係數都變成整數', { anchor: 'middle', fs: 19, c: BLU, op: k })
+                TX(220, 258, '先讓係數都變成整數', { anchor: 'middle', fs: 27, c: BLU, op: k })
             }
           ]);
         },
-        caption: '下一頁：分數係數的三個步驟。'
+        caption: '<span style="font-size:1.3em">下一頁：分數係數的三個步驟。</span>'
       },
 
       {
         sec: '4-1', secName: '因式分解法解一元二次方程式',
         title: '分數係數：三個步驟',
         points: [
-          '① 使各項係數都為<b>整數</b>（通分）。',
-          '② 把所有的數字和符號都放到一邊，另一邊剩下「\\(=0\\)」。',
-          '③ 用<b>因式分解</b>解一元二次方程式。'
+          '<span style="font-size:1.4em;line-height:1.5">① 使各項係數都為<b>整數</b>（通分）。</span>',
+          '<span style="font-size:1.4em;line-height:1.5">② 把所有的數字和符號都放到一邊，另一邊剩下「\\(=0\\)」。</span>',
+          '<span style="font-size:1.4em;line-height:1.5">③ 用<b>因式分解</b>解一元二次方程式。</span>'
         ],
         formula: { label: '① 通分，把 1/4 提出來<span class="pgref">課本 印 164 例 6</span>', tex: '\\tfrac14(x^2-5x-24)=0' },
         visual: (h) => {
-          const fs = 20;
+
+          const fs = 26, ff = 19;
           const eq0 =
-            FR(100, 32, '1', '4', { fs: 15 }) + TX(112, 38, 'x²', { fs }) +
-            TX(150, 38, '−', { anchor: 'middle', fs }) +
-            FR(174, 32, '5', '4', { fs: 15 }) + TX(186, 38, 'x', { fs }) +
-            TX(216, 38, '−', { anchor: 'middle', fs }) + TX(238, 38, '6', { anchor: 'middle', fs }) +
-            TX(270, 38, '＝', { anchor: 'middle', fs }) + TX(298, 38, '0', { anchor: 'middle', fs });
-          const tag = (y, s, k) => TX(338, y, s, { fs: 13.5, c: GREY, op: k });
-          SV.stepper(h, '0 0 440 300', [
+            FR(70, 40, '1', '4', { fs: ff }) + TX(86, 48, 'x²', { fs }) +
+            TX(135, 48, '−', { anchor: 'middle', fs }) +
+            FR(166, 40, '5', '4', { fs: ff }) + TX(182, 48, 'x', { fs }) +
+            TX(221, 48, '−', { anchor: 'middle', fs }) + TX(249, 48, '6', { anchor: 'middle', fs }) +
+            TX(291, 48, '＝', { anchor: 'middle', fs }) + TX(327, 48, '0', { anchor: 'middle', fs });
+          const tag = (y, s, k) => TX(352, y, s, { fs: 17, c: GREY, op: k });
+          SV.stepper(h, '0 0 440 400', [
             { t: '原式', d: k => eq0 },
             {
               t: '① 通分，把 1/4 提出來（−6 ＝ −24/4）', d: k =>
-                FR(108, 90, '1', '4', { fs: 15, c: BLU, op: k }) +
-                TX(122, 96, '(x² − 5x − 24) ＝ 0', { fs, c: BLU, op: k }) + tag(94, '← ① 整數', k)
+                FR(80, 112, '1', '4', { fs: ff, c: BLU, op: k }) +
+                TX(96, 120, '(x² − 5x − 24) ＝ 0', { fs, c: BLU, op: k }) + tag(117, '← ①', k)
             },
-            { t: '② 右邊已經是 0', d: k => tag(124, '← ② 已經 ＝0 ✓', k) },
+            { t: '② 右邊已經是 0', d: k => TX(200, 164, '② 右邊已經是 0 ✓', { anchor: 'middle', fs: 19, c: GREY, op: k }) },
             {
               t: '1/4 不是 0，所以括號等於 0', d: k =>
-                TX(190, 160, 'x² − 5x − 24 ＝ 0', { anchor: 'middle', fs, c: INK, op: k })
+                TX(200, 216, 'x² − 5x − 24 ＝ 0', { anchor: 'middle', fs, c: INK, op: k })
             },
             {
               t: '③ 因式分解', d: k =>
-                TX(190, 204, '(x − 8)(x ＋ 3) ＝ 0', { anchor: 'middle', fs, c: INK, op: k }) + tag(202, '← ③ 分解', k)
+                TX(200, 272, '(x − 8)(x ＋ 3) ＝ 0', { anchor: 'middle', fs, c: INK, op: k }) + tag(269, '← ③', k)
             },
             {
               t: '每一塊等於 0', d: k =>
-                TX(190, 244, 'x − 8 ＝ 0 或 x ＋ 3 ＝ 0', { anchor: 'middle', fs: 18, c: INK, op: k }) +
-                TX(190, 284, 'x ＝ 8 和 −3', { anchor: 'middle', fs, c: GRN, op: k })
+                TX(200, 326, 'x − 8 ＝ 0 或 x ＋ 3 ＝ 0', { anchor: 'middle', fs: 24, c: INK, op: k }) +
+                TX(200, 384, 'x ＝ 8 和 −3', { anchor: 'middle', fs: 30, c: GRN, op: k })
             }
           ]);
         },
-        caption: '\\(\\frac14\\) 不是 \\(0\\)，所以 \\(\\frac14(x^2-5x-24)=0\\) 就是解 \\(x^2-5x-24=0\\)。',
+        caption: '<span style="font-size:1.3em">\\(\\frac14\\) 不是 \\(0\\)，所以 \\(\\frac14(x^2-5x-24)=0\\) 就是解 \\(x^2-5x-24=0\\)。</span>',
         example: {
           q: '\\(\\frac12x^2-\\frac12x-3=0\\)',
           steps: ['① 通分：\\(\\frac12(x^2-x-6)=0\\)', '解 \\(x^2-x-6=0\\)：\\((x-3)(x+2)=0\\)'],
