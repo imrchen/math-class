@@ -808,13 +808,23 @@ window.DECK = window.DECK || [];
 
       {
         sec: '4-2', secName: '配方法與一元二次方程式的公式解',
-        title: '平時練習卷｜補充與加分題',
+        title: '平時練習卷｜補充與加分題 1、2',
         points: [
-          '共 <b>4</b> 題，寫在紙上。',
+          '寫在紙上。',
           '按右上角 <b>🔍 放大</b> 投成整頁。'
         ],
-        visual: (h) => { h.innerHTML = drillList(BONUS42); },
-        caption: '共 4 題。'
+        visual: (h) => { h.innerHTML = drillList(BONUS42.slice(0, 2)); },
+        caption: '第 1、2 題。'
+      },
+      {
+        sec: '4-2', secName: '配方法與一元二次方程式的公式解',
+        title: '平時練習卷｜補充與加分題 3、4',
+        points: [
+          '寫在紙上。',
+          '按右上角 <b>🔍 放大</b> 投成整頁。'
+        ],
+        visual: (h) => { h.innerHTML = drillList(BONUS42.slice(2)); },
+        caption: '第 3、4 題。'
       },
       {
         sec: '4-2', secName: '配方法與一元二次方程式的公式解',
