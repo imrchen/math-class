@@ -194,7 +194,7 @@ window.DECK = window.DECK || [];
     ch: 2,
     title: '圓形',
     color: C,
-    sections: ['2-1 點、直線與圓之間的位置關係', '2-2 圓心角、圓周角與弧的關係', '附錄本 整章綜合', '作圖 尺規作圖', '段考 第二次（1-4～2-2）', '會考 111～115 各章題數'],
+    sections: ['2-1 點、直線與圓之間的位置關係', '2-2 圓心角、圓周角與弧的關係', '附錄本 整章綜合', '作圖 尺規作圖', '段考 第二次（1-4～2-2）', '會考 111～115 各章題數', '模擬考 12/17（第 1～4 冊）'],
     slides: [
 
       {
@@ -2974,6 +2974,200 @@ window.DECK = window.DECK || [];
             + `</div>` + KAO_LINK + `</div>`;
         },
         caption: '每一題只算一章；一題同時用到兩章時，算在最關鍵的那一章。'
+      },
+
+      {
+        sec: '模擬考', secName: '12/17（第 1～4 冊）',
+        title: '對答案｜模擬考 ①（選擇 1～25）',
+        points: [
+          '<b>先對答案，再檢討。</b>這一頁只給答案，不給過程。',
+          '改完數一數錯幾題，把<b>錯的題號圈起來</b>。',
+          '後面每一頁是<b>逐題詳解</b>，點題號就展開。'
+        ],
+        visual: (h) => {
+          if (typeof PRACTICE === 'undefined') {
+            h.innerHTML = '<div>對答案（需 practice.js）</div>'; return;
+          }
+          PRACTICE.answerKey(h, '115會考模擬1217', [
+            { label: '選擇 1～25', cols: 5, items: [['選 1', '選1'], ['選 2', '選2'], ['選 3', '選3'], ['選 4', '選4'], ['選 5', '選5'], ['選 6', '選6'], ['選 7', '選7'], ['選 8', '選8'], ['選 9', '選9'], ['選 10', '選10'], ['選 11', '選11'], ['選 12', '選12'], ['選 13', '選13'], ['選 14', '選14'], ['選 15', '選15'], ['選 16', '選16'], ['選 17', '選17'], ['選 18', '選18'], ['選 19', '選19'], ['選 20', '選20'], ['選 21', '選21'], ['選 22', '選22'], ['選 23', '選23'], ['選 24', '選24'], ['選 25', '選25']] }
+          ]);
+        },
+        caption: '只到「答」這一層——為什麼錯，留到後面的檢討頁再講。'
+      },
+
+      {
+        sec: '模擬考', secName: '12/17（第 1～4 冊）',
+        title: '對答案｜模擬考 ②（非選擇 1、2）',
+        points: [
+          '<b>先對答案，再檢討。</b>這一頁只給答案，不給過程。',
+          '非選擇題看<b>最後答案</b>；過程寫得對不對，到檢討頁對著詳解看。'
+        ],
+        visual: (h) => {
+          if (typeof PRACTICE === 'undefined') {
+            h.innerHTML = '<div>對答案（需 practice.js）</div>'; return;
+          }
+          PRACTICE.answerKey(h, '115會考模擬1217', [
+            { label: '非選擇 1、2', cols: 1, items: [['非選 1', '非1'], ['非選 2', '非2']] }
+          ]);
+        },
+        caption: '只到「答」這一層——為什麼錯，留到後面的檢討頁再講。'
+      },
+
+      {
+        sec: '模擬考', secName: '12/17（第 1～4 冊）',
+        title: '檢討｜模擬考（選擇 1～4）',
+        points: [
+          '<b>會考模擬測驗</b>，題目從七年級到九年級都有，題號跟卷子一樣。',
+          '選擇題要說得出<b>其他選項錯在哪</b>。'
+        ],
+        visual: (h) => {
+          if (typeof PRACTICE === 'undefined') {
+            h.innerHTML = '<div>檢討題目列表（需 practice.js）</div>'; return;
+          }
+          PRACTICE.page(h, '115會考模擬1217', [
+            { src: '試卷・模擬考', page: '印 1', sub: '選擇 1～4', tags: ['選1', '選2', '選3', '選4'] }
+          ]);
+        },
+        caption: '一頁最多四題，投影出去看得清楚；改完卷子照題號挑。'
+      },
+
+      {
+        sec: '模擬考', secName: '12/17（第 1～4 冊）',
+        title: '檢討｜模擬考（選擇 5～8）',
+        points: [
+          '題號跟卷子一樣，改完卷子照題號挑。'
+        ],
+        visual: (h) => {
+          if (typeof PRACTICE === 'undefined') {
+            h.innerHTML = '<div>檢討題目列表（需 practice.js）</div>'; return;
+          }
+          PRACTICE.page(h, '115會考模擬1217', [
+            { src: '試卷・模擬考', page: '印 2', sub: '選擇 5～8', tags: ['選5', '選6', '選7', '選8'] }
+          ]);
+        },
+        caption: '一頁最多四題，投影出去看得清楚；改完卷子照題號挑。'
+      },
+
+      {
+        sec: '模擬考', secName: '12/17（第 1～4 冊）',
+        title: '檢討｜模擬考（選擇 9～11）',
+        points: [
+          '題號跟卷子一樣，改完卷子照題號挑。'
+        ],
+        visual: (h) => {
+          if (typeof PRACTICE === 'undefined') {
+            h.innerHTML = '<div>檢討題目列表（需 practice.js）</div>'; return;
+          }
+          PRACTICE.page(h, '115會考模擬1217', [
+            { src: '試卷・模擬考', page: '印 3', sub: '選擇 9～11', tags: ['選9', '選10', '選11'] }
+          ]);
+        },
+        caption: '一頁最多四題，投影出去看得清楚；改完卷子照題號挑。'
+      },
+
+      {
+        sec: '模擬考', secName: '12/17（第 1～4 冊）',
+        title: '檢討｜模擬考（選擇 12～14）',
+        points: [
+          '題號跟卷子一樣，改完卷子照題號挑。'
+        ],
+        visual: (h) => {
+          if (typeof PRACTICE === 'undefined') {
+            h.innerHTML = '<div>檢討題目列表（需 practice.js）</div>'; return;
+          }
+          PRACTICE.page(h, '115會考模擬1217', [
+            { src: '試卷・模擬考', page: '印 4', sub: '選擇 12～14', tags: ['選12', '選13', '選14'] }
+          ]);
+        },
+        caption: '一頁最多四題，投影出去看得清楚；改完卷子照題號挑。'
+      },
+
+      {
+        sec: '模擬考', secName: '12/17（第 1～4 冊）',
+        title: '檢討｜模擬考（選擇 15～17）',
+        points: [
+          '題號跟卷子一樣，改完卷子照題號挑。'
+        ],
+        visual: (h) => {
+          if (typeof PRACTICE === 'undefined') {
+            h.innerHTML = '<div>檢討題目列表（需 practice.js）</div>'; return;
+          }
+          PRACTICE.page(h, '115會考模擬1217', [
+            { src: '試卷・模擬考', page: '印 5', sub: '選擇 15～17', tags: ['選15', '選16', '選17'] }
+          ]);
+        },
+        caption: '一頁最多四題，投影出去看得清楚；改完卷子照題號挑。'
+      },
+
+      {
+        sec: '模擬考', secName: '12/17（第 1～4 冊）',
+        title: '檢討｜模擬考（選擇 18～20）',
+        points: [
+          '題號跟卷子一樣，改完卷子照題號挑。'
+        ],
+        visual: (h) => {
+          if (typeof PRACTICE === 'undefined') {
+            h.innerHTML = '<div>檢討題目列表（需 practice.js）</div>'; return;
+          }
+          PRACTICE.page(h, '115會考模擬1217', [
+            { src: '試卷・模擬考', page: '印 6', sub: '選擇 18～20', tags: ['選18', '選19', '選20'] }
+          ]);
+        },
+        caption: '一頁最多四題，投影出去看得清楚；改完卷子照題號挑。'
+      },
+
+      {
+        sec: '模擬考', secName: '12/17（第 1～4 冊）',
+        title: '檢討｜模擬考（選擇 21～23）',
+        points: [
+          '題號跟卷子一樣，改完卷子照題號挑。'
+        ],
+        visual: (h) => {
+          if (typeof PRACTICE === 'undefined') {
+            h.innerHTML = '<div>檢討題目列表（需 practice.js）</div>'; return;
+          }
+          PRACTICE.page(h, '115會考模擬1217', [
+            { src: '試卷・模擬考', page: '印 7', sub: '選擇 21～23', tags: ['選21', '選22', '選23'] }
+          ]);
+        },
+        caption: '一頁最多四題，投影出去看得清楚；改完卷子照題號挑。'
+      },
+
+      {
+        sec: '模擬考', secName: '12/17（第 1～4 冊）',
+        title: '檢討｜模擬考（選擇 24、25）',
+        points: [
+          '第 24、25 題<b>共用同一段說明和表（二）</b>，先讀懂規則再算。',
+          '題號跟卷子一樣，改完卷子照題號挑。'
+        ],
+        visual: (h) => {
+          if (typeof PRACTICE === 'undefined') {
+            h.innerHTML = '<div>檢討題目列表（需 practice.js）</div>'; return;
+          }
+          PRACTICE.page(h, '115會考模擬1217', [
+            { src: '試卷・模擬考', page: '印 8', sub: '選擇 24、25', tags: ['選24', '選25'] }
+          ]);
+        },
+        caption: '一頁最多四題，投影出去看得清楚；改完卷子照題號挑。'
+      },
+
+      {
+        sec: '模擬考', secName: '12/17（第 1～4 冊）',
+        title: '檢討｜模擬考（非選擇 1、2）',
+        points: [
+          '非選擇題要<b>寫出過程</b>，每一小題都要有答案。',
+          '題號跟卷子一樣，改完卷子照題號挑。'
+        ],
+        visual: (h) => {
+          if (typeof PRACTICE === 'undefined') {
+            h.innerHTML = '<div>檢討題目列表（需 practice.js）</div>'; return;
+          }
+          PRACTICE.page(h, '115會考模擬1217', [
+            { src: '試卷・模擬考', page: '印 9', sub: '非選擇 1', tags: ['非1'] },
+            { src: '試卷・模擬考', page: '印 10', sub: '非選擇 2', tags: ['非2'] }
+          ]);
+        },
+        caption: '一頁最多四題，投影出去看得清楚；改完卷子照題號挑。'
       }
 
     ]
