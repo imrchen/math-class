@@ -190,6 +190,27 @@ window.DECK = window.DECK || [];
     '2-2': ['填5', '填11', '填14', '填15', '填16']
   }).forEach(([s, tags]) => tags.forEach(t => { window.FROM_SEC['115上第2次段考 ' + t] = s; }));
 
+  window.FIGS_REPLACE = window.FIGS_REPLACE || {};
+  (function () {
+    const S = ((window.SOLUTIONS || {})['115會考模擬1217'] || {})['選17'];
+    if (!S || !S.fig) return;
+    const f = JSON.parse(JSON.stringify(S.fig));
+    const sh = f.shapes[0];
+    const AX = ['累積次數（天）', '花費金額（元）'];
+    const n = sh.points.length;
+
+    while (sh.points.length && AX.includes(sh.points[sh.points.length - 1].label)) sh.points.pop();
+    if ((sh.segments || []).some(g => g.from >= sh.points.length || g.to >= sh.points.length)) return;
+    const near = (p, x, y) => Math.abs(p.x - x) < 1e-6 && Math.abs(p.y - y) < 1e-6;
+    const yTop = sh.points.find(p => near(p, 0, 5.2) && !p.label);
+    const xEnd = sh.points.find(p => near(p, 4.95, 0) && !p.label);
+    if (!yTop || !xEnd || sh.points.length === n) return;
+    Object.assign(yTop, { label: AX[0], dir: [1, 0], d0: 58 });
+    Object.assign(xEnd, { label: AX[1], dir: [1, -0.5], d0: 64 });
+    f.unit = 48;
+    window.FIGS_REPLACE['115會考模擬1217 選17'] = [f];
+  })();
+
   window.DECK.push({
     ch: 2,
     title: '圓形',
