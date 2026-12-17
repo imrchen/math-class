@@ -348,6 +348,37 @@ window.FIG = (function () {
     return wrap(W + PAD * 2, h, g);
   }
 
+  function numberLine(f, opt) {
+    const min = f.min, max = f.max;
+    if (typeof min !== 'number' || typeof max !== 'number' || !(min < max)) throw new Error('number-line: min/max');
+    const arrow = f.arrow || 'right';
+    if (!['right', 'both', 'none'].includes(arrow)) throw new Error('number-line: arrow');
+    const u = f.unit || 60, PAD = 30, AH = 16;
+    const left = PAD + (arrow === 'both' ? AH : 0);
+    const W = (max - min) * u;
+    const y = 44;
+    const X = at => left + (at - min) * u;
+    const x0 = left - (arrow === 'both' ? AH : 0), x1 = left + W + (arrow === 'none' ? 0 : AH);
+    let g = L(x0, y, x1, y, { w: 2.4 });
+    const head = (x, dir) => L(x, y, x - dir * 10, y - 6, { w: 2.4 }) + L(x, y, x - dir * 10, y + 6, { w: 2.4 });
+    if (arrow !== 'none') g += head(x1, 1);
+    if (arrow === 'both') g += head(x0, -1);
+    const gate = gateOf(f, opt);
+    (f.points || []).forEach((p, i) => {
+      if (typeof p.at !== 'number' || p.at < min || p.at > max) throw new Error('number-line: at');
+      if (p.accent && !gate.pt(i)) return;
+      const x = X(p.at), c = p.accent ? ANS : INK;
+      g += L(x, y - 7, x, y + 7, { c, w: 2.4 });
+      if (p.dot) g += `<circle cx="${x.toFixed(1)}" cy="${y}" r="4.6" fill="${c}"/>`;
+      if (p.above != null) g += T(x, y - 15, tx(p.above), { fs: 16, c });
+      if (p.below != null) g += T(x, y + 27, tx(p.below), { fs: 16, c });
+    });
+    let h = y + 40;
+    const w = x1 + PAD;
+    if (f.caption) { g += T(w / 2, h + 8, tx(f.caption), { fs: 14, c: '#3b4a5e' }); h += 20; }
+    return wrap(w, h, g);
+  }
+
   function divisionConstruction(f) {
     const [m, n] = f.ratio || [1, 1], k = m + n, PAD = 40;
     const W = 300, step = 34, ang = -0.55;
@@ -639,6 +670,7 @@ window.FIG = (function () {
     'division-construction': divisionConstruction,
     'ratio-table': ratioTable,
     'circle-figure': circleFigure,
+    'number-line': numberLine,
   };
 
   function render(fig, opt) {
