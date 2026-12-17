@@ -870,6 +870,186 @@ window.DECK = window.DECK || [];
       },
 
       {
+        sec: '4-2', secName: '配方法與一元二次方程式的公式解',
+        title: '對答案｜小考卷 ①（填充、解方程式）',
+        points: [
+          '<b>先對答案，再檢討。</b>這一頁只給答案，不給過程。',
+          '交換改：按右上角 <b>🔍 放大</b> 投成整頁（那一層字最大），唸題號，照著改同學的卷子。',
+          '改完再往後翻——後面每一頁是<b>逐題詳解</b>，點題號就展開。'
+        ],
+        visual: (h) => {
+          if (typeof PRACTICE === 'undefined') {
+            h.innerHTML = '<div>對答案（需 practice.js）</div>'; return;
+          }
+          PRACTICE.answerKey(h, '小考2', [
+            { label: '填充 1～4（p.1）', cols: 2, items: [['填 1', '填1'], ['填 2', '填2'], ['填 3', '填3'], ['填 4', '填4']] },
+            { label: '解方程式 1～10（p.1、p.2）', cols: 2, items: [['解 1', '解1'], ['解 2', '解2'], ['解 3', '解3'], ['解 4', '解4'], ['解 5', '解5'], ['解 6', '解6'], ['解 7', '解7'], ['解 8', '解8'], ['解 9', '解9'], ['解 10', '解10']] }
+          ]);
+        },
+        caption: '只到「答」這一層——為什麼錯，留到後面的詳解頁再講。'
+      },
+
+      {
+        sec: '4-2', secName: '配方法與一元二次方程式的公式解',
+        title: '對答案｜小考卷 ②（回答問題、加分題）',
+        points: [
+          '<b>先對答案，再檢討。</b>這一頁只給答案，不給過程。',
+          '交換改：按右上角 <b>🔍 放大</b> 投成整頁（那一層字最大），唸題號，照著改同學的卷子。',
+          '改完再往後翻——後面每一頁是<b>逐題詳解</b>，點題號就展開。'
+        ],
+        visual: (h) => {
+          if (typeof PRACTICE === 'undefined') {
+            h.innerHTML = '<div>對答案（需 practice.js）</div>'; return;
+          }
+          PRACTICE.answerKey(h, '小考2', [
+            { label: '回答問題 1～6（p.2）', cols: 2, items: [['答 1', '答1'], ['答 2', '答2'], ['答 3', '答3'], ['答 4', '答4'], ['答 5', '答5'], ['答 6', '答6']] },
+            { label: '加分題（p.2）', cols: 2, items: [['加分 1', '加1'], ['加分 2', '加2']] }
+          ]);
+        },
+        caption: '只到「答」這一層——為什麼錯，留到後面的詳解頁再講。'
+      },
+
+      {
+        sec: '4-2', secName: '配方法與一元二次方程式的公式解',
+        title: '檢討｜小考卷 ③（填充 1～4）',
+        points: [
+          '這是 <b>4-2 小考卷</b>：改完卷子就用這裡逐題檢討。',
+          '題號跟卷面一樣（填 / 解 / 答 / 加分），唸題號、翻卷子。',
+          '點題號看<b>逐行詳解</b>，行間留白可以直接用畫筆補寫。'
+        ],
+        formula: { label: '這一節在檢討', tex: 'x^2+bx+\\left(\\dfrac{b}{2}\\right)^2=\\left(x+\\dfrac{b}{2}\\right)^2' },
+        visual: (h) => {
+          if (typeof PRACTICE === 'undefined') {
+            h.innerHTML = '<div>檢討題目列表（需 practice.js）</div>'; return;
+          }
+          PRACTICE.page(h, '小考2', [
+            { src: '試卷・小考卷', page: 'p.1', sub: '填充 1～4', tags: ['填1', '填2', '填3', '填4'] }
+          ]);
+        },
+        caption: '一頁最多四題，投影出去看得清楚；改完卷子照題號挑。'
+      },
+
+      {
+        sec: '4-2', secName: '配方法與一元二次方程式的公式解',
+        title: '檢討｜小考卷 ④（解方程式 1～3）',
+        points: [
+          '這是 <b>4-2 小考卷</b>：改完卷子就用這裡逐題檢討。',
+          '題號跟卷面一樣（填 / 解 / 答 / 加分），唸題號、翻卷子。',
+          '點題號看<b>逐行詳解</b>，行間留白可以直接用畫筆補寫。'
+        ],
+        formula: { label: '這一節在檢討', tex: 'x=\\dfrac{-b\\pm\\sqrt{b^2-4ac}}{2a}' },
+        visual: (h) => {
+          if (typeof PRACTICE === 'undefined') {
+            h.innerHTML = '<div>檢討題目列表（需 practice.js）</div>'; return;
+          }
+          PRACTICE.page(h, '小考2', [
+            { src: '試卷・小考卷', page: 'p.1', sub: '解方程式 1～3', tags: ['解1', '解2', '解3'] }
+          ]);
+        },
+        caption: '一頁最多四題，投影出去看得清楚；改完卷子照題號挑。'
+      },
+
+      {
+        sec: '4-2', secName: '配方法與一元二次方程式的公式解',
+        title: '檢討｜小考卷 ⑤（解方程式 4～6）',
+        points: [
+          '這是 <b>4-2 小考卷</b>：改完卷子就用這裡逐題檢討。',
+          '題號跟卷面一樣（填 / 解 / 答 / 加分），唸題號、翻卷子。',
+          '點題號看<b>逐行詳解</b>，行間留白可以直接用畫筆補寫。'
+        ],
+        formula: { label: '這一節在檢討', tex: 'x=\\dfrac{-b\\pm\\sqrt{b^2-4ac}}{2a}' },
+        visual: (h) => {
+          if (typeof PRACTICE === 'undefined') {
+            h.innerHTML = '<div>檢討題目列表（需 practice.js）</div>'; return;
+          }
+          PRACTICE.page(h, '小考2', [
+            { src: '試卷・小考卷', page: 'p.1', sub: '解方程式 4～6', tags: ['解4', '解5', '解6'] }
+          ]);
+        },
+        caption: '一頁最多四題，投影出去看得清楚；改完卷子照題號挑。'
+      },
+
+      {
+        sec: '4-2', secName: '配方法與一元二次方程式的公式解',
+        title: '檢討｜小考卷 ⑥（解方程式 7～9）',
+        points: [
+          '這是 <b>4-2 小考卷</b>：改完卷子就用這裡逐題檢討。',
+          '題號跟卷面一樣（填 / 解 / 答 / 加分），唸題號、翻卷子。',
+          '點題號看<b>逐行詳解</b>，行間留白可以直接用畫筆補寫。'
+        ],
+        formula: { label: '這一節在檢討', tex: 'x=\\dfrac{-b\\pm\\sqrt{b^2-4ac}}{2a}' },
+        visual: (h) => {
+          if (typeof PRACTICE === 'undefined') {
+            h.innerHTML = '<div>檢討題目列表（需 practice.js）</div>'; return;
+          }
+          PRACTICE.page(h, '小考2', [
+            { src: '試卷・小考卷', page: 'p.1', sub: '解方程式 7～9', tags: ['解7', '解8', '解9'] }
+          ]);
+        },
+        caption: '一頁最多四題，投影出去看得清楚；改完卷子照題號挑。'
+      },
+
+      {
+        sec: '4-2', secName: '配方法與一元二次方程式的公式解',
+        title: '檢討｜小考卷 ⑦（解方程式 10，回答問題 1～3）',
+        points: [
+          '這是 <b>4-2 小考卷</b>：改完卷子就用這裡逐題檢討。',
+          '題號跟卷面一樣（填 / 解 / 答 / 加分），唸題號、翻卷子。',
+          '點題號看<b>逐行詳解</b>，行間留白可以直接用畫筆補寫。'
+        ],
+        formula: { label: '這一節在檢討', tex: 'x=\\dfrac{-b\\pm\\sqrt{b^2-4ac}}{2a}' },
+        visual: (h) => {
+          if (typeof PRACTICE === 'undefined') {
+            h.innerHTML = '<div>檢討題目列表（需 practice.js）</div>'; return;
+          }
+          PRACTICE.page(h, '小考2', [
+            { src: '試卷・小考卷', page: 'p.2', sub: '解方程式 10，回答問題 1～3', tags: ['解10', '答1', '答2', '答3'] }
+          ]);
+        },
+        caption: '一頁最多四題，投影出去看得清楚；改完卷子照題號挑。'
+      },
+
+      {
+        sec: '4-2', secName: '配方法與一元二次方程式的公式解',
+        title: '檢討｜小考卷 ⑧（回答問題 4～6）',
+        points: [
+          '這是 <b>4-2 小考卷</b>：改完卷子就用這裡逐題檢討。',
+          '題號跟卷面一樣（填 / 解 / 答 / 加分），唸題號、翻卷子。',
+          '點題號看<b>逐行詳解</b>，行間留白可以直接用畫筆補寫。'
+        ],
+        formula: { label: '這一節在檢討', tex: 'x=\\dfrac{-b\\pm\\sqrt{b^2-4ac}}{2a}' },
+        visual: (h) => {
+          if (typeof PRACTICE === 'undefined') {
+            h.innerHTML = '<div>檢討題目列表（需 practice.js）</div>'; return;
+          }
+          PRACTICE.page(h, '小考2', [
+            { src: '試卷・小考卷', page: 'p.2', sub: '回答問題 4～6', tags: ['答4', '答5', '答6'] }
+          ]);
+        },
+        caption: '一頁最多四題，投影出去看得清楚；改完卷子照題號挑。'
+      },
+
+      {
+        sec: '4-2', secName: '配方法與一元二次方程式的公式解',
+        title: '檢討｜小考卷 ⑨（加分題 1、2）',
+        points: [
+          '這是 <b>4-2 小考卷</b>：改完卷子就用這裡逐題檢討。',
+          '題號跟卷面一樣（填 / 解 / 答 / 加分），唸題號、翻卷子。',
+          '點題號看<b>逐行詳解</b>，行間留白可以直接用畫筆補寫。'
+        ],
+        formula: { label: '這一節在檢討', tex: 'x=\\dfrac{-b\\pm\\sqrt{b^2-4ac}}{2a}' },
+        visual: (h) => {
+          if (typeof PRACTICE === 'undefined') {
+            h.innerHTML = '<div>檢討題目列表（需 practice.js）</div>'; return;
+          }
+          PRACTICE.page(h, '小考2', [
+            { src: '試卷・小考卷', page: 'p.2', sub: '加分題 1、2', tags: ['加1', '加2'] }
+          ]);
+        },
+        caption: '一頁最多四題，投影出去看得清楚；改完卷子照題號挑。'
+      },
+
+      {
         sec: '4-3', secName: '一元二次方程式的應用',
         title: '請填：這一頁的單一重點（一句話，看得懂就記得住）',
         points: [
