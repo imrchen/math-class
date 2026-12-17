@@ -1050,6 +1050,36 @@ window.DECK = window.DECK || [];
       },
 
       {
+        sec: '4-2', secName: '配方法與一元二次方程式的公式解',
+        title: '配方法｜重點提示（9 頁 PDF）',
+        points: [
+          '配方法的重點整理成 <b>9 頁</b>，點「開啟 PDF」按鈕，在新分頁打開。',
+          '一次項係數<b>砍一半、再平方</b>，兩邊都加上去。',
+          '開根號記得 <b>±</b>，再看右邊是正、0 還是負。'
+        ],
+        formula: { label: '配方', tex: 'x^2+bx+\\left(\\dfrac{b}{2}\\right)^2=\\left(x+\\dfrac{b}{2}\\right)^2' },
+        visual: (h) => {
+          const ITEMS = [
+            '0　目標：變成 (x＋□)² ＝ 數',
+            '1　配方：砍一半、再平方、加上去',
+            '2　用配方法解方程式',
+            '3　x² 項係數不是 1：先變成 1',
+            '4　看右邊：兩個解、重根、無解',
+            '5　反推：知道解，找方程式',
+            '✓　配方法三步'
+          ];
+          h.innerHTML = `<div style="border:1.6px solid ${LINE};border-radius:12px;padding:12px 16px;background:#fff">`
+            + `<div style="font-size:15px;color:${GREY};margin-bottom:6px">PDF 裡有這些</div>`
+            + ITEMS.map((t) => `<div style="font-size:18px;color:${INK};padding:5px 0;border-top:1px solid #e2e8f0">${t}</div>`).join('')
+            + `</div>`
+            + `<a href="https://drive.google.com/file/d/1NT94sMXnxFdBxJYhiJf7y7kMw1H0ENm5/view?usp=sharing" target="_blank" rel="noopener"`
+            + ` style="display:block;margin-top:10px;padding:12px 14px;border:1.6px solid ${BLU};border-radius:11px;background:#f5f8ff;`
+            + `color:${BLU};font-size:18px;font-weight:800;text-decoration:none;text-align:center">開啟 PDF：配方法重點提示 ↗</a>`;
+        },
+        caption: '要連網路才打得開；PDF 在新分頁，看完關掉分頁就回到這裡。'
+      },
+
+      {
         sec: '4-3', secName: '一元二次方程式的應用',
         title: '請填：這一頁的單一重點（一句話，看得懂就記得住）',
         points: [
