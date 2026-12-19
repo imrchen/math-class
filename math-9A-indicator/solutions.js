@@ -12422,6 +12422,12 @@ window.SOLUTIONS = {
     "arrow": "right",
     "placement": "right",
     "caption": "圖（一）",
+    "ticks": [
+     -3,
+     -1.1,
+     0,
+     1
+    ],
     "points": [
      {
       "at": -3,

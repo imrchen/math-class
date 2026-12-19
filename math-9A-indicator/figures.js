@@ -37,7 +37,8 @@ window.FIG = (function () {
 
   const accentEls = (o) => (o.points || []).filter(p => p.accent)
                     .concat((o.segments || []).filter(g => g.accent))
-                    .concat((o.sides || []).filter(g => g.accent));
+                    .concat((o.sides || []).filter(g => g.accent))
+                    .concat((o.jumps || []).filter(g => g.accent));
 
   function accentCount(fig) {
     if (!fig || typeof fig === 'string') return 0;
@@ -53,6 +54,7 @@ window.FIG = (function () {
     const pts = (o.points || []).map((p, i) => p.accent ? i : -1).filter(i => i >= 0);
     const segs = (o.segments || []).map((g, i) => g.accent ? i : -1).filter(i => i >= 0);
     const sds = (o.sides || []).map((g, i) => g.accent ? i : -1).filter(i => i >= 0);
+    const jps = (o.jumps || []).map((g, i) => g.accent ? i : -1).filter(i => i >= 0);
     const ok = (el, fallbackOrder) => {
       if (lim === undefined) return true;
       return typeof el.step === 'number' ? el.step <= lim : fallbackOrder < lim;
@@ -61,6 +63,7 @@ window.FIG = (function () {
       pt: (i) => ok((o.points || [])[i] || {}, pts.indexOf(i)),
       seg: (i) => ok((o.segments || [])[i] || {}, pts.length + segs.indexOf(i)),
       side: (i) => ok((o.sides || [])[i] || {}, pts.length + segs.length + sds.indexOf(i)),
+      jump: (i) => ok((o.jumps || [])[i] || {}, pts.length + segs.length + sds.length + jps.indexOf(i)),
     };
   }
 
@@ -350,33 +353,94 @@ window.FIG = (function () {
 
   function numberLine(f, opt) {
     const min = f.min, max = f.max;
-    if (typeof min !== 'number' || typeof max !== 'number' || !(min < max)) throw new Error('number-line: min/max');
+    const num = v => typeof v === 'number' && isFinite(v);
+    if (!num(min) || !num(max) || !(min < max)) throw new Error('number-line: min/max');
+    if ('ranges' in f) throw new Error('number-line: ranges 是預留名稱');
     const arrow = f.arrow || 'right';
     if (!['right', 'both', 'none'].includes(arrow)) throw new Error('number-line: arrow');
-    const u = f.unit || 60, PAD = 30, AH = 16;
-    const left = PAD + (arrow === 'both' ? AH : 0);
-    const W = (max - min) * u;
-    const y = 44;
-    const X = at => left + (at - min) * u;
-    const x0 = left - (arrow === 'both' ? AH : 0), x1 = left + W + (arrow === 'none' ? 0 : AH);
-    let g = L(x0, y, x1, y, { w: 2.4 });
-    const head = (x, dir) => L(x, y, x - dir * 10, y - 6, { w: 2.4 }) + L(x, y, x - dir * 10, y + 6, { w: 2.4 });
-    if (arrow !== 'none') g += head(x1, 1);
-    if (arrow === 'both') g += head(x0, -1);
+    const u = f.unit || 60, PAD = 30;
+    if (!(u > 0)) throw new Error('number-line: unit');
+    const inR = v => { if (!num(v) || v < min || v > max) throw new Error('number-line: 超出 min～max'); return v; };
+    const points = f.points || [], jumps = f.jumps || [];
+    const ticks = (f.ticks || []).map(inR), guides = (f.guides || []).map(inR);
+    const minor = (f.minor || []).map(m => {
+      if (!Array.isArray(m) || m.length !== 3) throw new Error('number-line: minor');
+      const [a0, b0, n] = m;
+      if (!(inR(a0) < inR(b0)) || !Number.isInteger(n) || n < 2) throw new Error('number-line: minor');
+      return m;
+    });
+    points.forEach(p => {
+      inR(p.at);
+      if (p.dot === 'open') throw new Error('number-line: dot "open" 是預留名稱');
+      if (p.dot !== undefined && typeof p.dot !== 'boolean') throw new Error('number-line: dot');
+      if (!p.dot && p.above == null && p.below == null) throw new Error('number-line: 空的點');
+      const r = p.row || 0;
+      if (!Number.isInteger(r) || r < 0 || (r && p.below == null)) throw new Error('number-line: row');
+    });
+    jumps.forEach(j => {
+      if (inR(j.from) === inR(j.to)) throw new Error('number-line: jumps 起訖相同');
+      const lv = j.level == null ? 1 : j.level;
+      if (!Number.isInteger(lv) || lv < 1) throw new Error('number-line: level');
+    });
+    const marks = ticks.slice();
+    minor.forEach(([a0, b0, n]) => { for (let i = 0; i <= n; i++) marks.push(a0 + (b0 - a0) * i / n); });
+
+    points.forEach(p => {
+      if (!p.dot && !marks.some(m => Math.abs(m - p.at) < 1e-9)) throw new Error('number-line: 字不在刻度上');
+    });
+
+    const W = (max - min) * u + PAD * 2;
+    const X = v => PAD + (v - min) * u;
+    const hasAbove = points.some(p => p.above != null);
+    const rows = Math.max(1, ...points.filter(p => p.below != null).map(p => (p.row || 0) + 1));
+    const ROW = 34;
+    let y, tickHalf, belowBase;
+    if (jumps.length) {
+      const levels = Math.max(...jumps.map(j => j.level || 1));
+      y = 22 + levels * 30 + (hasAbove ? 26 : 0);
+      tickHalf = 10; belowBase = y + 27;
+    } else {
+      y = 44; tickHalf = 11; belowBase = y + 29;
+    }
+    const aboveBase = jumps.length ? 18 : y - 16;
     const gate = gateOf(f, opt);
-    (f.points || []).forEach((p, i) => {
-      if (typeof p.at !== 'number' || p.at < min || p.at > max) throw new Error('number-line: at');
+    const BLUE = '#0B4F9C', GUIDE = '#9AA3AE';
+    let g = '';
+    guides.forEach(v => { g += L(X(v), 8, X(v), y, { c: GUIDE, w: 1.5 }); });
+    jumps.forEach((j, i) => {
+      if (j.accent && !gate.jump(i)) return;
+      const jy = y - (j.level || 1) * 30, x1 = X(j.from), x2 = X(j.to), c = j.accent ? ANS : BLUE;
+      const dir = x2 > x1 ? 1 : -1, hd = 12;
+      g += L(x1, jy, x2 - dir * hd, jy, { c, w: 2.2 })
+        + `<polygon points="${x2.toFixed(1)},${jy} ${(x2 - dir * hd).toFixed(1)},${jy - 6} ${(x2 - dir * hd).toFixed(1)},${jy + 6}" fill="${c}"/>`;
+      if (j.label != null) g += T((x1 + x2) / 2, jy - 9, tx(j.label), { fs: 17, c });
+    });
+
+    const ax0 = arrow === 'none' ? X(min) : (arrow === 'both' ? 10 : 8);
+    const ax1 = arrow === 'none' ? X(max) : W - 10;
+    g += L(ax0, y, ax1, y, { w: 2.4 });
+    const head = (x, dir) => L(x, y, x - dir * 10, y - 6, { w: 2.4 }) + L(x, y, x - dir * 10, y + 6, { w: 2.4 });
+    if (arrow !== 'none') g += head(ax1, 1);
+    if (arrow === 'both') g += head(ax0, -1);
+    const tick = (v, h) => L(X(v), y - h, X(v), y + h, { w: 2.4 });
+    ticks.forEach(v => { g += tick(v, tickHalf); });
+    minor.forEach(([a0, b0, n]) => { for (let i = 1; i < n; i++) g += tick(a0 + (b0 - a0) * i / n, 6); });
+    let bottom = y + tickHalf;
+    points.forEach((p, i) => {
       if (p.accent && !gate.pt(i)) return;
       const x = X(p.at), c = p.accent ? ANS : INK;
-      g += L(x, y - 7, x, y + 7, { c, w: 2.4 });
-      if (p.dot) g += `<circle cx="${x.toFixed(1)}" cy="${y}" r="4.6" fill="${c}"/>`;
-      if (p.above != null) g += T(x, y - 15, tx(p.above), { fs: 16, c });
-      if (p.below != null) g += T(x, y + 27, tx(p.below), { fs: 16, c });
+      if (p.dot) g += `<circle cx="${x.toFixed(1)}" cy="${y}" r="5" fill="${ANS}"/>`;
+      if (p.above != null) g += T(x, aboveBase, tx(p.above), { fs: 16, c });
+      if (p.below != null) {
+        const r = p.row || 0, by = belowBase + r * ROW;
+        if (r) g += L(x, y + tickHalf + 3, x, by - 17, { c: GUIDE, w: 1.5 });
+        g += T(x, by, tx(p.below), { fs: 18, c });
+      }
     });
-    let h = y + 40;
-    const w = x1 + PAD;
-    if (f.caption) { g += T(w / 2, h + 8, tx(f.caption), { fs: 14, c: '#3b4a5e' }); h += 20; }
-    return wrap(w, h, g);
+    if (points.some(p => p.below != null)) bottom = belowBase + (rows - 1) * ROW + 6;
+    let h = bottom + 10;
+    if (f.caption) { g += T(W / 2, h + 10, tx(f.caption), { fs: 14, c: '#3b4a5e' }); h += 22; }
+    return wrap(W, h, g);
   }
 
   function divisionConstruction(f) {
