@@ -1080,6 +1080,31 @@ window.DECK = window.DECK || [];
       },
 
       {
+        sec: '4-2', secName: '配方法與一元二次方程式的公式解',
+        title: '網路資源',
+        points: [
+          '影片：一元二次方程式整章、4-2 配方法。',
+          '練習：一元二次方程式類題演練本。',
+          '點右邊的按鈕，在新分頁打開。'
+        ],
+        visual: (h) => {
+          const LINKS = [
+            ['影片清單', '八年級｜一元二次方程式', 'https://www.youtube.com/playlist?list=PLW5DAeHkr0mg'],
+            ['網頁', '一元二次方程式類題演練本', 'https://yuanjaymath.github.io/quadratic-equations/'],
+            ['影片清單', '八年級 4-2 配方法播放清單', 'https://www.youtube.com/playlist?list=PLZGxnr9NDWq8']
+          ];
+          h.innerHTML = `<div style="width:100%">` + LINKS.map(([kind, name, url]) =>
+            `<a href="${url}" target="_blank" rel="noopener"`
+            + ` style="display:block;margin-bottom:12px;padding:12px 16px;border:1.6px solid ${BLU};border-radius:11px;background:#f5f8ff;text-decoration:none">`
+            + `<div style="font-size:14px;color:${GREY}">${kind}</div>`
+            + `<div style="font-size:19px;font-weight:800;color:${BLU};margin:2px 0">${name} ↗</div>`
+            + `<div style="font-size:13px;color:${GREY};word-break:break-all">${url}</div>`
+            + `</a>`).join('') + `</div>`;
+        },
+        caption: '要連網路才打得開；看完關掉分頁就回到這裡。'
+      },
+
+      {
         sec: '4-3', secName: '一元二次方程式的應用',
         title: '請填：這一頁的單一重點（一句話，看得懂就記得住）',
         points: [
