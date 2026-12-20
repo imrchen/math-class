@@ -81,6 +81,12 @@ window.DECK = window.DECK || [];
 
   const N = (v) => (v < 0 ? '−' + (-v) : '' + v);
 
+  const driveVideo = (h, id) => {
+    h.innerHTML = `<div style="width:100%"><iframe src="https://drive.google.com/file/d/${id}/preview"`
+      + ` style="display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:10px;background:#000"`
+      + ` allow="autoplay; fullscreen" allowfullscreen></iframe></div>`;
+  };
+
   const FR = (cx, y, num, den, o = {}) => {
     const fs = o.fs || 18, c = o.c || INK, op = o.op === undefined ? 1 : o.op;
     const w = o.w || Math.max(String(num).length, String(den).length) * fs * 0.62;
@@ -1385,6 +1391,36 @@ window.DECK = window.DECK || [];
           ]);
         },
         caption: '只到「答」這一層——<b>為什麼錯，回前面的練習頁點題號看詳解</b>。'
+      },
+
+      {
+        sec: '4-1', secName: '因式分解法解一元二次方程式',
+        title: '解說影片｜相乘等於0',
+        points: [
+          '按影片中間的 ▶ 開始播放。',
+          '看完按「下一頁」，看下一支。'
+        ],
+        visual: (h) => driveVideo(h, '1CxEEBb-Je4UYlXMNTkhXkaDNNlDbPkZJ'),
+        caption: '要連網路才看得到。'
+      },
+      {
+        sec: '4-1', secName: '因式分解法解一元二次方程式',
+        title: '解說影片｜代進去會成立就是解',
+        points: [
+          '按影片中間的 ▶ 開始播放。',
+          '看完按「下一頁」，看下一支。'
+        ],
+        visual: (h) => driveVideo(h, '1H33IshPkvc-sFgnoEdNhLbI5YNUloot8'),
+        caption: '要連網路才看得到。'
+      },
+      {
+        sec: '4-1', secName: '因式分解法解一元二次方程式',
+        title: '解說影片｜看右邊再選工具',
+        points: [
+          '按影片中間的 ▶ 開始播放。'
+        ],
+        visual: (h) => driveVideo(h, '1ijTv0WLKsupLUgpmClmL3JWkR5kgF9sI'),
+        caption: '要連網路才看得到。'
       },
 
       {
