@@ -1216,13 +1216,30 @@ window.DECK = window.DECK || [];
         visual: (h) => {
           const row = (y, q, a, col) => BOX(20, y, 400, 58, { r: 12, fill: '#fff', stroke: col, sw: 2 })
             + TX(40, y + 36, q, { fs: 16, c: INK }) + TX(400, y + 37, a, { anchor: 'end', fs: 20, c: col });
+
+          const three = () => {
+            const at = (x) => [[x + 50, 66], [x, 190], [x + 132, 190]];
+            const panel = (x, name, note, col, inner) => TX(x + 66, 38, name, { anchor: 'middle', fs: 17, c: col })
+              + inner(...at(x)) + TX(x + 66, 226, note, { anchor: 'middle', fs: 16, c: INK });
+            return panel(6, '外心：中垂線', '到三頂點一樣遠', BLU, (A, B, Cc) => {
+              const O = circum(A, B, Cc);
+              return PG([A, B, Cc]) + [[A, B], [B, Cc], [Cc, A]].map(([p, q]) => { const M = V.mid(p, q); return L(M, O, BLU, 2.4) + RA(M, q, O, 7, BLU); }).join('')
+                + [A, B, Cc].map(p => L(O, p, RED, 2, '5 4')).join('') + PT(O, RED) + NM(O, 'O', 10, 25, RED, 15);
+            }) + panel(154, '內心：角平分線', '到三邊一樣遠', AMB, (A, B, Cc) => {
+              const { I, r } = incen(A, B, Cc), F = foot(I, B, Cc);
+              return PG([A, B, Cc]) + CI(I, r, { stroke: RED, sw: 1.8, dash: '5 4' }) + [A, B, Cc].map(p => L(p, I, AMB, 2.4)).join('')
+                + L(I, F, RED, 2.4) + RA(F, Cc, I, 7, RED) + PT(I, RED) + NM(I, 'I', 12, -7, RED, 15);
+            }) + panel(302, '重心：中線', '平衡點，2：1', GRN, (A, B, Cc) => {
+              const G = cen(A, B, Cc);
+              return PG([A, B, Cc]) + [[A, B, Cc], [B, Cc, A], [Cc, A, B]].map(([p, q, r]) => L(p, V.mid(q, r), GRN, 2.4)).join('')
+                + PT(G, RED) + NM(G, 'G', 24, 5, RED, 15);
+            });
+          };
           SV.stepper(h, SECVB, [
+            { t: '每個心都是<b>三條線</b>的交點——先看是哪三條線。', d: () => SECBG + `<g transform="translate(0,14)">${three()}</g>` },
             { t: '三個心，問的是同一件事：<b>你想跟誰一樣遠？</b>',
               d: () => SECBG + row(24, '跟三個地點（頂點）一樣遠', '外心', BLU) + row(96, '跟三條路（邊）一樣遠', '內心', AMB)
                 + row(168, '讓三角形紙板平衡', '重心', GRN) + TX(220, 262, '煙火施放點・噴水池・紙板平衡（課本三個情境）', { anchor: 'middle', fs: 14, c: GREY }) },
-            { t: '每個心都是<b>三條線</b>的交點——先分清楚是哪三條線。',
-              d: () => SECBG + row(24, '外心　＝　三邊的中垂線', '頂點', BLU) + row(96, '內心　＝　三個角的角平分線', '邊', AMB)
-                + row(168, '重心　＝　三條中線', '平衡', GRN) + TX(220, 262, '口訣：外頂內邊', { anchor: 'middle', fs: 16, c: INK }) },
             { t: '整節只有兩件事。', d: k => SECBG + TX(220, 40, '整節只做兩件事', { anchor: 'middle', fs: 16, c: GREY })
                 + TX(220, 120, '哪三條線？　跟誰等距？　在哪裡？', { anchor: 'middle', fs: 19, c: INK })
                 + secActOne(['① 先分清楚三種線', '② 再用它的性質算'], k) }
@@ -2188,6 +2205,31 @@ window.DECK = window.DECK || [];
           ]);
         },
         caption: '只到「答」這一層——<b>為什麼錯，回前面的自我評量頁點題號看詳解</b>。'
+      },
+
+      {
+        sec: '3-2', secName: '三角形的外心、內心與重心',
+        title: '網路資源',
+        points: [
+          '均一製作的 <b>GeoGebra 動態圖</b>：外心、內心、重心。',
+          '點「三角形的心」按鈕，在新分頁打開；再從「目錄」選單元。',
+          '拖動 A、B、C 三點，看外心的位置怎麼變。'
+        ],
+        visual: (h) => {
+          const URL_GGB = 'https://www.geogebra.org/m/ykvd5aph';
+          h.innerHTML = `<div style="width:100%">`
+            + `<a href="${URL_GGB}" target="_blank" rel="noopener"`
+            + ` style="display:block;margin-bottom:14px;padding:12px 16px;border:1.6px solid ${BLU};border-radius:11px;background:#f5f8ff;text-decoration:none">`
+            + `<div style="font-size:14px;color:${GREY}">GeoGebra・均一製作</div>`
+            + `<div style="font-size:21px;font-weight:800;color:${BLU};margin:2px 0">三角形的心 ↗</div>`
+            + `<div style="font-size:13px;color:${GREY};word-break:break-all">${URL_GGB}</div></a>`
+
+            + `<div style="padding:0 16px;font-size:17px;line-height:2;color:${INK}"><div style="font-size:14px;color:${GREY}">目錄</div>`
+            + ['外心的位置', '外心的角度關係', '內心的位置', '重心三等分三角形'].map((t, i) => `<div>${i + 1}. ${t}</div>`).join('')
+            + `</div>`
+            + `</div>`;
+        },
+        caption: '要連網路才打得開；看完關掉分頁就回到這裡。'
       },
 
       {
