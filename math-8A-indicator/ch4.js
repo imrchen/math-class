@@ -2166,6 +2166,26 @@ window.DECK = window.DECK || [];
       },
 
       {
+        sec: '4-2', secName: '配方法與一元二次方程式的公式解',
+        title: '解說影片｜開根號記得正負',
+        points: [
+          '按影片中間的 ▶ 開始播放。',
+          '看完按「下一頁」，看下一支。'
+        ],
+        visual: (h) => driveVideo(h, '1Oq6YaANALmQnvaTGyVV7O1HsMEeb-sqL'),
+        caption: '要連網路才看得到。'
+      },
+      {
+        sec: '4-2', secName: '配方法與一元二次方程式的公式解',
+        title: '解說影片｜公式怎麼用',
+        points: [
+          '按影片中間的 ▶ 開始播放。'
+        ],
+        visual: (h) => driveVideo(h, '1Att5TZlHcrtd_vWrDC_G3eo_pt1wn9gf'),
+        caption: '要連網路才看得到。'
+      },
+
+      {
         sec: '4-3', secName: '一元二次方程式的應用',
         title: '這一節在做三件事',
         points: [
