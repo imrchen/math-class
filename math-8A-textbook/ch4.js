@@ -74,6 +74,21 @@ window.DECK = window.DECK || [];
     return `<svg viewBox="-8 -8 368.7 198.35" preserveAspectRatio="xMidYMid meet" style="display:block;width:100%;height:100%" font-family="'Noto Sans TC','PingFang TC',sans-serif">${g}</svg>`;
   })();
 
+  Object.assign(window.FIGURES_LOCAL, (() => {
+    const T = (x, y, t, a = 'middle', i = 1) => `<text x="${x}" y="${y}" text-anchor="${a}" font-size="28" font-weight="700" ${i ? 'font-style="italic" ' : ''}fill="#17212B">${t}</text>`;
+    const R = (x, y, w, h, f) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" stroke="#17212B" stroke-width="2.4"/>`;
+    const W = (vb, g) => `<svg viewBox="${vb}" preserveAspectRatio="xMidYMid meet" style="display:block;width:100%;height:100%" font-family="'Noto Sans TC','PingFang TC',sans-serif">${g}</svg>`;
+    return {
+      'lawn-edge-roads-15': W('-92 -58 368 336', R(0, 0, 240, 240, '#FFFFFF') + R(0, 0, 178, 178, '#CFE6F5')
+        + T(-46, 116, '15', 'middle', 0) + T(-46, 148, '公尺', 'middle', 0) + T(209, 268, 'x') + T(258, 218, 'x')),
+      'square-rect-abfe-8': W('-32 -84 324 230', R(0, 0, 110, 110, '#EAF3FB') + R(110, 0, 150, 110, '#FFFFFF')
+        + T(-12, -10, 'A') + T(110, -10, 'D') + T(272, -10, 'E') + T(-12, 138, 'B') + T(110, 138, 'C') + T(272, 138, 'F') + T(190, 138, '8', 'middle', 0)),
+      'lawn-two-roads-8-6': W('-40 -88 388 312', R(0, 0, 250, 188, '#CFE6F5') + R(75, 0, 44, 188, '#FFFFFF') + R(0, 79, 250, 22, '#FFFFFF')
+        + '<path d="M76.2,80.2 H117.8 V99.8 H76.2 Z" fill="#FFFFFF"/>'
+        + T(125, -12, '8 公尺', 'middle', 0) + T(258, 104, '6 公尺', 'start', 0) + T(-20, 82, 'C') + T(-20, 116, 'D') + T(72, 216, 'A') + T(122, 216, 'B'))
+    };
+  })());
+
   const mapCards = (rows) => svg('0 0 440 250', rows.map(([n, q, a, col], i) => {
     const y = 6 + i * 82;
     return BOX(20, y, 400, 68, { r: 14, fill: '#fff', stroke: col, sw: 2 }) +
@@ -857,6 +872,164 @@ window.DECK = window.DECK || [];
           ]);
         },
         caption: '點任一題號看逐行詳解；「回題目列表」可以再挑下一題。'
+      },
+
+      {
+        sec: '4-2', secName: '配方法與一元二次方程式的公式解',
+        title: '對答案｜課堂評量 ①（選擇 1～10）',
+        points: [
+          '<b>先對答案，再檢討。</b>這一頁只給答案，不給過程。',
+          '交換改：按右上角 <b>🔍 放大</b> 投成整頁（那一層字最大），老師唸題號，學生照著改同學的卷子。',
+          '改完再往後翻——後面每一頁是<b>逐題詳解</b>，點題號就展開。'
+        ],
+        visual: (h) => {
+          if (typeof PRACTICE === 'undefined') {
+            h.innerHTML = '<div>對答案（需 practice.js）</div>'; return;
+          }
+          PRACTICE.answerKey(h, '4-2', [
+            { label: '選擇 1～10（印 34–35）', cols: 4, items: [
+              ['1', '評選1'], ['2', '評選2'], ['3', '評選3'], ['4', '評選4'], ['5', '評選5'], ['6', '評選6'], ['7', '評選7'], ['8', '評選8'], ['9', '評選9'], ['10', '評選10']
+            ] }
+          ]);
+        },
+        caption: '只到「答」這一層——為什麼錯，留到後面的詳解頁再講。'
+      },
+      {
+        sec: '4-2', secName: '配方法與一元二次方程式的公式解',
+        title: '對答案｜課堂評量 ②（填充、計算）',
+        points: [
+          '<b>先對答案，再檢討。</b>這一頁只給答案，不給過程。',
+          '交換改：按右上角 <b>🔍 放大</b> 投成整頁（那一層字最大），老師唸題號，學生照著改同學的卷子。',
+          '改完再往後翻——後面每一頁是<b>逐題詳解</b>，點題號就展開。'
+        ],
+        visual: (h) => {
+          if (typeof PRACTICE === 'undefined') {
+            h.innerHTML = '<div>對答案（需 practice.js）</div>'; return;
+          }
+          PRACTICE.answerKey(h, '4-2', [
+            { label: '填充（印 35）', cols: 2, items: [
+              ['填 1(1)(2)', '評填1 ①'], ['填 1(3)(4)', '評填1 ②'], ['填 1(5)(6)', '評填1 ③'], ['填 1(7)', '評填1 ④'], ['填 1(8)', '評填1 ⑤'], ['填 2', '評填2'], ['填 3', '評填3']
+            ] },
+            { label: '計算（印 36）', cols: 2, items: [
+              ['計 1', '評計1'], ['計 2', '評計2']
+            ] }
+          ]);
+        },
+        caption: '只到「答」這一層——為什麼錯，留到後面的詳解頁再講。'
+      },
+      {
+        sec: '4-2', secName: '配方法與一元二次方程式的公式解',
+        title: '檢討｜課堂評量 ①（選擇 1～4）',
+        points: [
+          '這是<b>課堂評量卷</b>：改完卷子就用這裡逐題檢討。',
+          '題號跟紙本一樣（選 / 填 / 計），老師唸題號、學生翻卷子。',
+          '點題號看<b>逐行詳解</b>，行間留白可以直接用畫筆補寫。'
+        ],
+        formula: { label: '這一節在檢討', tex: 'x=\\dfrac{-b\\pm\\sqrt{b^2-4ac}}{2a}' },
+        visual: (h) => {
+          if (typeof PRACTICE === 'undefined') {
+            h.innerHTML = '<div>檢討題目列表（需 practice.js）</div>'; return;
+          }
+          PRACTICE.page(h, '4-2', [
+            { src: '試卷・課堂評量', page: '印 34', sub: '選擇 1～4', tags: ['評選1', '評選2', '評選3', '評選4'] }
+          ]);
+        },
+        caption: '一頁最多四題，投影出去看得清楚；改完卷子照題號挑。'
+      },
+      {
+        sec: '4-2', secName: '配方法與一元二次方程式的公式解',
+        title: '檢討｜課堂評量 ②（選擇 5～8）',
+        points: [
+          '這是<b>課堂評量卷</b>：改完卷子就用這裡逐題檢討。',
+          '題號跟紙本一樣（選 / 填 / 計），老師唸題號、學生翻卷子。',
+          '點題號看<b>逐行詳解</b>，行間留白可以直接用畫筆補寫。'
+        ],
+        formula: { label: '這一節在檢討', tex: 'x=\\dfrac{-b\\pm\\sqrt{b^2-4ac}}{2a}' },
+        visual: (h) => {
+          if (typeof PRACTICE === 'undefined') {
+            h.innerHTML = '<div>檢討題目列表（需 practice.js）</div>'; return;
+          }
+          PRACTICE.page(h, '4-2', [
+            { src: '試卷・課堂評量', page: '印 34', sub: '選擇 5～8', tags: ['評選5', '評選6', '評選7', '評選8'] }
+          ]);
+        },
+        caption: '一頁最多四題，投影出去看得清楚；改完卷子照題號挑。'
+      },
+      {
+        sec: '4-2', secName: '配方法與一元二次方程式的公式解',
+        title: '檢討｜課堂評量 ③（選擇 9、10）',
+        points: [
+          '這是<b>課堂評量卷</b>：改完卷子就用這裡逐題檢討。',
+          '題號跟紙本一樣（選 / 填 / 計），老師唸題號、學生翻卷子。',
+          '點題號看<b>逐行詳解</b>，行間留白可以直接用畫筆補寫。'
+        ],
+        formula: { label: '這一節在檢討', tex: 'x=\\dfrac{-b\\pm\\sqrt{b^2-4ac}}{2a}' },
+        visual: (h) => {
+          if (typeof PRACTICE === 'undefined') {
+            h.innerHTML = '<div>檢討題目列表（需 practice.js）</div>'; return;
+          }
+          PRACTICE.page(h, '4-2', [
+            { src: '試卷・課堂評量', page: '印 35', sub: '選擇 9、10', tags: ['評選9', '評選10'] }
+          ]);
+        },
+        caption: '一頁最多四題，投影出去看得清楚；改完卷子照題號挑。'
+      },
+      {
+        sec: '4-2', secName: '配方法與一元二次方程式的公式解',
+        title: '檢討｜課堂評量 ④（填充 1）',
+        points: [
+          '這是<b>課堂評量卷</b>：改完卷子就用這裡逐題檢討。',
+          '題號跟紙本一樣（選 / 填 / 計），老師唸題號、學生翻卷子。',
+          '點題號看<b>逐行詳解</b>，行間留白可以直接用畫筆補寫。'
+        ],
+        formula: { label: '這一節在檢討', tex: 'x=\\dfrac{-b\\pm\\sqrt{b^2-4ac}}{2a}' },
+        visual: (h) => {
+          if (typeof PRACTICE === 'undefined') {
+            h.innerHTML = '<div>檢討題目列表（需 practice.js）</div>'; return;
+          }
+          PRACTICE.page(h, '4-2', [
+            { src: '試卷・課堂評量', page: '印 35', sub: '填充 1（八小題）', tags: ['評填1'] }
+          ]);
+        },
+        caption: '一頁最多四題，投影出去看得清楚；改完卷子照題號挑。'
+      },
+      {
+        sec: '4-2', secName: '配方法與一元二次方程式的公式解',
+        title: '檢討｜課堂評量 ⑤（填充 2、3）',
+        points: [
+          '這是<b>課堂評量卷</b>：改完卷子就用這裡逐題檢討。',
+          '題號跟紙本一樣（選 / 填 / 計），老師唸題號、學生翻卷子。',
+          '點題號看<b>逐行詳解</b>，行間留白可以直接用畫筆補寫。'
+        ],
+        formula: { label: '這一節在檢討', tex: 'x=\\dfrac{-b\\pm\\sqrt{b^2-4ac}}{2a}' },
+        visual: (h) => {
+          if (typeof PRACTICE === 'undefined') {
+            h.innerHTML = '<div>檢討題目列表（需 practice.js）</div>'; return;
+          }
+          PRACTICE.page(h, '4-2', [
+            { src: '試卷・課堂評量', page: '印 35', sub: '填充 2、3', tags: ['評填2', '評填3'] }
+          ]);
+        },
+        caption: '一頁最多四題，投影出去看得清楚；改完卷子照題號挑。'
+      },
+      {
+        sec: '4-2', secName: '配方法與一元二次方程式的公式解',
+        title: '檢討｜課堂評量 ⑥（計算 1、2）',
+        points: [
+          '這是<b>課堂評量卷</b>：改完卷子就用這裡逐題檢討。',
+          '題號跟紙本一樣（選 / 填 / 計），老師唸題號、學生翻卷子。',
+          '點題號看<b>逐行詳解</b>，行間留白可以直接用畫筆補寫。'
+        ],
+        formula: { label: '這一節在檢討', tex: 'x=\\dfrac{-b\\pm\\sqrt{b^2-4ac}}{2a}' },
+        visual: (h) => {
+          if (typeof PRACTICE === 'undefined') {
+            h.innerHTML = '<div>檢討題目列表（需 practice.js）</div>'; return;
+          }
+          PRACTICE.page(h, '4-2', [
+            { src: '試卷・課堂評量', page: '印 36', sub: '計算 1、2', tags: ['評計1', '評計2'] }
+          ]);
+        },
+        caption: '一頁最多四題，投影出去看得清楚；改完卷子照題號挑。'
       },
 
       {
@@ -1877,6 +2050,183 @@ window.DECK = window.DECK || [];
           ]);
         },
         caption: '點任一題號看逐行詳解；「回題目列表」可以再挑下一題。'
+      },
+
+      {
+        sec: '4-3', secName: '一元二次方程式的應用',
+        title: '對答案｜課堂評量 ①（選擇 1～10）',
+        points: [
+          '<b>先對答案，再檢討。</b>這一頁只給答案，不給過程。',
+          '交換改：按右上角 <b>🔍 放大</b> 投成整頁（那一層字最大），老師唸題號，學生照著改同學的卷子。',
+          '改完再往後翻——後面每一頁是<b>逐題詳解</b>，點題號就展開。'
+        ],
+        visual: (h) => {
+          if (typeof PRACTICE === 'undefined') {
+            h.innerHTML = '<div>對答案（需 practice.js）</div>'; return;
+          }
+          PRACTICE.answerKey(h, '4-3', [
+            { label: '選擇 1～10（印 37–38）', cols: 4, items: [
+              ['1', '評選1'], ['2', '評選2'], ['3', '評選3'], ['4', '評選4'], ['5', '評選5'], ['6', '評選6'], ['7', '評選7'], ['8', '評選8'], ['9', '評選9'], ['10', '評選10']
+            ] }
+          ]);
+        },
+        caption: '只到「答」這一層——為什麼錯，留到後面的詳解頁再講。'
+      },
+      {
+        sec: '4-3', secName: '一元二次方程式的應用',
+        title: '對答案｜課堂評量 ②（填充、計算）',
+        points: [
+          '<b>先對答案，再檢討。</b>這一頁只給答案，不給過程。',
+          '交換改：按右上角 <b>🔍 放大</b> 投成整頁（那一層字最大），老師唸題號，學生照著改同學的卷子。',
+          '改完再往後翻——後面每一頁是<b>逐題詳解</b>，點題號就展開。'
+        ],
+        visual: (h) => {
+          if (typeof PRACTICE === 'undefined') {
+            h.innerHTML = '<div>對答案（需 practice.js）</div>'; return;
+          }
+          PRACTICE.answerKey(h, '4-3', [
+            { label: '填充（印 38–39）', cols: 3, items: [
+              ['填 1', '評填1'], ['填 2', '評填2'], ['填 3', '評填3'], ['填 4', '評填4'], ['填 5', '評填5'], ['填 6', '評填6'], ['填 7', '評填7'], ['填 8', '評填8'], ['填 9', '評填9']
+            ] },
+            { label: '計算（印 39）', cols: 3, items: [
+              ['計 1', '評計1'], ['計 2', '評計2']
+            ] }
+          ]);
+        },
+        caption: '只到「答」這一層——為什麼錯，留到後面的詳解頁再講。'
+      },
+      {
+        sec: '4-3', secName: '一元二次方程式的應用',
+        title: '檢討｜課堂評量 ①（選擇 1～4）',
+        points: [
+          '這是<b>課堂評量卷</b>：改完卷子就用這裡逐題檢討。',
+          '題號跟紙本一樣（選 / 填 / 計），老師唸題號、學生翻卷子。',
+          '點題號看<b>逐行詳解</b>，行間留白可以直接用畫筆補寫。'
+        ],
+        formula: { label: '這一節在檢討', tex: '\\text{設}\\to\\text{列}\\to\\text{解}\\to\\text{選答案}' },
+        visual: (h) => {
+          if (typeof PRACTICE === 'undefined') {
+            h.innerHTML = '<div>檢討題目列表（需 practice.js）</div>'; return;
+          }
+          PRACTICE.page(h, '4-3', [
+            { src: '試卷・課堂評量', page: '印 37', sub: '選擇 1～4', tags: ['評選1', '評選2', '評選3', '評選4'] }
+          ]);
+        },
+        caption: '一頁最多四題，投影出去看得清楚；改完卷子照題號挑。'
+      },
+      {
+        sec: '4-3', secName: '一元二次方程式的應用',
+        title: '檢討｜課堂評量 ②（選擇 5～7）',
+        points: [
+          '這是<b>課堂評量卷</b>：改完卷子就用這裡逐題檢討。',
+          '題號跟紙本一樣（選 / 填 / 計），老師唸題號、學生翻卷子。',
+          '點題號看<b>逐行詳解</b>，行間留白可以直接用畫筆補寫。'
+        ],
+        formula: { label: '這一節在檢討', tex: '\\text{設}\\to\\text{列}\\to\\text{解}\\to\\text{選答案}' },
+        visual: (h) => {
+          if (typeof PRACTICE === 'undefined') {
+            h.innerHTML = '<div>檢討題目列表（需 practice.js）</div>'; return;
+          }
+          PRACTICE.page(h, '4-3', [
+            { src: '試卷・課堂評量', page: '印 37', sub: '選擇 5～7', tags: ['評選5', '評選6', '評選7'] }
+          ]);
+        },
+        caption: '一頁最多四題，投影出去看得清楚；改完卷子照題號挑。'
+      },
+      {
+        sec: '4-3', secName: '一元二次方程式的應用',
+        title: '檢討｜課堂評量 ③（選擇 8～10）',
+        points: [
+          '這是<b>課堂評量卷</b>：改完卷子就用這裡逐題檢討。',
+          '題號跟紙本一樣（選 / 填 / 計），老師唸題號、學生翻卷子。',
+          '點題號看<b>逐行詳解</b>，行間留白可以直接用畫筆補寫。'
+        ],
+        formula: { label: '這一節在檢討', tex: '\\text{設}\\to\\text{列}\\to\\text{解}\\to\\text{選答案}' },
+        visual: (h) => {
+          if (typeof PRACTICE === 'undefined') {
+            h.innerHTML = '<div>檢討題目列表（需 practice.js）</div>'; return;
+          }
+          PRACTICE.page(h, '4-3', [
+            { src: '試卷・課堂評量', page: '印 38', sub: '選擇 8～10', tags: ['評選8', '評選9', '評選10'] }
+          ]);
+        },
+        caption: '一頁最多四題，投影出去看得清楚；改完卷子照題號挑。'
+      },
+      {
+        sec: '4-3', secName: '一元二次方程式的應用',
+        title: '檢討｜課堂評量 ④（填充 1～4）',
+        points: [
+          '這是<b>課堂評量卷</b>：改完卷子就用這裡逐題檢討。',
+          '題號跟紙本一樣（選 / 填 / 計），老師唸題號、學生翻卷子。',
+          '點題號看<b>逐行詳解</b>，行間留白可以直接用畫筆補寫。'
+        ],
+        formula: { label: '這一節在檢討', tex: '\\text{設}\\to\\text{列}\\to\\text{解}\\to\\text{選答案}' },
+        visual: (h) => {
+          if (typeof PRACTICE === 'undefined') {
+            h.innerHTML = '<div>檢討題目列表（需 practice.js）</div>'; return;
+          }
+          PRACTICE.page(h, '4-3', [
+            { src: '試卷・課堂評量', page: '印 38', sub: '填充 1～4', tags: ['評填1', '評填2', '評填3', '評填4'] }
+          ]);
+        },
+        caption: '一頁最多四題，投影出去看得清楚；改完卷子照題號挑。'
+      },
+      {
+        sec: '4-3', secName: '一元二次方程式的應用',
+        title: '檢討｜課堂評量 ⑤（填充 5～7）',
+        points: [
+          '這是<b>課堂評量卷</b>：改完卷子就用這裡逐題檢討。',
+          '題號跟紙本一樣（選 / 填 / 計），老師唸題號、學生翻卷子。',
+          '點題號看<b>逐行詳解</b>，行間留白可以直接用畫筆補寫。'
+        ],
+        formula: { label: '這一節在檢討', tex: '\\text{設}\\to\\text{列}\\to\\text{解}\\to\\text{選答案}' },
+        visual: (h) => {
+          if (typeof PRACTICE === 'undefined') {
+            h.innerHTML = '<div>檢討題目列表（需 practice.js）</div>'; return;
+          }
+          PRACTICE.page(h, '4-3', [
+            { src: '試卷・課堂評量', page: '印 38', sub: '填充 5～7', tags: ['評填5', '評填6', '評填7'] }
+          ]);
+        },
+        caption: '一頁最多四題，投影出去看得清楚；改完卷子照題號挑。'
+      },
+      {
+        sec: '4-3', secName: '一元二次方程式的應用',
+        title: '檢討｜課堂評量 ⑥（填充 8、9）',
+        points: [
+          '這是<b>課堂評量卷</b>：改完卷子就用這裡逐題檢討。',
+          '題號跟紙本一樣（選 / 填 / 計），老師唸題號、學生翻卷子。',
+          '點題號看<b>逐行詳解</b>，行間留白可以直接用畫筆補寫。'
+        ],
+        formula: { label: '這一節在檢討', tex: '\\text{設}\\to\\text{列}\\to\\text{解}\\to\\text{選答案}' },
+        visual: (h) => {
+          if (typeof PRACTICE === 'undefined') {
+            h.innerHTML = '<div>檢討題目列表（需 practice.js）</div>'; return;
+          }
+          PRACTICE.page(h, '4-3', [
+            { src: '試卷・課堂評量', page: '印 39', sub: '填充 8、9', tags: ['評填8', '評填9'] }
+          ]);
+        },
+        caption: '一頁最多四題，投影出去看得清楚；改完卷子照題號挑。'
+      },
+      {
+        sec: '4-3', secName: '一元二次方程式的應用',
+        title: '檢討｜課堂評量 ⑦（計算 1、2）',
+        points: [
+          '這是<b>課堂評量卷</b>：改完卷子就用這裡逐題檢討。',
+          '題號跟紙本一樣（選 / 填 / 計），老師唸題號、學生翻卷子。',
+          '點題號看<b>逐行詳解</b>，行間留白可以直接用畫筆補寫。'
+        ],
+        formula: { label: '這一節在檢討', tex: '\\text{設}\\to\\text{列}\\to\\text{解}\\to\\text{選答案}' },
+        visual: (h) => {
+          if (typeof PRACTICE === 'undefined') {
+            h.innerHTML = '<div>檢討題目列表（需 practice.js）</div>'; return;
+          }
+          PRACTICE.page(h, '4-3', [
+            { src: '試卷・課堂評量', page: '印 39', sub: '計算 1、2', tags: ['評計1', '評計2'] }
+          ]);
+        },
+        caption: '一頁最多四題，投影出去看得清楚；改完卷子照題號挑。'
       },
 
       {
