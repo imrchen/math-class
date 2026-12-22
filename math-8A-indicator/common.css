@@ -391,3 +391,41 @@ body:not(.bd-open) .bd-qnext { display: none; }
 :root[data-theme="warm"] .slide-visual { background: linear-gradient(180deg, #fcfaf6, #f6f1e9); }
 :root[data-theme="warm"] .progress-track { background: #e6dccd; }
 :root[data-theme="warm"] .formula .formula-label .pgref { background: #efe8dd; color: var(--muted); }
+
+/* ---------- 14. 投影模式（stage-mode.js；Roger 2026-12-22，三站相同） ----------
+   教具列「投影」鈕把 <html> 加上 `stage-on` 才生效，預設版面不受影響。
+   收起上方標題列、下方翻頁列（只留頁碼小字）與目錄（改成疊在投影片上），投影片撐滿畫面，圖的那一欄加寬。
+   1366×768 實測：投影片佔畫面 58% → 92%；810 的 1024×599：73% → 89%，圖從 0.32 倍變成 1.13 倍。 */
+#dkStage.active { background: var(--edition); color: #fff; }
+.stage-on .topbar { display: none; }
+.stage-on .body { grid-template-columns: minmax(0, 1fr); }
+.stage-on .stage { padding: 8px 78px 8px 10px; }
+.stage-on .slide { padding: 16px 22px; }
+.stage-on .slide-visual { padding: 12px; }
+.stage-on .controlbar { position: fixed; right: 10px; bottom: 6px; width: 62px; padding: 0; justify-content: center; pointer-events: none; }
+.stage-on .controlbar .nav-btn, .stage-on .progress-track { display: none; }
+.stage-on .progress-text { min-width: 0; font-size: 12px; text-align: center; }
+.stage-on .toc {
+  position: fixed; inset: 0 auto 0 0; z-index: 30; width: min(320px, 86vw);
+  background: #fff; box-shadow: var(--shadow); transform: none; transition: none;
+}
+:root[data-theme="warm"].stage-on .toc { background: #faf7f1; }
+@media (max-width: 1080px) {
+  .stage-on .app .toc { display: none; }
+  .stage-on .app .toc.open { display: block; }
+}
+@media (min-width: 900px) {
+  .stage-on .slide:not(.divider) {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    grid-template-rows: minmax(0, 1fr);
+    gap: 18px; overflow: hidden;
+  }
+  .stage-on .slide-info, .stage-on .slide-visual { overflow: hidden; }
+  /* 左欄變窄，長公式比照第 10 節等比縮到欄寬 */
+  .stage-on .slide-info .formula mjx-container[jax="SVG"],
+  .stage-on .slide-info .formula mjx-container[jax="SVG"] > svg { max-width: 100%; }
+  .stage-on .slide-info .formula mjx-container[jax="SVG"] > svg { height: auto; }
+}
+/* 開畫筆時色盤展開，教具列高 778px，矮螢幕本來就會超出上下緣（1024×599 原本各超出 65px）。
+   這時先藏起投影鈕，不要比原本更擠；關掉畫筆就回來。 */
+@media (max-height: 790px) { .pen-on #dkStage { display: none; } }
