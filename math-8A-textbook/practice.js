@@ -187,7 +187,7 @@ window.PRACTICE = (function () {
     if (!d) return '';
     return `<div class="q-row" data-tag="${tag}" style="display:flex;gap:12px;align-items:baseline;padding:9px 0;border-radius:8px;cursor:pointer">
       <span style="flex:0 0 92px;font-size:${F.tag};font-weight:900;color:${GREY};white-space:nowrap">${rowLabel(tag, d)}</span>
-      <span style="flex:1;font-size:${F.q};color:${INK};line-height:1.5">${short(d.q, 26)}</span>
+      <span style="flex:1;font-size:${F.q};color:${INK};line-height:1.5">${short(d.q || (S(sec)[tag] || {}).q, 26)}</span>
       ${d.fig && !figSvg(d) ? `<span title="ocho 沒有這張圖，要看紙本" style="flex:0 0 auto;font-size:12px;font-weight:900;color:#8a5a00;background:#fff4d6;border:1px solid #f0dba8;border-radius:6px;padding:0 6px;white-space:nowrap">無圖</span>` : ''}
       <span style="flex:0 0 14px;text-align:right;font-size:${F.go};font-weight:900;color:${C}">›</span></div>`;
   }
