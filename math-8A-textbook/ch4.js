@@ -234,6 +234,102 @@ window.DECK = window.DECK || [];
 
       {
         sec: '4-1', secName: '因式分解法解一元二次方程式',
+        title: '對答案｜習作 ①（基礎 1～3）',
+        points: [
+          '<b>先對答案，再檢討。</b>這一頁只給答案，不給過程。',
+          '交換改：按右上角 <b>🔍 放大</b> 投成整頁，老師唸題號，學生照著改同學的習作。',
+          '改完再往後翻，後面每一頁是<b>逐題詳解</b>，點題號就展開。'
+        ],
+        visual: (h) => {
+          if (typeof PRACTICE === 'undefined') {
+            h.innerHTML = '<div>對答案（需 practice.js）</div>'; return;
+          }
+          PRACTICE.answerKey(h, '4-1', [
+            { label: '基礎 1、2（印 49）', cols: 3, items: [['1', '基礎1'], ['2', '基礎2']] },
+            { label: '基礎 3（印 50）', cols: 3, items: [['3 ①', '基礎3 ①'], ['3 ②', '基礎3 ②'], ['3 ③', '基礎3 ③'], ['3 ④', '基礎3 ④'], ['3 ⑤', '基礎3 ⑤'], ['3 ⑥', '基礎3 ⑥']] }
+          ]);
+        },
+        caption: '先改完，再看詳解。'
+      },
+      {
+        sec: '4-1', secName: '因式分解法解一元二次方程式',
+        title: '對答案｜習作 ②（基礎 4～6、精熟）',
+        points: [
+          '<b>先對答案，再檢討。</b>這一頁只給答案，不給過程。',
+          '交換改：按右上角 <b>🔍 放大</b> 投成整頁，老師唸題號，學生照著改同學的習作。',
+          '改完再往後翻，後面每一頁是<b>逐題詳解</b>，點題號就展開。'
+        ],
+        visual: (h) => {
+          if (typeof PRACTICE === 'undefined') {
+            h.innerHTML = '<div>對答案（需 practice.js）</div>'; return;
+          }
+          PRACTICE.answerKey(h, '4-1', [
+            { label: '基礎 4～6（印 51）', cols: 3, items: [['4', '基礎4'], ['5 ①', '基礎5 ①'], ['5 ②', '基礎5 ②'], ['6 ①', '基礎6 ①'], ['6 ②', '基礎6 ②']] },
+            { label: '精熟（印 52）', cols: 3, items: [['精 1', '精熟1'], ['精 2', '精熟2']] }
+          ]);
+        },
+        caption: '先改完，再看詳解。'
+      },
+      {
+        sec: '4-1', secName: '因式分解法解一元二次方程式',
+        title: '檢討｜習作 ①（基礎 1～3）',
+        points: [
+          '題號跟習作一樣：老師唸題號，學生翻習作。',
+          '<b>錯的人多的題先講。</b>',
+          '點題號看<b>逐行詳解</b>，行間留白可以用畫筆補寫。'
+        ],
+        formula: { label: '這一節在檢討', tex: 'AB=0\\;\\Rightarrow\\;A=0\\ \\text{或}\\ B=0' },
+        visual: (h) => {
+          if (typeof PRACTICE === 'undefined') {
+            h.innerHTML = '<div>檢討題目列表（需 practice.js）</div>'; return;
+          }
+          PRACTICE.page(h, '4-1', [
+            { src: '習作・基礎練習', page: '印 49–50', sub: '基礎 1～3', tags: ['基礎1', '基礎2', '基礎3'] }
+          ]);
+        },
+        caption: '點任一題號看逐行詳解；「回題目列表」可以再挑下一題。'
+      },
+      {
+        sec: '4-1', secName: '因式分解法解一元二次方程式',
+        title: '檢討｜習作 ②（基礎 4～6）',
+        points: [
+          '題號跟習作一樣：老師唸題號，學生翻習作。',
+          '<b>錯的人多的題先講。</b>',
+          '點題號看<b>逐行詳解</b>，行間留白可以用畫筆補寫。'
+        ],
+        formula: { label: '這一節在檢討', tex: 'AB=0\\;\\Rightarrow\\;A=0\\ \\text{或}\\ B=0' },
+        visual: (h) => {
+          if (typeof PRACTICE === 'undefined') {
+            h.innerHTML = '<div>檢討題目列表（需 practice.js）</div>'; return;
+          }
+          PRACTICE.page(h, '4-1', [
+            { src: '習作・基礎練習', page: '印 51', sub: '基礎 4～6', tags: ['基礎4', '基礎5', '基礎6'] }
+          ]);
+        },
+        caption: '點任一題號看逐行詳解；「回題目列表」可以再挑下一題。'
+      },
+      {
+        sec: '4-1', secName: '因式分解法解一元二次方程式',
+        title: '檢討｜習作 ③（精熟 1、2）',
+        points: [
+          '題號跟習作一樣：老師唸題號，學生翻習作。',
+          '<b>錯的人多的題先講。</b>',
+          '點題號看<b>逐行詳解</b>，行間留白可以用畫筆補寫。'
+        ],
+        formula: { label: '這一節在檢討', tex: 'AB=0\\;\\Rightarrow\\;A=0\\ \\text{或}\\ B=0' },
+        visual: (h) => {
+          if (typeof PRACTICE === 'undefined') {
+            h.innerHTML = '<div>檢討題目列表（需 practice.js）</div>'; return;
+          }
+          PRACTICE.page(h, '4-1', [
+            { src: '習作・基礎練習', page: '印 52', sub: '精熟 1、2', tags: ['精熟1', '精熟2'] }
+          ]);
+        },
+        caption: '點任一題號看逐行詳解；「回題目列表」可以再挑下一題。'
+      },
+
+      {
+        sec: '4-1', secName: '因式分解法解一元二次方程式',
         title: '對答案｜課堂評量 ①（選擇 1～10）',
         points: [
           '<b>先對答案，再檢討。</b>這一頁只給答案，不給過程。',
@@ -664,6 +760,103 @@ window.DECK = window.DECK || [];
           ]);
         },
         caption: '⑤ 也可以看成 \\((\\sqrt{3}\\,x-\\sqrt{2})^2=0\\)。'
+      },
+
+      {
+        sec: '4-2', secName: '配方法與一元二次方程式的公式解',
+        title: '對答案｜習作 ①（基礎 1～3）',
+        points: [
+          '<b>先對答案，再檢討。</b>這一頁只給答案，不給過程。',
+          '交換改：按右上角 <b>🔍 放大</b> 投成整頁，老師唸題號，學生照著改同學的習作。',
+          '改完再往後翻，後面每一頁是<b>逐題詳解</b>，點題號就展開。'
+        ],
+        visual: (h) => {
+          if (typeof PRACTICE === 'undefined') {
+            h.innerHTML = '<div>對答案（需 practice.js）</div>'; return;
+          }
+          PRACTICE.answerKey(h, '4-2', [
+            { label: '基礎 1（印 53）', cols: 1, items: [['1 ①', '基礎1 ①'], ['1 ②', '基礎1 ②']] },
+            { label: '基礎 2（印 53）', cols: 3, items: [['2 ①', '基礎2 ①'], ['2 ②', '基礎2 ②'], ['2 ③', '基礎2 ③']] },
+            { label: '基礎 3（印 54）', cols: 3, items: [['3 ①', '基礎3 ①'], ['3 ②', '基礎3 ②'], ['3 ③', '基礎3 ③'], ['3 ④', '基礎3 ④']] }
+          ]);
+        },
+        caption: '先改完，再看詳解。'
+      },
+      {
+        sec: '4-2', secName: '配方法與一元二次方程式的公式解',
+        title: '對答案｜習作 ②（基礎 4～6、精熟）',
+        points: [
+          '<b>先對答案，再檢討。</b>這一頁只給答案，不給過程。',
+          '交換改：按右上角 <b>🔍 放大</b> 投成整頁，老師唸題號，學生照著改同學的習作。',
+          '改完再往後翻，後面每一頁是<b>逐題詳解</b>，點題號就展開。'
+        ],
+        visual: (h) => {
+          if (typeof PRACTICE === 'undefined') {
+            h.innerHTML = '<div>對答案（需 practice.js）</div>'; return;
+          }
+          PRACTICE.answerKey(h, '4-2', [
+            { label: '基礎 4、5（印 55、56）', cols: 2, items: [['4', '基礎4'], ['5 ①', '基礎5 ①'], ['5 ②', '基礎5 ②'], ['5 ③', '基礎5 ③']] },
+            { label: '基礎 6、精熟（印 56）', cols: 2, items: [['6', '基礎6'], ['精 1', '精熟1'], ['精 2', '精熟2']] }
+          ]);
+        },
+        caption: '先改完，再看詳解。'
+      },
+      {
+        sec: '4-2', secName: '配方法與一元二次方程式的公式解',
+        title: '檢討｜習作 ①（基礎 1～3）',
+        points: [
+          '題號跟習作一樣：老師唸題號，學生翻習作。',
+          '<b>錯的人多的題先講。</b>',
+          '點題號看<b>逐行詳解</b>，行間留白可以用畫筆補寫。'
+        ],
+        formula: { label: '這一節在檢討', tex: 'x=\\dfrac{-b\\pm\\sqrt{b^2-4ac}}{2a}' },
+        visual: (h) => {
+          if (typeof PRACTICE === 'undefined') {
+            h.innerHTML = '<div>檢討題目列表（需 practice.js）</div>'; return;
+          }
+          PRACTICE.page(h, '4-2', [
+            { src: '習作・基礎練習', page: '印 53–54', sub: '基礎 1～3', tags: ['基礎1', '基礎2', '基礎3'] }
+          ]);
+        },
+        caption: '點任一題號看逐行詳解；「回題目列表」可以再挑下一題。'
+      },
+      {
+        sec: '4-2', secName: '配方法與一元二次方程式的公式解',
+        title: '檢討｜習作 ②（基礎 4～6）',
+        points: [
+          '題號跟習作一樣：老師唸題號，學生翻習作。',
+          '<b>錯的人多的題先講。</b>',
+          '點題號看<b>逐行詳解</b>，行間留白可以用畫筆補寫。'
+        ],
+        formula: { label: '這一節在檢討', tex: 'x=\\dfrac{-b\\pm\\sqrt{b^2-4ac}}{2a}' },
+        visual: (h) => {
+          if (typeof PRACTICE === 'undefined') {
+            h.innerHTML = '<div>檢討題目列表（需 practice.js）</div>'; return;
+          }
+          PRACTICE.page(h, '4-2', [
+            { src: '習作・基礎練習', page: '印 55–56', sub: '基礎 4～6', tags: ['基礎4', '基礎5', '基礎6'] }
+          ]);
+        },
+        caption: '點任一題號看逐行詳解；「回題目列表」可以再挑下一題。'
+      },
+      {
+        sec: '4-2', secName: '配方法與一元二次方程式的公式解',
+        title: '檢討｜習作 ③（精熟 1、2）',
+        points: [
+          '題號跟習作一樣：老師唸題號，學生翻習作。',
+          '<b>錯的人多的題先講。</b>',
+          '點題號看<b>逐行詳解</b>，行間留白可以用畫筆補寫。'
+        ],
+        formula: { label: '這一節在檢討', tex: 'x=\\dfrac{-b\\pm\\sqrt{b^2-4ac}}{2a}' },
+        visual: (h) => {
+          if (typeof PRACTICE === 'undefined') {
+            h.innerHTML = '<div>檢討題目列表（需 practice.js）</div>'; return;
+          }
+          PRACTICE.page(h, '4-2', [
+            { src: '習作・基礎練習', page: '印 56', sub: '精熟 1、2', tags: ['精熟1', '精熟2'] }
+          ]);
+        },
+        caption: '點任一題號看逐行詳解；「回題目列表」可以再挑下一題。'
       },
 
       {
@@ -1607,6 +1800,83 @@ window.DECK = window.DECK || [];
           ]);
         },
         caption: '按「下一步」，一次出現一行。'
+      },
+
+      {
+        sec: '4-3', secName: '一元二次方程式的應用',
+        title: '對答案｜習作（基礎 1～5、精熟）',
+        points: [
+          '<b>先對答案，再檢討。</b>這一頁只給答案，不給過程。',
+          '交換改：按右上角 <b>🔍 放大</b> 投成整頁，老師唸題號，學生照著改同學的習作。',
+          '改完再往後翻，後面每一頁是<b>逐題詳解</b>，點題號就展開。'
+        ],
+        visual: (h) => {
+          if (typeof PRACTICE === 'undefined') {
+            h.innerHTML = '<div>對答案（需 practice.js）</div>'; return;
+          }
+          PRACTICE.answerKey(h, '4-3', [
+            { label: '基礎 1～5（印 57～59）', cols: 3, items: [['1', '基礎1'], ['2', '基礎2'], ['3', '基礎3'], ['4', '基礎4'], ['5', '基礎5']] },
+            { label: '精熟（印 59）', cols: 3, items: [['精 1 ①', '精熟1 ①'], ['精 1 ②', '精熟1 ②']] }
+          ]);
+        },
+        caption: '先改完，再看詳解。'
+      },
+      {
+        sec: '4-3', secName: '一元二次方程式的應用',
+        title: '檢討｜習作 ①（基礎 1、2）',
+        points: [
+          '題號跟習作一樣：老師唸題號，學生翻習作。',
+          '<b>錯的人多的題先講。</b>',
+          '點題號看<b>逐行詳解</b>，行間留白可以用畫筆補寫。'
+        ],
+        formula: { label: '這一節在檢討', tex: '\\text{設}\\to\\text{列}\\to\\text{解}\\to\\text{選答案}' },
+        visual: (h) => {
+          if (typeof PRACTICE === 'undefined') {
+            h.innerHTML = '<div>檢討題目列表（需 practice.js）</div>'; return;
+          }
+          PRACTICE.page(h, '4-3', [
+            { src: '習作・基礎練習', page: '印 57', sub: '基礎 1、2', tags: ['基礎1', '基礎2'] }
+          ]);
+        },
+        caption: '點任一題號看逐行詳解；「回題目列表」可以再挑下一題。'
+      },
+      {
+        sec: '4-3', secName: '一元二次方程式的應用',
+        title: '檢討｜習作 ②（基礎 3、4）',
+        points: [
+          '題號跟習作一樣：老師唸題號，學生翻習作。',
+          '<b>錯的人多的題先講。</b>',
+          '點題號看<b>逐行詳解</b>，行間留白可以用畫筆補寫。'
+        ],
+        formula: { label: '這一節在檢討', tex: '\\text{設}\\to\\text{列}\\to\\text{解}\\to\\text{選答案}' },
+        visual: (h) => {
+          if (typeof PRACTICE === 'undefined') {
+            h.innerHTML = '<div>檢討題目列表（需 practice.js）</div>'; return;
+          }
+          PRACTICE.page(h, '4-3', [
+            { src: '習作・基礎練習', page: '印 58', sub: '基礎 3、4', tags: ['基礎3', '基礎4'] }
+          ]);
+        },
+        caption: '點任一題號看逐行詳解；「回題目列表」可以再挑下一題。'
+      },
+      {
+        sec: '4-3', secName: '一元二次方程式的應用',
+        title: '檢討｜習作 ③（基礎 5、精熟 1）',
+        points: [
+          '題號跟習作一樣：老師唸題號，學生翻習作。',
+          '<b>錯的人多的題先講。</b>',
+          '點題號看<b>逐行詳解</b>，行間留白可以用畫筆補寫。'
+        ],
+        formula: { label: '這一節在檢討', tex: '\\text{設}\\to\\text{列}\\to\\text{解}\\to\\text{選答案}' },
+        visual: (h) => {
+          if (typeof PRACTICE === 'undefined') {
+            h.innerHTML = '<div>檢討題目列表（需 practice.js）</div>'; return;
+          }
+          PRACTICE.page(h, '4-3', [
+            { src: '習作・基礎練習', page: '印 59', sub: '基礎 5、精熟 1', tags: ['基礎5', '精熟1'] }
+          ]);
+        },
+        caption: '點任一題號看逐行詳解；「回題目列表」可以再挑下一題。'
       },
 
       {

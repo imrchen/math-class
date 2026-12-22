@@ -141,6 +141,15 @@ window.ANSWER_KEY = (function () {
       } else akLayout(root, 'cols');
 
       cur.fit(host, 0.3);
+
+      const recheck = () => {
+        if (!root.isConnected || root.closest('#zoomBody')) return;
+        const z0 = root.style.zoom, over = () => [...root.querySelectorAll('.ak-a')].some(a => a.scrollWidth - a.clientWidth > 1);
+        let z = parseFloat(z0) || 1;
+        for (let i = 0; i < 8 && over(); i++) { z *= 0.97; root.style.zoom = z.toFixed(3); }
+        if (over()) root.style.zoom = z0;
+      };
+      clearTimeout(root._akRecheck); root._akRecheck = setTimeout(recheck, 900);
       return;
     }
 
