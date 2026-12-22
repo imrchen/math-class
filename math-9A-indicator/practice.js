@@ -175,7 +175,7 @@ window.PRACTICE = (function () {
         ${hasFig ? `<div class="q-fig" style="flex:0 0 44%;min-width:0;overflow:hidden;background:#fff;border:1.5px solid #dce3ee;border-radius:14px;padding:6px;display:flex;align-items:center;justify-content:center"></div>` : ''}
         <div class="q-stepbox" style="position:relative;flex:1 1 0;min-width:0;background:#fff;border:1.5px solid #dce3ee;border-radius:14px;padding:12px 16px 26px">
           ${(d.segs && d.segs.length > 1 && lines.length > 10) ? `<div class="q-seg" style="position:absolute;right:10px;bottom:5px;font-size:11.5px;font-weight:900;color:${GREY}"></div>` : ''}
-          <div class="q-steps" style="display:flex;flex-direction:column;gap:20px">${stepsHtml}</div>
+          <div class="q-steps" style="display:flex;flex-direction:column;gap:${sec === '九下1-1' && lines.length > 8 ? 9 : 20}px">${stepsHtml}</div>
         </div>
       </div>
       <div style="display:flex;gap:8px;justify-content:center">

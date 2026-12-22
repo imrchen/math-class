@@ -209,7 +209,7 @@
    只寫「指標版」的話兩個指標版就只剩顏色可分。 */
 .zoom-bar { border-bottom: 3px solid var(--edition); }
 .zoom-badge::before {
-  content: "九上 指標版";
+  content: "九年級 指標版";
   display: inline-block;
   margin-right: 10px;
   padding: 2px 9px;

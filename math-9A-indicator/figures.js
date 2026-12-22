@@ -44,6 +44,10 @@ window.FIG = (function () {
     if (!fig || typeof fig === 'string') return 0;
 
     if (fig.type === 'ratio-table') return Math.max(0, (fig.rulesAfter || []).length);
+    if (fig.type === 'coordinate-graph') {
+      const a = cgAccents(fig), st = a.map(e => e.step).filter(v => typeof v === 'number');
+      return st.length ? Math.max(...st) : a.length;
+    }
     const els = accentEls(fig).concat(...(fig.shapes || []).map(accentEls));
     const steps = els.map(e => e.step).filter(v => typeof v === 'number');
     return steps.length ? Math.max(...steps) : els.length;
@@ -727,6 +731,155 @@ window.FIG = (function () {
     return growToLabels(W, H, g);
   }
 
+  const CG_POS = { above: [0, -1], below: [0, 1], left: [-1, 0], right: [1, 0],
+    'above-left': [-1, -1], 'above-right': [1, -1], 'below-left': [-1, 1], 'below-right': [1, 1] };
+  const CG_COL = { blue: '#1565C0', purple: '#7B1FA2' };
+  const own = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+  const cgWidth = (t, fs) => { let w = 0; for (const ch of t) w += (ch.charCodeAt(0) > 0x2000 && !/[⁰-₉−]/.test(ch) ? 1 : 0.6) * fs; return w; };
+  const cgMinus = (t) => t.replace(/-/g, '−');
+
+  function cgRich(src, fs) {
+    const ffs = fs * 0.82, parts = [];
+    let frac = false, w = 0;
+    String(src).replace(/\$/g, '').split(/(\\frac\{[^{}]+\}\{[^{}]+\})/).filter(Boolean).forEach(p => {
+      const m = /^\\frac\{([^{}]+)\}\{([^{}]+)\}$/.exec(p);
+      if (m) {
+        const n = cgMinus(tx(m[1])), d = cgMinus(tx(m[2])), pw = Math.max(cgWidth(n, ffs), cgWidth(d, ffs)) + 5;
+        parts.push({ n, d, w: pw }); w += pw; frac = true;
+      } else { const t = cgMinus(tx(p)), pw = cgWidth(t, fs); parts.push({ t, w: pw }); w += pw; }
+    });
+    return { parts, w, h: fs * (frac ? 2.05 : 1.05), fs, ffs };
+  }
+  function cgDraw(r, cx, cy, col) {
+    let x = cx - r.w / 2, g = '';
+    r.parts.forEach(p => {
+      const mx = x + p.w / 2;
+      if (p.t !== undefined) g += T(mx, cy + r.fs * 0.36, p.t, { fs: r.fs, c: col });
+      else g += T(mx, cy - 3.5, p.n, { fs: r.ffs, c: col }) + T(mx, cy + r.ffs * 0.72 + 3.5, p.d, { fs: r.ffs, c: col })
+        + L(x + 1.5, cy, x + p.w - 1.5, cy, { c: col, w: 1.5 });
+      x += p.w;
+    });
+    return g;
+  }
+  const cgNum = (v) => {
+    const m = typeof v === 'string' ? /^(-?\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)$/.exec(v) : null;
+    const n = m ? m[1] / m[2] : v;
+    if (typeof n !== 'number' || !isFinite(n)) throw new Error('coordinate-graph：不是數字 ' + v);
+    return n;
+  };
+
+  const cgAccents = (f) => [].concat(f.parabolas || [], f.lines || [], f.points || [], f.segments || []).filter(e => e.accent);
+  function cgLayout(f, opt, scale, FS) {
+    const [x0, x1] = f.x, [y0, y1] = f.y;
+    if (!(x0 < x1 && y0 < y1 && x0 <= 0 && x1 >= 0 && y0 <= 0 && y1 >= 0)) throw new Error('coordinate-graph：視窗要包含原點');
+    const ux = (f.unit || 24) * scale, uy = (f.yUnit || f.unit || 24) * scale;
+    const AR = 10, X = (x) => (x - x0) * ux, Y = (y) => (y1 - y) * uy;
+    const acc = cgAccents(f), lim = opt.accentStep;
+    const on = (e) => !e.accent || lim === undefined || (typeof e.step === 'number' ? e.step <= lim : acc.indexOf(e) < lim);
+    const ink = (e) => {
+      if (e.color !== undefined && !own(CG_COL, e.color)) throw new Error('coordinate-graph：不認得的顏色 ' + e.color);
+      return e.accent ? ANS : CG_COL[e.color] || INK;
+    };
+    const labels = [];
+    const label = (src, ax, ay, pos, col, fs) => {
+      if (!src) return;
+      if (!own(CG_POS, pos)) throw new Error('coordinate-graph：不認得的方向 ' + pos);
+      const [hx, vy] = CG_POS[pos], r = cgRich(src, fs || FS), gap = hx && vy ? 4 : 7;
+      labels.push({ r, col, x: ax + hx * (gap + r.w / 2), y: ay + vy * (gap + r.h / 2) });
+    };
+    let g = '';
+    if (f.grid) {
+      for (let k = Math.ceil(x0 / f.grid); k * f.grid <= x1 + 1e-9; k++) g += L(X(k * f.grid), Y(y0), X(k * f.grid), Y(y1), { c: '#c9d2df', w: 1 });
+      for (let k = Math.ceil(y0 / f.grid); k * f.grid <= y1 + 1e-9; k++) g += L(X(x0), Y(k * f.grid), X(x1), Y(k * f.grid), { c: '#c9d2df', w: 1 });
+    }
+    g += L(X(x0), Y(0), X(x1), Y(0), { w: 1.8 }) + L(X(0), Y(y0), X(0), Y(y1), { w: 1.8 });
+    const tri = (p) => `<polygon points="${p.map(q => q.map(v => v.toFixed(1)).join(',')).join(' ')}" fill="${INK}"/>`;
+    g += tri([[X(x1), Y(0) - 4.5], [X(x1) + AR, Y(0)], [X(x1), Y(0) + 4.5]]) + tri([[X(0) - 4.5, Y(y1)], [X(0), Y(y1) - AR], [X(0) + 4.5, Y(y1)]]);
+    const ax = Object.assign({ x: '$x$', y: '$y$', origin: '$O$' }, f.axes || {});
+    label(ax.x, X(x1) + AR - 3, Y(0), 'right', INK);
+    label(ax.y, X(0), Y(y1) - AR + 3, 'above', INK);
+    label(ax.origin, X(0), Y(0), 'below-left', INK);
+    const tk = f.ticks || {};
+    (tk.x || []).forEach(v => { g += L(X(v), Y(0) - 4, X(v), Y(0) + 4); label(String(v), X(v), Y(0), 'below', INK, FS * 0.86); });
+    (tk.y || []).forEach(v => { g += L(X(0) - 4, Y(v), X(0) + 4, Y(v)); label(String(v), X(0), Y(v), 'left', INK, FS * 0.86); });
+    (f.parabolas || []).forEach(p => {
+      const a = cgNum(p.a);
+      if (!a) throw new Error('coordinate-graph：a 不能是 0');
+      const gen = p.b !== undefined || p.c !== undefined;
+      const b = gen ? cgNum(p.b || 0) : -2 * a * cgNum(p.h || 0);
+      const c = gen ? cgNum(p.c || 0) : a * cgNum(p.h || 0) ** 2 + cgNum(p.k || 0);
+      const F = (x) => a * x * x + b * x + c;
+
+      const cuts = [x0, x1];
+      [y0, y1].forEach(y => {
+        const D = b * b - 4 * a * (c - y);
+        if (D > 0) [-1, 1].forEach(s => { const r = (-b + s * Math.sqrt(D)) / (2 * a); if (r > x0 && r < x1) cuts.push(r); });
+      });
+      cuts.sort((m, n) => m - n);
+      const spans = [];
+      for (let k = 0; k + 1 < cuts.length; k++) {
+        const [l, h] = [cuts[k], cuts[k + 1]], m = F((l + h) / 2);
+        if (h - l > 1e-9 && m >= y0 && m <= y1) spans.push([l, h]);
+      }
+      if (!spans.length) throw new Error('coordinate-graph：曲線整條在視窗外');
+      if (!on(p)) return;
+      spans.forEach(([l, h]) => {
+        g += `<path d="M ${X(l).toFixed(2)} ${Y(F(l)).toFixed(2)} Q ${X((l + h) / 2).toFixed(2)} ${Y(F(l) + (2 * a * l + b) * (h - l) / 2).toFixed(2)} ${X(h).toFixed(2)} ${Y(F(h)).toFixed(2)}" fill="none" stroke="${ink(p)}" stroke-width="2.6"${p.dashed ? ' stroke-dasharray="6 5"' : ''}/>`;
+      });
+      if (p.label) { const lx = p.labelAt !== undefined ? p.labelAt : spans[spans.length - 1][1]; label(p.label, X(lx), Y(F(lx)), p.labelPos || 'right', ink(p)); }
+    });
+    (f.lines || []).forEach(l => {
+      if (!on(l)) return;
+      const flat = l.y !== undefined;
+      g += flat ? L(X(x0), Y(l.y), X(x1), Y(l.y), { c: ink(l), w: 1.8, dash: l.dashed }) : L(X(l.x), Y(y0), X(l.x), Y(y1), { c: ink(l), w: 1.8, dash: l.dashed });
+      if (l.label) label(l.label, flat ? X(x1) : X(l.x), flat ? Y(l.y) : Y(y1), l.labelPos || (flat ? 'right' : 'above'), ink(l));
+    });
+    const P = f.points || [];
+    (f.segments || []).forEach(s => { if (on(s)) g += L(X(P[s.from].x), Y(P[s.from].y), X(P[s.to].x), Y(P[s.to].y), { c: ink(s), dash: s.dashed }); });
+    P.forEach(p => {
+      if (!on(p)) return;
+      if (p.dot) g += `<circle cx="${X(p.x).toFixed(1)}" cy="${Y(p.y).toFixed(1)}" r="4" fill="${ink(p)}"/>`;
+      if (p.label) label(p.label, X(p.x), Y(p.y), p.pos || 'above-right', ink(p));
+    });
+    const PAD = 4, ex = labels.map(l => [l.x - l.r.w / 2, l.y - l.r.h / 2, l.x + l.r.w / 2, l.y + l.r.h / 2]);
+    const L0 = Math.min(0, ...ex.map(e => e[0])) - PAD, T0 = Math.min(-AR, ...ex.map(e => e[1])) - PAD;
+    const R0 = Math.max(X(x1) + AR, ...ex.map(e => e[2])) + PAD, B0 = Math.max(Y(y0), ...ex.map(e => e[3])) + PAD;
+
+    const draw = (dx, dy) => `<g transform="translate(${(dx - L0).toFixed(1)},${(dy - T0).toFixed(1)})">${g}</g>`
+      + labels.map(l => cgDraw(l.r, l.x + dx - L0, l.y + dy - T0, l.col)).join('');
+    return { w: R0 - L0, h: B0 - T0, draw, boxes: ex.map(e => [e[0] - L0, e[1] - T0, e[2] - L0, e[3] - T0]) };
+  }
+
+  function cgFit(figs, opt, FS, bw, bh) {
+    let lo = 0.05, hi = 20;
+    for (let k = 0; k < 26; k++) {
+      const m = (lo + hi) / 2;
+      if (figs.every(f => { const r = cgLayout(f, opt, m, FS); return r.w <= bw && r.h <= bh; })) lo = m; else hi = m;
+    }
+    return figs.map(f => cgLayout(f, opt, lo, FS));
+  }
+  function coordinateGraph(f, opt) {
+    const [r] = cgFit([f], opt, 15, 330, 350);
+
+    const TOP = r.boxes.some(b => b[1] < 26 && b[2] > r.w * 0.62) ? 40 : 0;
+    let h = r.h + TOP, body = r.draw(0, TOP);
+    if (f.caption) { body += T(r.w / 2, h + 18, tx(f.caption), { fs: 14, c: '#3b4a5e' }); h += 26; }
+    return wrap(r.w, h, body);
+  }
+
+  function optionGrid(f, opt) {
+    const CW = 190, CH = 218, HEAD = 22, TOP = 24, items = f.items || [];
+    const rs = cgFit(items.map(i => i.figure), opt, 14, CW - 8, CH - HEAD - 6);
+    const cols = Math.min(2, items.length), rows = Math.ceil(items.length / cols);
+    let g = '';
+    items.forEach((it, i) => {
+      const x = (i % cols) * CW, y = TOP + Math.floor(i / cols) * CH;
+      g += `<rect x="${x + 2}" y="${y + 2}" width="${CW - 4}" height="${CH - 4}" rx="8" fill="none" stroke="#dce3ee" stroke-width="1.4"/>`
+        + T(x + 24, y + 20, tx(it.label), { fs: 16 }) + rs[i].draw(x + (CW - rs[i].w) / 2, y + HEAD + (CH - HEAD - rs[i].h) / 2);
+    });
+    return wrap(cols * CW, TOP + rows * CH, g);
+  }
+
   const TYPES = {
     'polygon-group': polygonGroup,
     'grid-figure': gridFigure,
@@ -735,6 +888,8 @@ window.FIG = (function () {
     'ratio-table': ratioTable,
     'circle-figure': circleFigure,
     'number-line': numberLine,
+    'coordinate-graph': coordinateGraph,
+    'option-grid': optionGrid,
   };
 
   function render(fig, opt) {

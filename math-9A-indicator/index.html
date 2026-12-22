@@ -5,12 +5,12 @@
 <meta name="googlebot" content="noindex,nofollow">
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>國中數學 九上</title>
-  <meta name="description" content="國中數學 九上" />
-  <link rel="stylesheet" href="style.css?v=20261222" />
-  <link rel="stylesheet" href="common.css?v=20261222" />
-  <link rel="stylesheet" href="deck-overrides.css?v=20261222" />
-  <script src="theme.js?v=20261222"></script>
+  <title>國中數學 九年級</title>
+  <meta name="description" content="國中數學 九年級" />
+  <link rel="stylesheet" href="style.css?v=20261222b" />
+  <link rel="stylesheet" href="common.css?v=20261222b" />
+  <link rel="stylesheet" href="deck-overrides.css?v=20261222b" />
+  <script src="theme.js?v=20261222b"></script>
   <script>
     /* 九上與共通對照表不同的格子：practice.js 寫死的版本色（洋紅）跟著加深 */
     Object.assign(window.DECK_THEME.colors, { '#be185d': '#a3204f', '#fff0f5': '#f7e8ee' });
@@ -43,15 +43,15 @@
   </script>
   <!-- MathJax 改為隨站打包：教室電腦不一定有網路，CDN 掛掉整份公式就不會排版。
        來源 https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js（2026-09-13 取得）。 -->
-  <script src="../vendor/tex-svg.js?v=20261222" id="MathJax-script" async></script>
+  <script src="../vendor/tex-svg.js?v=20261222b" id="MathJax-script" async></script>
 </head>
 <body>
   <!-- 封面 -->
   <section id="cover" class="cover">
     <div class="cover-inner">
-      <p class="cover-eyebrow">108 課綱國中數學 · 第 5 冊（九上）</p>
-      <h1 class="cover-title">九上</h1>
-      <p class="cover-sub">相似形與三角比 · 圓形 · 推理證明與三角形的心</p>
+      <p class="cover-eyebrow">108 課綱國中數學 · 第 5、6 冊</p>
+      <h1 class="cover-title">九年級</h1>
+      <p class="cover-sub">相似形與三角比 · 圓形 · 推理證明與三角形的心 · 二次函數</p>
       <div class="cover-chapters" id="coverChapters"></div>
       <button class="cover-start" id="startBtn">開始複習 →</button>
       <p class="cover-hint">用 ← → 鍵翻頁，或點左側目錄跳章。空白鍵下一頁。</p>
@@ -62,7 +62,7 @@
   <div id="app" class="app hidden">
     <!-- 頂部列 -->
     <header class="topbar">
-      <button class="home-btn" id="homeBtn" title="回封面">✦ 九上</button>
+      <button class="home-btn" id="homeBtn" title="回封面">✦ 九年級</button>
       <div class="crumb" id="crumb"></div>
       <div class="top-actions">
         <button class="ghost-btn" id="tocToggle" title="目錄">☰ 目錄</button>
@@ -138,33 +138,35 @@
     </div>
   </div>
 
-  <script src="svg.js?v=20261222"></script>
+  <script src="svg.js?v=20261222b"></script>
   <!-- 九上自有：figure renderer、逐題詳解資料、練習頁與詳解視圖。
        solutions.js 由 scripts/extract_solutions_nueve.py 從 nueve 產生，不要手改。 -->
-  <script src="figures.js?v=20261222"></script>
-  <script src="solutions.js?v=20261222"></script>
-  <script src="answer-key.js?v=20261222"></script>
-  <script src="practice.js?v=20261222"></script>
-  <script src="ch0.js?v=20261222"></script>
-  <script src="ch1.js?v=20261222"></script>
-  <script src="ch2.js?v=20261222"></script>
-  <script src="ch3.js?v=20261222"></script>
-  <script src="engine.js?v=20261222"></script>
+  <script src="figures.js?v=20261222b"></script>
+  <script src="solutions.js?v=20261222b"></script>
+  <script src="answer-key.js?v=20261222b"></script>
+  <script src="practice.js?v=20261222b"></script>
+  <script src="ch0.js?v=20261222b"></script>
+  <script src="ch1.js?v=20261222b"></script>
+  <script src="ch2.js?v=20261222b"></script>
+  <script src="ch3.js?v=20261222b"></script>
+  <script src="ch4.js?v=20261222b"></script>
+  <script src="engine.js?v=20261222b"></script>
   <script>
-    /* 七上 1-1（ch0.js，2026-12-14）：engine.js 一律寫「第 N 章」，verify_deck 又要求 ch 是數字，
-       所以那一章用 ch: 0，畫面上的「第 0 章」在這裡改成「七上 第 1 章」（封面卡、目錄、章名頁、麵包屑、徽章、放大層）。
-       engine.js 不動；換頁時重畫的地方靠 MutationObserver 接著改。 */
+    /* 七上 1-1（ch0.js，2026-12-14）與九下 1-1（ch4.js，2026-12-22）：engine.js 一律寫「第 N 章」，verify_deck 又要求 ch 是數字，
+       所以用 ch: 0 與 ch: 4，畫面上的「第 0 章」「第 4 章」在這裡改成「七上 第 1 章」「九下 第 1 章」（封面卡、目錄、章名頁、麵包屑、徽章、放大層）。
+       engine.js 不動；換頁時重畫的地方靠 MutationObserver 接著改。⚠ 頁面內容不要自己寫「第 4 章」這四個字，會被改掉（寫「1～4 冊」不受影響）。 */
     (function () {
-      var FROM = '第 0 章', TO = '七上 第 1 章';
+      var MAP = [['第 0 章', '七上 第 1 章'], ['第 4 章', '九下 第 1 章']];
+      function has(t) { return MAP.some(function (m) { return t.indexOf(m[0]) >= 0; }); }
       function fix(root) {
         var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), n;
-        while ((n = w.nextNode())) if (n.nodeValue.indexOf(FROM) >= 0) n.nodeValue = n.nodeValue.split(FROM).join(TO);
+        while ((n = w.nextNode())) if (has(n.nodeValue)) n.nodeValue = MAP.reduce(function (t, m) { return t.split(m[0]).join(m[1]); }, n.nodeValue);
       }
       fix(document.body);
       new MutationObserver(function (ms) {
         ms.forEach(function (m) {
-          if (m.type === 'characterData') { if (m.target.nodeValue.indexOf(FROM) >= 0) fix(m.target.parentNode || document.body); }
-          else m.addedNodes.forEach(function (x) { if (x.nodeType === 3) { if (x.nodeValue.indexOf(FROM) >= 0) fix(x.parentNode); } else if (x.nodeType === 1) fix(x); });
+          if (m.type === 'characterData') { if (has(m.target.nodeValue)) fix(m.target.parentNode || document.body); }
+          else m.addedNodes.forEach(function (x) { if (x.nodeType === 3) { if (has(x.nodeValue)) fix(x.parentNode); } else if (x.nodeType === 1) fix(x); });
         });
       }).observe(document.body, { childList: true, subtree: true, characterData: true });
     })();
@@ -192,13 +194,13 @@
     ];
     window.TOC_GROUP_REST = '講解與隨堂';
   </script>
-  <script src="toc-sections.js?v=20261222"></script>
-  <script src="zoom-mixed.js?v=20261222"></script>
-  <script src="zoom-pan.js?v=20261222"></script>
-  <script src="board.js?v=20261222"></script>
-  <script src="highlighter.js?v=20261222"></script>
-  <script src="text-scale.js?v=20261222"></script>
-  <script src="dock-tips.js?v=20261222"></script>
-  <script src="mathjax-catchup.js?v=20261222"></script>
+  <script src="toc-sections.js?v=20261222b"></script>
+  <script src="zoom-mixed.js?v=20261222b"></script>
+  <script src="zoom-pan.js?v=20261222b"></script>
+  <script src="board.js?v=20261222b"></script>
+  <script src="highlighter.js?v=20261222b"></script>
+  <script src="text-scale.js?v=20261222b"></script>
+  <script src="dock-tips.js?v=20261222b"></script>
+  <script src="mathjax-catchup.js?v=20261222b"></script>
 </body>
 </html>
