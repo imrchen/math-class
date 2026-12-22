@@ -1137,6 +1137,196 @@ window.DECK = window.DECK || [];
 
       {
         sec: '4-3', secName: '一元二次方程式的應用',
+        title: '熱身 1｜直角三角形（一）列⁠式',
+        points: [
+          '<span style="font-size:1.25em">直角三角形的三個邊是<b>連續整數</b>，三邊分別是多少？</span>'
+        ],
+        formula: { label: '等量關係<span class="pgref">2-3 畢氏定理</span>', tex: '\\text{股}^2+\\text{股}^2=\\text{斜邊}^2' },
+        visual: (h) => {
+          const M = { anchor: 'middle' }, ax = 110, ay = 206, by = 62, cx = 302;
+          SV.stepper(h, '0 0 440 300', [
+            { t: '最短的邊設為 x', d: k => `<path d="M${ax},${by} V${ay} H${cx} Z" fill="${BLU}" fill-opacity=".1" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/><path d="M${ax},${ay - 16} h16 v16" fill="none" stroke="${INK}" stroke-width="2"/>`
+              + TX(ax - 14, (ay + by) / 2 + 7, 'x', { anchor: 'end', fs: 22, c: BLU, op: k }) },
+            { t: '連續整數：另外兩邊是 x ＋ 1、x ＋ 2', d: k => TX((ax + cx) / 2, ay + 28, 'x ＋ 1', { ...M, fs: 21, c: BLU, op: k }) },
+            { t: '最長的邊 x ＋ 2 是<b>斜邊</b>', d: k => `<g opacity="${k}">` + SV.seg(ax, by, cx, ay, RED, 4) + '</g>' + TX(222, 122, 'x ＋ 2', { fs: 21, c: RED, op: k }) },
+            { t: '畢氏定理：兩股的平方和 ＝ 斜邊的平方', d: k => TX(220, 280, 'x² ＋ (x ＋ 1)² ＝ (x ＋ 2)²', { ...M, fs: 24, c: GRN, op: k }) }
+          ]);
+        },
+        caption: '斜邊一定是最長的那一邊。'
+      },
+      {
+        sec: '4-3', secName: '一元二次方程式的應用',
+        title: '熱身 1｜直角三角形（二）求⁠解',
+        points: [
+          '<span style="font-size:1.25em">先把三個平方都<b>展開</b>，再整理成 \\(=0\\)。</span>',
+          '<span style="font-size:1.25em">邊長一定是<b>正數</b>。</span>',
+          '<span style="font-size:1.25em">算出 \\(x\\) 之後，三個邊都要寫。</span>'
+        ],
+        formula: { label: '列出來的方程式', tex: 'x^2+(x+1)^2=(x+2)^2' },
+        visual: (h) => {
+          lineSteps(h, [
+            ['展開', '\\(x^2+x^2+2x+1=x^2+4x+4\\)'],
+            ['整理', '\\(x^2-2x-3=0\\)'],
+            ['因式分解', '\\((x-3)(x+1)=0\\)'],
+            ['兩個解', '\\(x=3\\) 或 \\(x=-1\\)'],
+            ['選答案', '邊長不能是負的，\\(x=-1\\) 不合', RED],
+            ['答', '三邊是 \\(3\\)、\\(4\\)、\\(5\\)', GRN],
+            ['驗算', '\\(3^2+4^2=9+16=25=5^2\\)']
+          ]);
+        },
+        caption: '按「下一步」，一次出現一行。'
+      },
+      {
+        sec: '4-3', secName: '一元二次方程式的應用',
+        title: '熱身 2｜兩個連續正整數',
+        points: [
+          '<span style="font-size:1.25em">兩個<b>連續正整數</b>的乘積是 \\(240\\)，求這兩個數。</span>'
+        ],
+        formula: { label: '等量關係', tex: '\\text{小的數}\\times\\text{大的數}=240' },
+        visual: (h) => {
+          lineSteps(h, [
+            ['設', '小的數是 \\(x\\)，大的數是 \\(x+1\\)'],
+            ['列式', '\\(x(x+1)=240\\)'],
+            ['整理', '\\(x^2+x-240=0\\)'],
+            ['因式分解', '\\((x+16)(x-15)=0\\)，\\(x=-16\\) 或 \\(15\\)'],
+            ['選答案', '題目說正整數，\\(x=-16\\) 不合', RED],
+            ['答', '這兩個數是 \\(15\\)、\\(16\\)', GRN],
+            ['驗算', '\\(15\\times16=240\\)']
+          ]);
+        },
+        caption: '按「下一步」，一次出現一行。'
+      },
+      {
+        sec: '4-3', secName: '一元二次方程式的應用',
+        title: '例題 1｜新生編班',
+        points: [
+          '<span style="font-size:1.25em">七年級新生 \\(225\\) 人，每班人數一樣。</span>',
+          '<span style="font-size:1.25em">每班人數恰好是<b>班級數的 \\(3\\) 倍少 \\(2\\) 人</b>。</span>',
+          '<span style="font-size:1.25em">每班有多少人？</span>'
+        ],
+        formula: { label: '等量關係<span class="pgref">課本 印 186</span>', tex: '\\text{班級數}\\times\\text{每班人數}=225' },
+        visual: (h) => {
+          lineSteps(h, [
+            ['設未知數', '有 \\(x\\) 班，每班 \\((3x-2)\\) 人'],
+            ['列方程式', '\\(x(3x-2)=225\\)'],
+            ['解方程式', '\\(3x^2-2x-225=0\\)'],
+            ['', '\\((3x+25)(x-9)=0\\)，\\(x=-\\dfrac{25}{3}\\) 或 \\(9\\)'],
+            ['選答案', '班級數是正整數，\\(x=-\\dfrac{25}{3}\\) 不合', RED],
+            ['答', '每班 \\(3\\times9-2=25\\) 人', GRN],
+            ['驗算', '\\(9\\) 班，每班 \\(25\\) 人，\\(9\\times25=225\\)']
+          ]);
+        },
+        caption: '按「下一步」，一次出現一行。'
+      },
+      {
+        sec: '4-3', secName: '一元二次方程式的應用',
+        title: '例題 1 隨堂｜甲、乙兩數',
+        points: [
+          '<span style="font-size:1.25em">甲、乙兩數都是<b>整數</b>，乙數是甲數的 \\(2\\) 倍多 \\(3\\)。</span>',
+          '<span style="font-size:1.25em">兩數的乘積是 \\(44\\)，求甲、乙兩數。</span>'
+        ],
+        formula: { label: '等量關係<span class="pgref">課本 印 186</span>', tex: '\\text{甲數}\\times\\text{乙數}=44' },
+        visual: (h) => {
+          lineSteps(h, [
+            ['設未知數', '甲數是 \\(x\\)，乙數是 \\(2x+3\\)'],
+            ['列方程式', '\\(x(2x+3)=44\\)'],
+            ['解方程式', '\\(2x^2+3x-44=0\\)'],
+            ['', '\\((x-4)(2x+11)=0\\)，\\(x=4\\) 或 \\(-\\dfrac{11}{2}\\)'],
+            ['選答案', '甲數是整數，\\(x=-\\dfrac{11}{2}\\) 不合', RED],
+            ['答', '甲數 \\(4\\)，乙數 \\(2\\times4+3=11\\)', GRN],
+            ['驗算', '\\(4\\times11=44\\)']
+          ]);
+        },
+        caption: '按「下一步」，一次出現一行。'
+      },
+      {
+        sec: '4-3', secName: '一元二次方程式的應用',
+        title: '例題 2｜戶外用餐區（一）列⁠式',
+        points: [
+          '<span style="font-size:1.25em">餐廳外圍一塊長方形用餐區，<b>靠餐廳的一邊不用柵欄</b>，柵欄共 \\(30\\) 公尺。</span>',
+          '<span style="font-size:1.25em">垂直餐廳的邊長是 \\(x\\) 公尺，\\(x\\) 是多少時，面積恰好是 \\(100\\) 平方公尺？</span>'
+        ],
+        formula: { label: '等量關係<span class="pgref">課本 印 187</span>', tex: '\\text{長}\\times\\text{寬}=100' },
+        visual: (h) => {
+          const M = { anchor: 'middle' }, X = 126, Y = 52, W = 188, H = 118;
+          SV.stepper(h, '0 0 440 300', [
+            { t: '一邊靠餐廳，柵欄只圍<b>三邊</b>', d: k => `<rect x="${X}" y="${Y}" width="${W}" height="${H}" fill="${AMB}" fill-opacity=".12"/>` + BOX(60, 22, 320, 30, { r: 0, fill: '#dbe6f5', stroke: INK, sw: 2 }) + TX(220, 43, '餐廳', { ...M, fs: 17 })
+              + `<path d="M${X},${Y} v${H} h${W} v${-H}" fill="none" stroke="${AMB}" stroke-width="5" opacity="${k}"/>` + TX(220, Y + H / 2 + 7, '用餐區', { ...M, fs: 19, c: AMB }) },
+            { t: '垂直餐廳的兩邊都是 x', d: k => TX(X - 14, Y + H / 2 + 7, 'x', { anchor: 'end', fs: 23, c: BLU, op: k }) + TX(X + W + 14, Y + H / 2 + 7, 'x', { fs: 23, c: BLU, op: k }) },
+            { t: '柵欄 30 扣掉兩段 x，剩下的是另一邊', d: k => TX(220, Y + H + 28, '30 − 2x', { ...M, fs: 22, c: RED, op: k }) },
+            { t: '長 × 寬 ＝ 100', d: k => TX(220, 232, '面積 ＝ 100', { ...M, fs: 18, c: GREY, op: k }) + TX(220, 274, 'x(30 − 2x) ＝ 100', { ...M, fs: 25, c: GRN, op: k }) }
+          ]);
+        },
+        caption: '柵欄圍三邊：另一邊還剩多長？'
+      },
+      {
+        sec: '4-3', secName: '一元二次方程式的應用',
+        title: '例題 2｜戶外用餐區（二）求⁠解',
+        points: [
+          '<span style="font-size:1.25em">展開、移項，再同除以 \\(-2\\)。</span>',
+          '<span style="font-size:1.25em">兩個解都要<b>代回去</b>看另一邊的長度。</span>'
+        ],
+        formula: { label: '列出來的方程式<span class="pgref">課本 印 187</span>', tex: 'x(30-2x)=100' },
+        visual: (h) => {
+          lineSteps(h, [
+            ['展開', '\\(30x-2x^2=100\\)'],
+            ['整理', '\\(x^2-15x+50=0\\)'],
+            ['因式分解', '\\((x-10)(x-5)=0\\)，\\(x=10\\) 或 \\(5\\)'],
+            ['檢查 10', '另一邊 \\(30-2\\times10=10\\)，\\(10\\times10=100\\)，合'],
+            ['檢查 5', '另一邊 \\(30-2\\times5=20\\)，\\(5\\times20=100\\)，合'],
+            ['答', '\\(x\\) 可以是 \\(10\\) 或 \\(5\\)', GRN]
+          ]);
+        },
+        caption: '按「下一步」，一次出現一行。'
+      },
+      {
+        sec: '4-3', secName: '一元二次方程式的應用',
+        title: '會考題（105）｜六邊形（一）列⁠式',
+        points: [
+          '<span style="font-size:1.25em">甲、乙是長方形，丙、丁是<b>等腰直角三角形</b>。甲、乙的面積和＝丙、丁的面積和。</span>',
+          '<span style="font-size:1.25em">丙的一股長 \\(2\\)，丁的面積比丙小，丁的一股長是多少？</span>',
+          '<span style="font-size:1.25em"><span style="white-space:nowrap">(A) \\(\\frac{1}{2}\\)</span>　 <span style="white-space:nowrap">(B) \\(\\frac{3}{5}\\)</span>　 <span style="white-space:nowrap">(C) \\(2-\\sqrt{3}\\)</span>　 <span style="white-space:nowrap">(D) \\(4-2\\sqrt{3}\\)</span></span>'
+        ],
+        formula: { label: '等量關係<span class="pgref">105 會考</span>', tex: '\\text{甲}+\\text{乙}=\\text{丙}+\\text{丁}' },
+        visual: (h) => {
+          const M = { anchor: 'middle' };
+          const P = (pts, c, o = .16) => `<polygon points="${pts}" fill="${c}" fill-opacity="${o}" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/>`;
+          SV.stepper(h, '0 0 440 300', [
+            { t: '兩個長方形、兩個等腰直角三角形', d: () => P('65,205 24,163 178,9 220,50', GRN) + P('375,205 416,163 262,9 220,50', GRN) + P('65,205 220,50 375,205', BLU) + P('178,9 262,9 220,50', VIO)
+              + TX(130, 102, '甲', { ...M, fs: 21, c: GRN }) + TX(310, 102, '乙', { ...M, fs: 21, c: GRN }) + TX(220, 172, '丙', { ...M, fs: 24, c: BLU }) + TX(220, 28, '丁', { ...M, fs: 17, c: VIO }) },
+            { t: '丙的兩股都是 2；丁的一股設為 x，兩股都是 x', d: k => `<g opacity="${k}">` + SV.seg(65, 205, 220, 50, BLU, 4) + SV.seg(375, 205, 220, 50, BLU, 4) + SV.seg(178, 9, 220, 50, RED, 4) + SV.seg(262, 9, 220, 50, RED, 4) + '</g>'
+              + TX(164, 140, '2', { ...M, fs: 21, c: BLU, op: k }) + TX(276, 140, '2', { ...M, fs: 21, c: BLU, op: k }) + TX(184, 45, 'x', { ...M, fs: 20, c: RED, op: k }) + TX(256, 45, 'x', { ...M, fs: 20, c: RED, op: k }) },
+            { t: '甲、乙的長是 2、寬是 x，面積都是 2x', d: k => TX(92, 142, '2x', { ...M, fs: 21, c: GRN, op: k }) + TX(348, 142, '2x', { ...M, fs: 21, c: GRN, op: k }) },
+            { t: '面積和相等', d: k => TX(220, 238, '丙 ＝ ½ × 2 × 2 ＝ 2，丁 ＝ ½ × x × x', { ...M, fs: 18, c: GREY, op: k }) + TX(220, 280, '2x ＋ 2x ＝ 2 ＋ ½x²', { ...M, fs: 25, c: GRN, op: k }) }
+          ]);
+        },
+        caption: '甲、乙的邊，就是丙、丁的股。'
+      },
+      {
+        sec: '4-3', secName: '一元二次方程式的應用',
+        title: '會考題（105）｜六邊形（二）求⁠解',
+        points: [
+          '<span style="font-size:1.25em">兩邊同乘以 \\(2\\)，先把 \\(\\frac{1}{2}\\) 去掉。</span>',
+          '<span style="font-size:1.25em">不能用整數分解，用<b>公式解</b>或<b>配方法</b>。</span>',
+          '<span style="font-size:1.25em">丁比丙小，所以 \\(x\\) 要比 \\(2\\) 小。</span>'
+        ],
+        formula: { label: '列出來的方程式<span class="pgref">105 會考</span>', tex: '2x+2x=2+\\tfrac{1}{2}x^2' },
+        visual: (h) => {
+          lineSteps(h, [
+            ['同乘 2', '\\(8x=4+x^2\\)'],
+            ['整理', '\\(x^2-8x+4=0\\)'],
+            ['公式解', '\\(x=\\dfrac{8\\pm\\sqrt{64-16}}{2}=\\dfrac{8\\pm4\\sqrt{3}}{2}\\)'],
+            ['化簡', '\\(x=4\\pm2\\sqrt{3}\\)'],
+            ['選答案', '\\(4+2\\sqrt{3}\\) 比 \\(2\\) 大，不合', RED],
+            ['答', '\\(x=4-2\\sqrt{3}\\)，選 (D)', GRN],
+            ['計算機', '\\(4-2\\sqrt{3}\\) 約等於 \\(0.54\\)，比 \\(2\\) 小']
+          ]);
+        },
+        caption: '按「下一步」，一次出現一行。'
+      },
+
+      {
+        sec: '4-3', secName: '一元二次方程式的應用',
         title: '例題 3｜護城河（一）列式',
         points: [
           '<span style="font-size:1.25em">邊長 \\(100\\) 公尺的正方形城堡，外圍挖一圈<b>等寬</b>的護城河。</span>',
