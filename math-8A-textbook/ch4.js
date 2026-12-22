@@ -141,6 +141,37 @@ window.DECK = window.DECK || [];
     '長 \\(28\\) 公分，寬 \\(12\\) 公分'
   ];
 
+  function lineSteps(h, lines) {
+    const N = lines.length;
+    h.innerHTML = `<div style="width:100%">
+      <div style="border:1.5px solid ${LINE};border-radius:12px;background:#fff;padding:4px 16px">${lines.map(([t, m, c], i) =>
+        `<div class="ln" style="display:flex;gap:12px;align-items:baseline;padding:8px 2px;${i ? 'border-top:1px dashed #cbd5e1;' : ''}visibility:${i ? 'hidden' : 'visible'}">
+          <span style="flex:0 0 5em;white-space:nowrap;font-size:15px;font-weight:800;color:${GREY}">${t}</span>
+          <span style="flex:1;min-width:0;font-size:20px;line-height:1.5;color:${c || INK};${c ? 'font-weight:800' : ''}">${m}</span></div>`).join('')}</div>
+      <div class="ictrl"><label>步驟 <span class="ival lv">1</span> / ${N}</label>
+        <input class="lr" type="range" min="1" max="${N}" step="1" value="1">
+        <button class="ibtn lnext" type="button">下一步</button></div></div>`;
+    const r = h.querySelector('.lr');
+    const draw = () => {
+      h.querySelector('.lv').textContent = r.value;
+      h.querySelectorAll('.ln').forEach((e, i) => { e.style.visibility = i < +r.value ? 'visible' : 'hidden'; });
+    };
+    r.oninput = draw;
+    h.querySelector('.lnext').onclick = () => { r.value = Math.min(N, +r.value + 1); draw(); };
+  }
+
+  function priceTable(h, head, rows, tips, eq) {
+    const row = (i, a, b, o) => BOX(20, 10 + i * 40, 190, 40, { r: 0, fill: o.f || '#fff', op: o.op }) + BOX(210, 10 + i * 40, 210, 40, { r: 0, fill: o.f || '#fff', op: o.op })
+      + TX(115, 36 + i * 40, a, { anchor: 'middle', fs: o.fs || 18, c: o.c, op: o.op }) + TX(315, 36 + i * 40, b, { anchor: 'middle', fs: o.fs || 18, c: o.c, op: o.op });
+    const last = rows.length - 1;
+    SV.stepper(h, '0 0 440 290', [
+      { t: tips[0], d: k => row(0, head[0], head[1], { f: '#eef2f8', fs: 16 }) + row(1, rows[0][0], rows[0][1], { op: k }) },
+      { t: tips[1], d: k => rows.slice(1, last).map((r, i) => row(i + 2, r[0], r[1], { op: k })).join('') },
+      { t: tips[2], d: k => row(last + 1, rows[last][0], rows[last][1], { op: k, c: BLU, fs: 20, f: '#eef3ff' }) },
+      { t: tips[3], d: k => TX(220, 240, eq[0], { anchor: 'middle', fs: 17, c: GREY, op: k }) + TX(220, 274, eq[1], { anchor: 'middle', fs: 21, c: GRN, op: k }) }
+    ]);
+  }
+
   window.DECK.push({
     ch: 4,
     title: '一元二次方程式',
@@ -1106,52 +1137,286 @@ window.DECK = window.DECK || [];
 
       {
         sec: '4-3', secName: '一元二次方程式的應用',
-        title: '請填：這一頁的單一重點（一句話，看得懂就記得住）',
+        title: '例題 3｜護城河（一）列式',
         points: [
-          '重點一（≤45 字，可用 <b>粗體</b>、<span class="k">關鍵詞</span>、行內數學 \\(a+b\\)）。',
-          '重點二。',
-          '重點三。'
+          '<span style="font-size:1.25em">邊長 \\(100\\) 公尺的正方形城堡，外圍挖一圈<b>等寬</b>的護城河。</span>',
+          '<span style="font-size:1.25em">護城河的面積要和城堡的面積<b>相等</b>，河要挖多寬？</span>'
         ],
-        formula: { label: '公式標籤', tex: 'a^2+b^2=c^2' },
+        formula: { label: '等量關係<span class="pgref">課本 印 188</span>', tex: '\\text{護城河面積}=\\text{城堡面積}' },
         visual: (h) => {
-          h.innerHTML = svg('0 0 440 280', TX(220, 140, '請畫圖', { fs: 18, c: C, anchor: 'middle' }));
+          const M = { anchor: 'middle' }, X0 = 46, Y0 = 58, A = 130, R = 27, B = A + 2 * R;
+          const river = `M${X0},${Y0} h${B} v${B} h${-B} z M${X0 + R},${Y0 + R} v${A} h${A} v${-A} z`;
+          SV.stepper(h, '0 0 440 300', [
+            { t: '先畫城堡：邊長 100', d: k => `<rect x="${X0 + R}" y="${Y0 + R}" width="${A}" height="${A}" fill="#fbdcd0" stroke="${AMB}" stroke-width="2" opacity="${k}"/>`
+              + TX(X0 + B / 2, Y0 + B / 2 + 8, '城堡', { ...M, fs: 20, c: AMB, op: k }) + TX(X0 + B / 2, Y0 + R + 22, '100', { ...M, fs: 18, op: k }) },
+            { t: '外圍挖一圈河，寬設為 x', d: k => `<path d="${river}" fill="${BLU}" fill-opacity=".2" stroke="${BLU}" stroke-width="2" opacity="${k}"/>`
+              + [[X0 + R / 2, Y0 + B / 2 + 6], [X0 + B - R / 2, Y0 + B / 2 + 6], [X0 + B / 2, Y0 + R / 2 + 6], [X0 + B / 2, Y0 + B - R / 2 + 6]].map(([x, y]) => TX(x, y, 'x', { ...M, fs: 19, c: BLU, op: k })).join('') },
+            { t: '大正方形的邊長：左右<b>各多一段 x</b>', d: k => `<g opacity="${k}">` + SV.seg(X0, 46, X0 + B, 46, RED, 2.5) + SV.seg(X0, 40, X0, 52, RED, 2.5) + SV.seg(X0 + B, 40, X0 + B, 52, RED, 2.5) + '</g>'
+              + TX(X0 + B / 2, 34, '100 ＋ 2x', { ...M, fs: 20, c: RED, op: k }) + TX(336, 92, 'x ＋ 100 ＋ x', { ...M, fs: 19, c: RED, op: k }) + TX(336, 120, '＝ 100 ＋ 2x', { ...M, fs: 19, c: RED, op: k }) },
+            { t: '護城河 ＝ 大正方形 − 城堡，和城堡相等', d: k => TX(336, 172, '大正方形 − 城堡', { ...M, fs: 18, c: BLU, op: k }) + TX(336, 200, '＝ 城堡', { ...M, fs: 18, c: AMB, op: k })
+              + TX(220, 284, '(100 ＋ 2x)² − 100² ＝ 100²', { ...M, fs: 23, c: GRN, op: k }) }
+          ]);
         },
-        caption: '圖下方一行說明。',
-        example: {
-          q: '請填題目。',
-          steps: ['第一步。', '第二步。'],
-          ans: '答案'
-        }
+        caption: '邊長要加<b>兩段</b> \\(x\\)，不是一段。'
       },
-
       {
         sec: '4-3', secName: '一元二次方程式的應用',
-        title: '請填：這一頁的單一重點（互動頁）',
+        title: '例題 3｜護城河（二）求解',
         points: [
-          '重點一。',
-          '重點二。',
-          '拖滑桿看○○怎麼變。'
+          '<span style="font-size:1.25em">把 \\(100^2\\) 移到右邊，變成「平方＝一個數」，直接開平方。</span>',
+          '<span style="font-size:1.25em">開平方，正負都要寫。</span>',
+          '<span style="font-size:1.25em">河的寬度一定是<b>正數</b>。</span>'
         ],
-        formula: { label: '公式標籤', tex: 'y=ax' },
+        formula: { label: '列出來的方程式<span class="pgref">課本 印 188</span>', tex: '(100+2x)^2-100^2=100^2' },
         visual: (h) => {
-          h.innerHTML = `<div style="width:100%"><div id="fig"></div>
-            <div class="ictrl"><label>參數 a ＝ <span class="ival" id="av">2</span></label>
-            <input type="range" id="as" min="1" max="6" step="1" value="2"></div></div>`;
-          const draw = () => {
-            const a = +h.querySelector('#as').value;
-            h.querySelector('#av').textContent = a;
-            let s = TX(220, 40, `目前 a = ${a}`, { fs: 18, c: C, anchor: 'middle' });
-            s += BOX(80, 70, 40 * a, 90, { fill: 'rgba(37,99,235,.12)', stroke: C });
-            h.querySelector('#fig').innerHTML = svg('0 0 440 280', s);
-          };
-          h.querySelector('#as').oninput = draw; draw();
+          lineSteps(h, [
+            ['移項', '\\((100+2x)^2=2\\times100^2\\)'],
+            ['開平方', '\\(100+2x=\\pm100\\sqrt{2}\\)'],
+            ['移項', '\\(2x=-100\\pm100\\sqrt{2}\\)'],
+            ['同除以 2', '\\(x=-50\\pm50\\sqrt{2}\\)'],
+            ['選答案', '\\(x=-50-50\\sqrt{2}\\lt 0\\)（不合）', RED],
+            ['答', '河寬 \\((-50+50\\sqrt{2})\\) 公尺', GRN],
+            ['計算機', '\\(-50+50\\sqrt{2}\\) 約等於 \\(20.71\\)']
+          ]);
         },
-        caption: '互動頁的圖下方說明。',
-        example: {
-          q: '請填題目。',
-          steps: ['第一步。', '第二步。'],
-          ans: '答案'
-        }
+        caption: '按「下一步」，一次出現一行。'
+      },
+      {
+        sec: '4-3', secName: '一元二次方程式的應用',
+        title: '例題 3 隨堂｜黃色條紋（一）列式',
+        points: [
+          '<span style="font-size:1.25em">畫布長 \\(40\\)、寬 \\(30\\) 公分，畫兩條互相垂直的<b>等寬</b>黃色條紋。</span>',
+          '<span style="font-size:1.25em">藍色面積要<b>等於</b>黃色面積，條紋寬幾公分？</span>'
+        ],
+        formula: { label: '等量關係<span class="pgref">課本 印 188</span>', tex: '\\text{藍色面積}=\\text{黃色面積}' },
+        visual: (h) => {
+          const M = { anchor: 'middle' }, X = 40, Y = 38, W = 256, H = 192, w = 34;
+          const flag = (t) => {
+            const vx = X + 80 * (1 - t), hy = Y + 76 * (1 - t);
+            return `<rect x="${X}" y="${Y}" width="${W}" height="${H}" fill="#8ec5f0"/><rect x="${vx}" y="${Y}" width="${w}" height="${H}" fill="#ffe14d"/><rect x="${X}" y="${hy}" width="${W}" height="${w}" fill="#ffe14d"/>`
+              + `<rect x="${X}" y="${Y}" width="${W}" height="${H}" fill="none" stroke="${INK}" stroke-width="2"/>`
+              + TX(X + W / 2, Y - 10, '40', { ...M, fs: 19 }) + TX(X - 8, Y + H / 2 + 7, '30', { anchor: 'end', fs: 19 })
+              + TX(vx + w / 2, Y + H - 12, 'x', { ...M, fs: 20, c: RED }) + TX(X + W - 16, hy + w / 2 + 7, 'x', { ...M, fs: 20, c: RED });
+          };
+          const cut = (k) => `<rect x="${X + w}" y="${Y + w}" width="${W - w}" height="${H - w}" fill="none" stroke="${BLU}" stroke-width="3.5" opacity="${k}"/>`
+            + TX(X + w + (W - w) / 2, Y + H - 14, '40 − x', { ...M, fs: 20, c: BLU, op: k }) + TX(X + W - 10, Y + w + (H - w) / 2 + 7, '30 − x', { anchor: 'end', fs: 20, c: BLU, op: k });
+          const side = (k) => TX(368, 104, '藍 ＝ 黃', { ...M, fs: 19, op: k }) + TX(368, 134, '藍色是整張', { ...M, fs: 18, c: BLU, op: k }) + TX(368, 160, '的一半', { ...M, fs: 18, c: BLU, op: k });
+          SV.stepper(h, '0 0 440 300', [
+            { t: '條紋寬設為 x', d: () => flag(0) },
+            { t: '兩條條紋<b>推到邊上</b>，面積不變', d: k => flag(k) },
+            { t: '四塊藍色拼成一個長方形', d: k => flag(1) + cut(k) },
+            { t: '藍色是整張的一半', d: k => flag(1) + cut(1) + side(k) + TX(220, 280, '(40 − x)(30 − x) ＝ ½ × 40 × 30', { ...M, fs: 22, c: GRN, op: k }) }
+          ], { acc: false });
+        },
+        caption: '推之前藍色有四塊；推到邊上，只要算一塊。'
+      },
+      {
+        sec: '4-3', secName: '一元二次方程式的應用',
+        title: '例題 3 隨堂｜黃色條紋（二）求解',
+        points: [
+          '<span style="font-size:1.25em">右邊先算出來：\\(\\frac{1}{2}\\times40\\times30=600\\)。</span>',
+          '<span style="font-size:1.25em">展開、移項，整理成 \\(=0\\)，再因式分解。</span>',
+          '<span style="font-size:1.25em">條紋不能比畫布還寬。</span>'
+        ],
+        formula: { label: '列出來的方程式<span class="pgref">課本 印 188</span>', tex: '(40-x)(30-x)=\\tfrac{1}{2}\\times40\\times30' },
+        visual: (h) => {
+          lineSteps(h, [
+            ['展開', '\\(1200-70x+x^2=600\\)'],
+            ['整理', '\\(x^2-70x+600=0\\)'],
+            ['因式分解', '\\((x-60)(x-10)=0\\)'],
+            ['兩個解', '\\(x=60\\) 或 \\(x=10\\)'],
+            ['選答案', '畫布寬只有 \\(30\\)，\\(x=60\\) 不合', RED],
+            ['答', '條紋寬 \\(10\\) 公分', GRN],
+            ['驗算', '藍色 \\(30\\times20=600\\)，是 \\(1200\\) 的一半']
+          ]);
+        },
+        caption: '按「下一步」，一次出現一行。'
+      },
+      {
+        sec: '4-3', secName: '一元二次方程式的應用',
+        title: '例題 3 類題｜農地和菜園（一）列式',
+        points: [
+          '<span style="font-size:1.25em">長方形農地，長比寬多 \\(4\\) 公尺。在農地<b>內部</b>周圍開一條寬 \\(2\\) 公尺的道路，剩下的做菜園。</span>',
+          '<span style="font-size:1.25em">道路面積是菜園面積的<b>三分之一</b>，農地的長、寬各是多少公尺？</span>'
+        ],
+        formula: { label: '等量關係<span class="pgref">配合例題 3</span>', tex: '\\text{道路面積}=\\tfrac{1}{3}\\times\\text{菜園面積}' },
+        visual: (h) => {
+          const M = { anchor: 'middle' }, X = 50, Y = 40, W = 208, H = 182, r = 24;
+          const road = `M${X},${Y} h${W} v${H} h${-W} z M${X + r},${Y + r} v${H - 2 * r} h${W - 2 * r} v${-(H - 2 * r)} z`;
+          const part = (i, c, t, k) => BOX(282 + i * 37, 170, 37, 32, { r: 0, fill: c, stroke: INK, sw: 1.5, op: k }) + (t ? TX(300.5 + i * 37, 192, t, { ...M, fs: 16, op: k }) : '');
+          SV.stepper(h, '0 0 440 300', [
+            { t: '寬設為 x，長就是 x ＋ 4', d: k => `<rect x="${X}" y="${Y}" width="${W}" height="${H}" fill="#fff" stroke="${INK}" stroke-width="2.5"/>`
+              + TX(X + W / 2, Y - 12, 'x ＋ 4', { ...M, fs: 20, op: k }) + TX(X - 10, Y + H / 2 + 7, 'x', { anchor: 'end', fs: 20, op: k }) },
+            { t: '路在<b>裡面</b>：左右各 2、上下各 2', d: k => `<path d="${road}" fill="#94a3b8" fill-opacity=".55" stroke="${INK}" stroke-width="1.5" opacity="${k}"/>`
+              + [[X + r / 2, Y + H / 2 + 6], [X + W - r / 2, Y + H / 2 + 6], [X + W / 2, Y + r / 2 + 6], [X + W / 2, Y + H - r / 2 + 6]].map(([x, y]) => TX(x, y, '2', { ...M, fs: 18, c: RED, op: k })).join('') },
+            { t: '菜園的長、寬都要扣<b>兩段</b> 2', d: k => `<rect x="${X + r}" y="${Y + r}" width="${W - 2 * r}" height="${H - 2 * r}" fill="${GRN}" fill-opacity=".14" opacity="${k}"/>` + TX(X + W / 2, Y + H / 2 - 8, '菜園', { ...M, fs: 19, c: GRN, op: k }) + TX(X + W / 2, Y + H / 2 + 20, 'x(x − 4)', { ...M, fs: 20, c: GRN, op: k })
+              + TX(355, 66, '長：x ＋ 4 − 4', { ...M, fs: 18, c: GRN, op: k }) + TX(355, 92, '＝ x', { ...M, fs: 18, c: GRN, op: k }) + TX(355, 124, '寬：x − 4', { ...M, fs: 18, c: GRN, op: k }) },
+            { t: '道路 1 份、菜園 3 份，農地就是 4 份', d: k => part(0, '#cbd5e1', '路', k) + [1, 2, 3].map(i => part(i, '#d7ebe2', i === 2 ? '菜園' : '', k)).join('')
+              + TX(220, 254, '農地 × 3 ＝ 菜園 × 4', { ...M, fs: 18, c: GREY, op: k }) + TX(220, 288, '3x(x ＋ 4) ＝ 4x(x − 4)', { ...M, fs: 23, c: GRN, op: k }) }
+          ]);
+        },
+        caption: '例題 3 的河在<b>外面</b>，兩段要加；這一題的路在<b>裡面</b>，兩段要扣。'
+      },
+      {
+        sec: '4-3', secName: '一元二次方程式的應用',
+        title: '例題 3 類題｜農地和菜園（二）求解',
+        points: [
+          '<span style="font-size:1.25em">展開、移項，整理成 \\(=0\\)。</span>',
+          '<span style="font-size:1.25em">不要兩邊同除以 \\(x\\)，用<b>提公因式</b>。</span>',
+          '<span style="font-size:1.25em">農地的寬不能是 \\(0\\)。</span>'
+        ],
+        formula: { label: '列出來的方程式<span class="pgref">配合例題 3</span>', tex: '3x(x+4)=4x(x-4)' },
+        visual: (h) => {
+          lineSteps(h, [
+            ['展開', '\\(3x^2+12x=4x^2-16x\\)'],
+            ['整理', '\\(x^2-28x=0\\)'],
+            ['提公因式', '\\(x(x-28)=0\\)'],
+            ['兩個解', '\\(x=0\\) 或 \\(x=28\\)'],
+            ['選答案', '寬不能是 \\(0\\)，\\(x=0\\) 不合', RED],
+            ['答', '寬 \\(28\\) 公尺，長 \\(28+4=32\\) 公尺', GRN],
+            ['驗算', '菜園 \\(28\\times24=672\\)，道路 \\(896-672=224=\\frac{1}{3}\\times672\\)']
+          ]);
+        },
+        caption: '按「下一步」，一次出現一行。'
+      },
+      {
+        sec: '4-3', secName: '一元二次方程式的應用',
+        title: '例題 4｜團購餐券（一）列式',
+        points: [
+          '<span style="font-size:1.25em">網路團購餐券：基本 \\(10\\) 張，每張 \\(700\\) 元。</span>',
+          '<span style="font-size:1.25em">超過 \\(10\\) 張時，每增加 \\(1\\) 張，<b>每一張都</b>便宜 \\(10\\) 元（含基本的 \\(10\\) 張）。</span>',
+          '<span style="font-size:1.25em">每筆<b>限購 \\(40\\) 張</b>。</span>',
+          '<span style="font-size:1.25em">(1) 花了 \\(15000\\) 元，買了幾張？</span>'
+        ],
+        formula: { label: '等量關係<span class="pgref">課本 印 189</span>', tex: '\\text{張數}\\times\\text{單價}=\\text{總價}' },
+        visual: (h) => {
+          priceTable(h, ['張數', '單價（元）'], [['10', '700'], ['11', '690'], ['12', '680'], ['10 ＋ x', '700 − 10x']],
+            ['基本張數：10 張，每張 700 元', '多買 1 張、2 張，看單價怎麼變', '多買 x 張：張數加 x，單價少 10x', '張數 × 單價 ＝ 總價'],
+            ['張數 × 單價 ＝ 15000', '(10 ＋ x)(700 − 10x) ＝ 15000']);
+        },
+        caption: '\\(x\\) 是<b>多買</b>的張數，不是全部的張數。'
+      },
+      {
+        sec: '4-3', secName: '一元二次方程式的應用',
+        title: '例題 4｜團購餐券（二）求解',
+        points: [
+          '<span style="font-size:1.25em">先展開，移項整理成 \\(=0\\)，再同除以 \\(-10\\)。</span>',
+          '<span style="font-size:1.25em">算出 \\(x\\) 之後，張數是 \\(10+x\\)。</span>',
+          '<span style="font-size:1.25em">回頭看廣告：<b>限購 \\(40\\) 張</b>。</span>'
+        ],
+        formula: { label: '列出來的方程式<span class="pgref">課本 印 189</span>', tex: '(10+x)(700-10x)=15000' },
+        visual: (h) => {
+          lineSteps(h, [
+            ['展開', '\\(7000+600x-10x^2=15000\\)'],
+            ['整理', '\\(-10x^2+600x-8000=0\\)'],
+            ['同除 −10', '\\(x^2-60x+800=0\\)'],
+            ['因式分解', '\\((x-20)(x-40)=0\\)，\\(x=20\\) 或 \\(40\\)'],
+            ['選答案', '\\(10+40=50\\) 張，超過限購（不合）', RED],
+            ['答', '\\(10+20=30\\) 張', GRN],
+            ['驗算', '\\(30\\) 張，每張 \\(700-200=500\\) 元，\\(30\\times500=15000\\)']
+          ]);
+        },
+        caption: '按「下一步」，一次出現一行。'
+      },
+      {
+        sec: '4-3', secName: '一元二次方程式的應用',
+        title: '例題 4｜團購餐券（三）20000 元？',
+        points: [
+          '<span style="font-size:1.25em">(2) 某公司負責購買的人，算出需要 \\(20000\\) 元，計畫買幾張？</span>',
+          '<span style="font-size:1.25em">列式的方法一樣，只換總價。</span>',
+          '<span style="font-size:1.25em">數字不好分解，先看<b>判別式</b> \\(b^2-4ac\\)。</span>'
+        ],
+        formula: { label: '列出來的方程式<span class="pgref">課本 印 189</span>', tex: '(10+x)(700-10x)=20000' },
+        visual: (h) => {
+          lineSteps(h, [
+            ['展開', '\\(7000+600x-10x^2=20000\\)'],
+            ['整理', '\\(x^2-60x+1300=0\\)'],
+            ['判別式', '\\(b^2-4ac=(-60)^2-4\\times1\\times1300\\)'],
+            ['', '\\(=3600-5200=-1600\\lt 0\\)', RED],
+            ['無解', '沒有任何張數的總價是 \\(20000\\) 元'],
+            ['答', '負責購買的人<b>算錯了</b>，無法得知要買幾張', GRN]
+          ]);
+        },
+        caption: '按「下一步」，一次出現一行。'
+      },
+      {
+        sec: '4-3', secName: '一元二次方程式的應用',
+        title: '例題 4 隨堂｜花了 16000 元',
+        points: [
+          '<span style="font-size:1.25em">同一則廣告：基本 \\(10\\) 張、每張 \\(700\\) 元；每多 \\(1\\) 張，每張便宜 \\(10\\) 元；限購 \\(40\\) 張。</span>',
+          '<span style="font-size:1.25em">校友會花了 \\(16000\\) 元，買了幾張？</span>'
+        ],
+        formula: { label: '等量關係<span class="pgref">課本 印 189</span>', tex: '\\text{張數}\\times\\text{單價}=\\text{總價}' },
+        visual: (h) => {
+          lineSteps(h, [
+            ['設', '多買 \\(x\\) 張：\\((10+x)\\) 張，每張 \\((700-10x)\\) 元'],
+            ['列式', '\\((10+x)(700-10x)=16000\\)'],
+            ['整理', '\\(x^2-60x+900=0\\)'],
+            ['因式分解', '\\((x-30)^2=0\\)，\\(x=30\\)（重根）'],
+            ['檢查', '\\(10+30=40\\) 張，剛好是限購的張數，可以'],
+            ['答', '買了 \\(40\\) 張', GRN],
+            ['驗算', '\\(40\\) 張，每張 \\(700-300=400\\) 元，\\(40\\times400=16000\\)']
+          ]);
+        },
+        caption: '按「下一步」，一次出現一行。'
+      },
+      {
+        sec: '4-3', secName: '一元二次方程式的應用',
+        title: '例題 4 類題｜賞櫻旅行團（一）列式',
+        points: [
+          '<span style="font-size:1.25em">賞櫻旅行團招 \\(20\\sim30\\) 名，每名團費 \\(35000\\) 元。</span>',
+          '<span style="font-size:1.25em">超過 \\(20\\) 名時，每增加 \\(1\\) 名，<b>每名都</b>優惠 \\(1000\\) 元。</span>',
+          '<span style="font-size:1.25em">1. 旅行社共收入 \\(756000\\) 元，團員有多少人？</span>'
+        ],
+        formula: { label: '等量關係<span class="pgref">配合例題 4</span>', tex: '\\text{人數}\\times\\text{團費}=\\text{總收入}' },
+        visual: (h) => {
+          priceTable(h, ['人數', '每人團費（元）'], [['20', '35000'], ['21', '34000'], ['22', '33000'], ['20 ＋ x', '35000 − 1000x']],
+            ['20 人：每人 35000 元', '多 1 人、2 人，看團費怎麼變', '多 x 人：人數加 x，團費少 1000x', '人數 × 團費 ＝ 總收入'],
+            ['人數 × 團費 ＝ 756000', '(20 ＋ x)(35000 − 1000x) ＝ 756000']);
+        },
+        caption: '和例題 4 同一種表：一欄加 \\(x\\)，一欄減 \\(1000x\\)。'
+      },
+      {
+        sec: '4-3', secName: '一元二次方程式的應用',
+        title: '例題 4 類題｜賞櫻旅行團（二）求解',
+        points: [
+          '<span style="font-size:1.25em">兩邊先<b>同除以 \\(1000\\)</b>，數字小很多。</span>',
+          '<span style="font-size:1.25em">算出 \\(x\\) 之後，人數是 \\(20+x\\)。</span>',
+          '<span style="font-size:1.25em">招 \\(20\\sim30\\) 名，兩個答案都要檢查。</span>'
+        ],
+        formula: { label: '列出來的方程式<span class="pgref">配合例題 4</span>', tex: '(20+x)(35000-1000x)=756000' },
+        visual: (h) => {
+          lineSteps(h, [
+            ['同除 1000', '\\((20+x)(35-x)=756\\)'],
+            ['展開', '\\(700+15x-x^2=756\\)'],
+            ['整理', '\\(x^2-15x+56=0\\)'],
+            ['因式分解', '\\((x-7)(x-8)=0\\)，\\(x=7\\) 或 \\(8\\)'],
+            ['檢查', '\\(27\\) 人、\\(28\\) 人都在 \\(20\\sim30\\) 之間，都合'],
+            ['答', '團員有 \\(27\\) 人或 \\(28\\) 人', GRN],
+            ['驗算', '\\(27\\times28000=756000\\)，\\(28\\times27000=756000\\)']
+          ]);
+        },
+        caption: '按「下一步」，一次出現一行。'
+      },
+      {
+        sec: '4-3', secName: '一元二次方程式的應用',
+        title: '例題 4 類題｜賞櫻旅行團（三）800000 元？',
+        points: [
+          '<span style="font-size:1.25em">2. 承上題，總收入可能<b>剛好</b>是 \\(800000\\) 元嗎？</span>',
+          '<span style="font-size:1.25em">只換總收入，其他照抄。</span>',
+          '<span style="font-size:1.25em">看判別式 \\(b^2-4ac\\)。</span>'
+        ],
+        formula: { label: '列出來的方程式<span class="pgref">配合例題 4</span>', tex: '(20+x)(35000-1000x)=800000' },
+        visual: (h) => {
+          lineSteps(h, [
+            ['同除 1000', '\\((20+x)(35-x)=800\\)'],
+            ['整理', '\\(x^2-15x+100=0\\)'],
+            ['判別式', '\\(b^2-4ac=(-15)^2-4\\times1\\times100\\)'],
+            ['', '\\(=225-400=-175\\lt 0\\)，無解', RED],
+            ['答', '不可能剛好是 \\(800000\\) 元', GRN]
+          ]);
+        },
+        caption: '按「下一步」，一次出現一行。'
       },
 
       {
