@@ -81,11 +81,47 @@ window.DECK = window.DECK || [];
 
   const N = (v) => (v < 0 ? '−' + (-v) : '' + v);
 
-  const driveVideo = (h, id) => {
-    h.innerHTML = `<div style="width:100%"><iframe src="https://drive.google.com/file/d/${id}/preview"`
+  let jumpBack = null;
+  const tocClick = (title) => {
+    if (typeof document === 'undefined') return false;
+    const b = [...document.querySelectorAll('.toc-item')].find(x => x.textContent.endsWith(title));
+    if (b) b.click();
+    return !!b;
+  };
+  const jumpTo = (to, from, h, group) => {
+    const sl = h.querySelector(from.slider), zoomed = !!h.closest('#zoomBody');
+    jumpBack = { group, title: from.title, slider: from.slider, value: sl && sl.value, zoomed };
+    if (!tocClick(to)) jumpBack = null;
+  };
+  const videoLinks = (h, from, links) => {
+    const bar = h.querySelector('.ictrl');
+    if (!bar || typeof document === 'undefined') return;
+    links.forEach(([label, to]) => {
+      const b = document.createElement('button');
+      b.className = 'ibtn jump-video';
+      b.textContent = '▶ 影片：' + label;
+      b.onclick = () => jumpTo(to, from, h, links.map(x => x[1]));
+      bar.appendChild(b);
+    });
+  };
+  const doJumpBack = () => {
+    const b = jumpBack;
+    if (!b || !tocClick(b.title)) return;
+    jumpBack = null;
+    const sl = document.querySelector('#slide ' + b.slider);
+    if (sl) { sl.value = b.value; sl.dispatchEvent(new Event('input', { bubbles: true })); }
+    const z = document.querySelector('#slide .vis-zoom');
+    if (b.zoomed && z) z.click();
+  };
+  const driveVideo = (h, id, title) => {
+    const back = title && jumpBack && jumpBack.group.includes(title);
+    h.innerHTML = `<div style="width:100%">${back ? `<button class="ibtn jump-back" style="display:block;margin:0 0 12px;font-size:18px;padding:10px 18px">← 回到「${jumpBack.title}」</button>` : ''}<iframe src="https://drive.google.com/file/d/${id}/preview"`
       + ` style="display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:10px;background:#000"`
       + ` allow="autoplay; fullscreen" allowfullscreen></iframe></div>`;
+    if (back) h.querySelector('.jump-back').onclick = doJumpBack;
   };
+  const VIDEO_ROOT = '解說影片｜開根號記得正負，這就是平方根';
+  const VIDEO_USE = '解說影片｜公式怎麼用', VIDEO_MEMO = '解說影片｜如何背公式';
 
   const FR = (cx, y, num, den, o = {}) => {
     const fs = o.fs || 18, c = o.c || INK, op = o.op === undefined ? 1 : o.op;
@@ -1463,6 +1499,7 @@ window.DECK = window.DECK || [];
               <label>x² ＝ <span class="ival kv">9</span></label>
               <input type="range" class="ks" min="0" max="${L.length - 1}" step="1" value="0">
             </div></div>`;
+          videoLinks(h, { title: '平方開回去，一定有兩個', slider: '.ks' }, [['開根號記得正負', VIDEO_ROOT]]);
           const draw = () => {
             const k = L[+h.querySelector('.ks').value], r = Math.sqrt(Math.max(k, 0)), sq = Number.isInteger(r);
             h.querySelector('.kv').textContent = N(k);
@@ -1788,6 +1825,7 @@ window.DECK = window.DECK || [];
           ]);
           radBars(h);
           { const sl = h.querySelector('.steps-r'); if (sl) sl.addEventListener('input', () => radBars(h)); }
+          videoLinks(h, { title: '公式解：把 a、b、c 代進去', slider: '.steps-r' }, [['公式怎麼用', VIDEO_USE], ['如何背公式', VIDEO_MEMO]]);
         },
         caption: '\\(\\sqrt1=1\\)，所以兩個答案都是整數；不是每一題都這麼好算。',
         example: {
@@ -2167,31 +2205,31 @@ window.DECK = window.DECK || [];
 
       {
         sec: '4-2', secName: '配方法與一元二次方程式的公式解',
-        title: '解說影片｜開根號記得正負，這就是平方根',
+        title: VIDEO_ROOT,
         points: [
           '按影片中間的 ▶ 開始播放。',
           '看完按「下一頁」，看下一支。'
         ],
-        visual: (h) => driveVideo(h, '1Oq6YaANALmQnvaTGyVV7O1HsMEeb-sqL'),
+        visual: (h) => driveVideo(h, '1Oq6YaANALmQnvaTGyVV7O1HsMEeb-sqL', VIDEO_ROOT),
         caption: '要連網路才看得到。'
       },
       {
         sec: '4-2', secName: '配方法與一元二次方程式的公式解',
-        title: '解說影片｜公式怎麼用',
+        title: VIDEO_USE,
         points: [
           '按影片中間的 ▶ 開始播放。',
           '看完按「下一頁」，看下一支。'
         ],
-        visual: (h) => driveVideo(h, '1Att5TZlHcrtd_vWrDC_G3eo_pt1wn9gf'),
+        visual: (h) => driveVideo(h, '1Att5TZlHcrtd_vWrDC_G3eo_pt1wn9gf', VIDEO_USE),
         caption: '要連網路才看得到。'
       },
       {
         sec: '4-2', secName: '配方法與一元二次方程式的公式解',
-        title: '解說影片｜如何背公式',
+        title: VIDEO_MEMO,
         points: [
           '按影片中間的 ▶ 開始播放。'
         ],
-        visual: (h) => driveVideo(h, '1M3pz8woxMqF0ECEfL6qos3ZgVHYRyvgA'),
+        visual: (h) => driveVideo(h, '1M3pz8woxMqF0ECEfL6qos3ZgVHYRyvgA', VIDEO_MEMO),
         caption: '要連網路才看得到。'
       },
 
