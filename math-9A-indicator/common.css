@@ -429,3 +429,21 @@ body:not(.bd-open) .bd-qnext { display: none; }
 /* 開畫筆時色盤展開，教具列高 778px，矮螢幕本來就會超出上下緣（1024×599 原本各超出 65px）。
    這時先藏起投影鈕，不要比原本更擠；關掉畫筆就回來。 */
 @media (max-height: 790px) { .pen-on #dkStage { display: none; } }
+
+/* ---------- 15. 滑桿的「下一步」鈕（step-next.js；Roger 2026-12-23，三站相同） ----------
+   有一條滑桿的頁，右欄上緣留一條空間給「‹｜下一步｜🔍 放大」，鈕才不會壓到圖。
+   z 1010：畫筆畫布（800）與教具列（1000）之上，畫筆開著也按得到。 */
+.slide .slide-visual.has-steps { padding-top: 54px; }
+.step-bar { position: fixed; z-index: 1010; transform: translateY(-50%); display: flex; gap: 6px; align-items: center; }
+.step-bar.hidden { display: none; }
+.step-bar button {
+  border: 1.5px solid var(--ct, #2563eb); border-radius: 999px; font-weight: 800; line-height: 1.2;
+  font-size: 16px; padding: 8px 20px; background: var(--ct, #2563eb); color: #fff;
+  box-shadow: 0 4px 12px rgba(23, 32, 51, 0.12); touch-action: manipulation;
+}
+.step-bar .sb-prev { background: #fff; color: var(--ct, #2563eb); padding: 8px 13px; }
+.step-bar button:disabled, .sn-one:disabled { opacity: 0.35; cursor: default; }
+.step-bar.in-zoom { position: static; transform: none; }
+.step-bar.in-zoom button { box-shadow: none; }
+.has-steps .vis-zoom { top: 12px; }
+.sn-pair { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }

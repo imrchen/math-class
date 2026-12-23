@@ -164,15 +164,13 @@ window.DECK = window.DECK || [];
           <span style="flex:0 0 5em;white-space:nowrap;font-size:15px;font-weight:800;color:${GREY}">${t}</span>
           <span style="flex:1;min-width:0;font-size:20px;line-height:1.5;color:${c || INK};${c ? 'font-weight:800' : ''}">${m}</span></div>`).join('')}</div>
       <div class="ictrl"><label>步驟 <span class="ival lv">1</span> / ${N}</label>
-        <input class="lr" type="range" min="1" max="${N}" step="1" value="1">
-        <button class="ibtn lnext" type="button">下一步</button></div></div>`;
+        <input class="lr" type="range" min="1" max="${N}" step="1" value="1"></div></div>`;
     const r = h.querySelector('.lr');
     const draw = () => {
       h.querySelector('.lv').textContent = r.value;
       h.querySelectorAll('.ln').forEach((e, i) => { e.style.visibility = i < +r.value ? 'visible' : 'hidden'; });
     };
     r.oninput = draw;
-    h.querySelector('.lnext').onclick = () => { r.value = Math.min(N, +r.value + 1); draw(); };
   }
 
   function priceTable(h, head, rows, tips, eq) {
