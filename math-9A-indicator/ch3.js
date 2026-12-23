@@ -250,6 +250,13 @@ window.DECK = window.DECK || [];
     + ` style="display:block;margin-top:8px;padding:10px 14px;border:1.6px solid ${BLU};border-radius:11px;background:#f5f8ff;`
     + `color:${BLU};font-size:16px;font-weight:800;text-decoration:none;text-align:center">開啟 GeoGebra：三角形的心 ↗</a>`;
 
+  const ggbUnit = (h, id, label) => {
+    const bar = h.querySelector('.ictrl');
+    if (!bar || !bar.insertAdjacentHTML) return;
+    bar.insertAdjacentHTML('beforeend', `<a class="ibtn ggb-link" href="https://www.geogebra.org/m/ykvd5aph#material/${id}"`
+      + ` target="_blank" rel="noopener" style="text-decoration:none">GeoGebra：${label} ↗</a>`);
+  };
+
   window.DECK.push({
     ch: 3,
     title: '推理證明與三角形的心',
@@ -1345,6 +1352,7 @@ window.DECK = window.DECK || [];
             { t: '以 O 為圓心畫圓：通過三個頂點——外接圓。', d: () => SECBG + CI(O, R, { stroke: GRN, sw: 2.2 }) + base + L(O, A, RED, 2.4) + L(O, B, RED, 2.4) + L(O, Cc, RED, 2.4) + PT(O, RED) + NM(O, 'O', 12, -6, RED)
                 + note([['外接圓', GRN], ['圓心 O', INK], ['半徑 OA', INK]]) }
           ], { acc: false });
+          ggbUnit(h, 'ATqVTNX8', '外心的位置');
         },
         caption: '日月潭的煙火要讓三個碼頭一樣遠——<b>施放點就是外心</b>。只要畫兩條中垂線就找得到。',
         example: {
@@ -1551,6 +1559,7 @@ window.DECK = window.DECK || [];
             { t: '從 I 往三邊畫<b>垂線</b>：ID ＝ IE ＝ IF。', d: () => SECBG + base + bB + bC + perp + PT(I, RED) + NM(I, 'I', 0, -10, RED) + note([['ID ＝ IE ＝ IF', RED], ['都是垂直量的', GREY]]) },
             { t: '以 I 為圓心、ID 為半徑：內切圓。', d: () => SECBG + CI(I, r, { stroke: GRN, sw: 2.2 }) + base + perp + PT(I, RED) + NM(I, 'I', 0, -10, RED) + note([['內切圓', GRN], ['和三邊都相切', INK]]) }
           ], { acc: false });
+          ggbUnit(h, 'kpKjrPgf', '內心的位置');
         },
         caption: '公園噴水池要跟三條路一樣遠——<b>位置就是內心</b>。內心一定在三角形裡面。',
         example: {
@@ -1738,6 +1747,7 @@ window.DECK = window.DECK || [];
                 + `<polygon points="${f1(G[0] - 9)},${f1(G[1] + 26)} ${f1(G[0] + 9)},${f1(G[1] + 26)} ${f1(G[0])},${f1(G[1] + 6)}" fill="${AMB}"/>`
                 + note([['G 是平衡點', AMB], ['中線不一定', GREY], ['垂直對邊', GREY]]) }
           ], { acc: false });
+          ggbUnit(h, 'QWBmnxQN', '重心三等分三角形');
         },
         caption: '中線<b>不必垂直</b>對邊——看到垂直記號，那是中垂線或高，不是中線。',
         example: {
