@@ -22,10 +22,12 @@
    而 `engine.js` 是上游共用檔、不能改（AGENTS.md 安全邊界）。
    `formula.label` 是以 HTML 注入的，所以塞一個 span 進去即可，零上游改動。
    標籤列改成 flex，主標籤靠左、頁碼靠右。 */
+/* flex-wrap（2026-12-24 第 317 輪）：徽章不能縮，左欄字放大後小標題會被擠成直排；放不下時徽章換到下一列。 */
 .formula .formula-label {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
-  gap: 8px;
+  gap: 2px 8px;
 }
 .formula .formula-label .pgref {
   margin-left: auto;
