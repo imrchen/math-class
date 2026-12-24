@@ -1786,6 +1786,60 @@ window.DECK = window.DECK || [];
         },
         caption: '按「下一步」，一次出現一行。'
       },
+
+      {
+        sec: '4-3', secName: '一元二次方程式的應用',
+        title: '例題 3 類題｜往外、往內挖',
+        points: [
+          '<span style="font-size:1.25em">先找<b>原來那一塊</b>：題目給邊長的是哪一塊？</span>',
+          '<span style="font-size:1.25em"><b>往外挖</b>：原來的在裡面，外圍變大，邊長<b>加兩段</b>。</span>',
+          '<span style="font-size:1.25em"><b>往內挖</b>：原來的在外面，剩下的變小，邊長<b>減兩段</b>。</span>'
+        ],
+        formula: { label: '挖一圈，左右各一段<span class="pgref">配合例題 3</span>', tex: '\\text{往外：}+2\\text{ 段}\\qquad\\text{往內：}-2\\text{ 段}' },
+        visual: (h) => {
+          const M = { anchor: 'middle' }, A = 108, r = 22, Y = 80, XL = 56, XR = 276;
+          const ring = (x, y, w, c, k) => `<path d="M${x},${y} h${w} v${w} h${-w} z M${x + r},${y + r} v${w - 2 * r} h${w - 2 * r} v${-(w - 2 * r)} z" fill="${c}" fill-opacity=".3" stroke="${c}" stroke-width="2" opacity="${k}"/>`;
+          const base = (x) => `<rect x="${x}" y="${Y}" width="${A}" height="${A}" fill="#fbf3dc" stroke="${INK}" stroke-width="2.5"/>`;
+          const ones = (x1, x2, k) => [x1, x2].map(x => TX(x, Y + A / 2 + 6, '1', { ...M, fs: 18, c: RED, op: k })).join('');
+          SV.stepper(h, '0 0 440 300', [
+            { t: '兩塊地一樣大，邊長都是 10', d: k => base(XL) + base(XR) + [XL, XR].map(x => `<g opacity="${k}">` + SV.seg(x, 43, x + 36, 43, INK, 2) + SV.seg(x + A - 36, 43, x + A, 43, INK, 2) + SV.seg(x, 37, x, 49, INK, 2) + SV.seg(x + A, 37, x + A, 49, INK, 2) + '</g>' + TX(x + A / 2, 50, '10', { ...M, fs: 20, op: k }) + TX(x + A / 2, Y + A / 2 + 7, x === XL ? '原來' : '', { ...M, fs: 18, op: k })).join('')
+              + TX(XL + A / 2, 22, '往外挖', { ...M, fs: 21, c: BLU, op: k }) + TX(XR + A / 2, 22, '往內挖', { ...M, fs: 21, c: GRN, op: k }) },
+            { t: '各挖一圈，寬都是 1', d: k => ring(XL - r, Y - r, A + 2 * r, BLU, k) + ones(XL - r / 2, XL + A + r / 2, k) + ring(XR, Y, A, GREY, k) + ones(XR + r / 2, XR + A - r / 2, k) },
+            { t: '往外：外圍變大；往內：剩下的變小', d: k => TX(XL + A / 2, 238, '10 ＋ 1 ＋ 1 ＝ 12', { ...M, fs: 20, c: BLU, op: k }) + TX(XR + A / 2, 238, '10 − 1 − 1 ＝ 8', { ...M, fs: 20, c: GRN, op: k }) + TX(XR + A / 2, Y + A / 2 + 7, '剩 8', { ...M, fs: 18, c: GRN, op: k }) },
+            { t: '換成題目的數字，也是左右各一段', d: k => TX(XL + A / 2, 268, '護城河外圍', { ...M, fs: 17, op: k }) + TX(XL + A / 2, 292, '100 ＋ 2x', { ...M, fs: 20, c: BLU, op: k })
+              + TX(XR + A / 2, 268, '菜園的寬（路寬 2）', { ...M, fs: 17, op: k }) + TX(XR + A / 2, 292, 'x − 2 − 2 ＝ x − 4', { ...M, fs: 20, c: GRN, op: k }) }
+          ]);
+        },
+        caption: '看題目的字：「<b>外圍</b>挖一圈」是往外，「<b>內部</b>周圍開一條路」是往內。'
+      },
+      {
+        sec: '4-3', secName: '一元二次方程式的應用',
+        title: '例題 3 類題｜菜園是農地的四分之三',
+        points: [
+          '<span style="font-size:1.25em">「道路是菜園的 \\(\\frac{1}{3}\\)」：菜園分 \\(3\\) 份，道路就是 \\(1\\) 份。</span>',
+          '<span style="font-size:1.25em">農地＝菜園＋道路，一共 \\(3+1=4\\) 份。</span>',
+          '<span style="font-size:1.25em">菜園占 \\(4\\) 份裡的 \\(3\\) 份，就是農地的 \\(\\frac{3}{4}\\)。</span>'
+        ],
+        formula: { label: '用份數看<span class="pgref">配合例題 3</span>', tex: '\\text{菜園面積}=\\tfrac{3}{4}\\times\\text{農地面積}' },
+        visual: (h) => {
+
+          const M = { anchor: 'middle' }, s = 5.4, X = 24, Y = 16, W = 32 * s, H = 28 * s, r = 2 * s, gw = (W - 2 * r) / 3, ROAD = '#94a3b8', GAR = '#d7ebe2';
+          const road = `M${X},${Y} h${W} v${H} h${-W} z M${X + r},${Y + r} v${H - 2 * r} h${W - 2 * r} v${-(H - 2 * r)} z`;
+          const bx = (i) => 62 + i * 79;
+          const cell = (i, c, t, k) => BOX(bx(i), 192, 79, 34, { r: 0, fill: c, stroke: INK, sw: 1.8, op: k }) + TX(bx(i) + 39.5, 215, t, { ...M, fs: 17, op: k });
+          SV.stepper(h, '0 0 440 300', [
+            { t: '農地 ＝ 菜園 ＋ 道路', d: k => `<rect x="${X + r}" y="${Y + r}" width="${W - 2 * r}" height="${H - 2 * r}" fill="${GAR}" opacity="${k}"/><path d="${road}" fill="${ROAD}" stroke="${INK}" stroke-width="1.5" opacity="${k}"/>`
+              + BOX(228, 24, 22, 22, { r: 3, fill: GAR, stroke: INK, sw: 1.2, op: k }) + TX(258, 42, '菜園', { fs: 18, op: k }) + BOX(320, 24, 22, 22, { r: 3, fill: ROAD, stroke: INK, sw: 1.2, op: k }) + TX(350, 42, '道路', { fs: 18, op: k }) },
+            { t: '菜園分成 3 份，每一份都和道路<b>一樣大</b>', d: k => [1, 2].map(i => `<line x1="${X + r + gw * i}" y1="${Y + r}" x2="${X + r + gw * i}" y2="${Y + H - r}" stroke="${GRN}" stroke-width="2.5" stroke-dasharray="6 4" opacity="${k}"/>`).join('')
+              + [0, 1, 2].map(i => TX(X + r + gw * (i + 0.5), Y + H / 2 + 6, '1 份', { ...M, fs: 17, c: GRN, op: k })).join('')
+              + TX(228, 84, '道路 ＝ ⅓ × 菜園', { fs: 19, op: k }) + TX(228, 114, '道路 1 份，菜園 3 份', { fs: 18, c: GRN, op: k }) },
+            { t: '排成一排：農地一共 4 份', d: k => [0, 1, 2].map(i => cell(i, GAR, '菜園', k)).join('') + cell(3, ROAD, '道路', k) + TX(228, 146, '農地 ＝ 3 ＋ 1 ＝ 4 份', { fs: 18, c: RED, op: k }) },
+            { t: '4 份裡，菜園占 3 份', d: k => `<g opacity="${k}">` + SV.seg(bx(0), 238, bx(3), 238, GRN, 2.5) + SV.seg(bx(0), 232, bx(0), 244, GRN, 2.5) + SV.seg(bx(3), 232, bx(3), 244, GRN, 2.5) + '</g>'
+              + TX(220, 280, '菜園 ＝ ¾ × 農地', { ...M, fs: 24, c: GRN, op: k }) }
+          ]);
+        },
+        caption: '道路是<b>菜園</b>的 \\(\\frac{1}{3}\\)，但是只占<b>農地</b>的 \\(\\frac{1}{4}\\)。'
+      },
       {
         sec: '4-3', secName: '一元二次方程式的應用',
         title: '例題 3 類題｜農地和菜園（一）列式',
@@ -1913,6 +1967,56 @@ window.DECK = window.DECK || [];
           ]);
         },
         caption: '按「下一步」，一次出現一行。'
+      },
+      {
+        sec: '4-3', secName: '一元二次方程式的應用',
+        title: '例題 4 類題｜多 1 人，每個人都便宜',
+        points: [
+          '<span style="font-size:1.25em">總收入＝人數 × 每人團費，就像長方形的<b>面積</b>。</span>',
+          '<span style="font-size:1.25em">多 \\(1\\) 人：人數多 \\(1\\)，圖形變<b>寬</b>。</span>',
+          '<span style="font-size:1.25em">同時<b>每個人</b>都少付 \\(1000\\) 元，圖形變<b>矮</b>。</span>'
+        ],
+        formula: { label: '兩個數一起變<span class="pgref">配合例題 4</span>', tex: '\\text{人數變多，每人團費變少}' },
+        visual: (h) => {
+          const M = { anchor: 'middle' }, X = 84, YB = 214, W = 180, H = 160;
+          const pic = (dw, dh, k, lw, lh) => `<rect x="${X}" y="${YB - H}" width="${W}" height="${H}" fill="none" stroke="${GREY}" stroke-width="1.5" stroke-dasharray="5 4"/>`
+            + `<rect x="${X}" y="${YB - H + dh * k}" width="${W}" height="${H - dh * k}" fill="#dbe7fb"/>`
+            + (dw ? `<rect x="${X + W}" y="${YB - H + dh * k}" width="${dw * (dh ? 1 : k)}" height="${H - dh * k}" fill="#f8d9a8"/>` : '')
+            + (dh ? `<rect x="${X}" y="${YB - H}" width="${W + dw}" height="${dh * k}" fill="${RED}" fill-opacity=".16" stroke="${RED}" stroke-width="1.5" stroke-dasharray="5 4"/>` + TX(X + W / 2, YB - H + dh / 2 + 7, lh, { ...M, fs: 18, c: RED, op: k }) : '')
+            + `<rect x="${X}" y="${YB - H + dh * k}" width="${W + dw * (dh ? 1 : k)}" height="${H - dh * k}" fill="none" stroke="${INK}" stroke-width="2.2"/>`
+            + TX(X + W / 2, YB + 24, '20 人', { ...M, fs: 19 }) + (dw ? TX(X + W + dw / 2 + 4, YB + 24, lw, { ...M, fs: 19, c: AMB, op: dh ? 1 : k }) : '');
+          const left = (t, c) => TX(X - 8, YB - 58, t, { anchor: 'end', fs: 19, c: c || INK }) + TX(X - 8, YB - 34, '元', { anchor: 'end', fs: 17, c: c || INK });
+          const side = (a, k) => a.map(([t, c], i) => TX(338, 92 + i * 30, t, { fs: 18, c: c || INK, op: k })).join('');
+          SV.stepper(h, '0 0 440 300', [
+            { t: '基本：20 人，每人 35000 元', d: k => pic(0, 0, k) + left('35000') + TX(X + W / 2, YB - 74, '總收入', { ...M, fs: 20, c: BLU }) + TX(220, 284, '20 × 35000', { ...M, fs: 23, c: GRN, op: k }) },
+            { t: '先看人數：多 1 人，變<b>寬</b>', d: k => pic(36, 0, k, '＋1') + left('35000') + side([['20 ＋ 1', AMB], ['＝ 21 人', AMB]], k) },
+            { t: '優惠：21 個人，<b>每個人</b>都少 1000', d: k => pic(36, 28, k, '＋1', '每個人都 −1000') + left('34000') + side([['20 ＋ 1', AMB], ['＝ 21 人', AMB], ['每人', RED], ['34000 元', RED]], k) + TX(220, 284, '21 × 34000', { ...M, fs: 23, c: GRN, op: k }) },
+            { t: '多 x 人：人數多 x，每個人都少 1000x', d: k => pic(62, 50, k, '＋x', '每個人都 −1000x') + side([['人數', AMB], ['20 ＋ x', AMB]], k) + TX(220, 284, '(20 ＋ x)(35000 − 1000x)', { ...M, fs: 23, c: GRN, op: k }) }
+          ], { acc: false });
+        },
+        caption: '不是只有新來的那個人便宜，<b>原來的 \\(20\\) 個人也一起便宜</b>。'
+      },
+      {
+        sec: '4-3', secName: '一元二次方程式的應用',
+        title: '例題 4 類題｜團購和旅行團，同一個句型',
+        points: [
+          '<span style="font-size:1.25em">讀題先圈三個數：<b>基本人數</b>、<b>基本費用</b>、<b>每多 1 人便宜多少</b>。</span>',
+          '<span style="font-size:1.25em">設多了 \\(x\\) 人，每人就便宜「優惠 × \\(x\\)」。</span>',
+          '<span style="font-size:1.25em">套進句型，最後等於<b>總收入</b>（總價）。</span>'
+        ],
+        formula: { label: '句型<span class="pgref">配合例題 4</span>', tex: '\\begin{aligned}&(\\text{基本人數}+x)\\\\&\\times(\\text{基本費用}-\\text{優惠}\\times x)\\end{aligned}' },
+        visual: (h) => {
+          const M = { anchor: 'middle' }, C = [88, 226, 358], y0 = 78, rh = 34;
+          const row = (i, a, col, k) => (i % 2 ? '' : `<rect x="8" y="${y0 + i * rh}" width="424" height="${rh}" fill="#f4f6fa" opacity="${k}"/>`)
+            + a.map((t, j) => TX(C[j], y0 + i * rh + 24, t, { ...M, fs: j ? 19 : 17, c: j ? col : INK, op: k })).join('');
+          SV.stepper(h, '0 0 440 300', [
+            { t: '先記句型：<b>人數變多</b>，<b>每人變便宜</b>', d: k => TX(220, 24, '(基本人數 ＋ 多的人數)', { ...M, fs: 19, c: AMB, op: k }) + TX(220, 52, '× (基本費用 − 每人便宜的錢)', { ...M, fs: 19, c: RED, op: k }) },
+            { t: '圈出基本人數、基本費用', d: k => row(0, ['', '團購餐券', '旅行團'], BLU, k) + row(1, ['基本人數（張數）', '10 張', '20 人'], AMB, k) + row(2, ['基本費用', '700 元', '35000 元'], INK, k) },
+            { t: '圈出優惠：多 1 個便宜多少，多 x 個就乘 x', d: k => row(3, ['每多 1 個，便宜', '10 元', '1000 元'], RED, k) + row(4, ['多 x 個，便宜', '10x 元', '1000x 元'], RED, k) },
+            { t: '套進句型', d: k => TX(40, 272, '餐券', { fs: 17, c: BLU, op: k }) + TX(250, 272, '(10 ＋ x)(700 − 10x)', { ...M, fs: 20, c: GRN, op: k }) + TX(40, 297, '旅行團', { fs: 17, c: BLU, op: k }) + TX(250, 297, '(20 ＋ x)(35000 − 1000x)', { ...M, fs: 20, c: GRN, op: k }) }
+          ]);
+        },
+        caption: '\\(x\\) 是<b>多出來</b>的人數；最後的人數是「基本人數＋\\(x\\)」。'
       },
       {
         sec: '4-3', secName: '一元二次方程式的應用',
