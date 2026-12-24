@@ -257,6 +257,20 @@ window.DECK = window.DECK || [];
       + ` target="_blank" rel="noopener" style="text-decoration:none">GeoGebra：${label} ↗</a>`);
   };
 
+  const HLE = 'https://h5.hle.com.tw/h5mp4/02j/03Hm/ConstClip/textbook/';
+  const consDemo = (h, demos) => {
+    const show = (i) => {
+      const url = HLE + encodeURIComponent(demos[i][1]) + '/index.html';
+      h.innerHTML = `<div style="width:100%"><div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px">`
+        + (demos.length > 1 ? demos.map(([t], j) => `<button class="ibtn demo-tab${j === i ? ' active' : ''}" style="font-size:17px;padding:9px 18px">${t}</button>`).join('') : '')
+        + `<a class="ibtn" href="${url}" target="_blank" rel="noopener" style="margin-left:auto;text-decoration:none">新分頁開啟 ↗</a></div>`
+        + `<iframe src="${url}" title="尺規作圖：${demos[i][0]}" style="display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:10px;background:#dcdee0"`
+        + ` allow="autoplay; fullscreen" allowfullscreen></iframe></div>`;
+      h.querySelectorAll('.demo-tab').forEach((b, j) => { b.onclick = () => show(j); });
+    };
+    show(0);
+  };
+
   window.DECK.push({
     ch: 3,
     title: '推理證明與三角形的心',
@@ -1365,6 +1379,20 @@ window.DECK = window.DECK || [];
 
       {
         sec: '3-2', secName: '三角形的外心、內心與重心',
+        title: '尺規作圖｜找外心',
+        points: [
+          '要找一點，到 \\(A\\)、\\(B\\)、\\(C\\) <b>三點一樣遠</b>。',
+          '① 畫 \\(\\overline{AB}\\) 的<span class="k">中垂線</span>。',
+          '② 畫 \\(\\overline{AC}\\) 的<span class="k">中垂線</span>。',
+          '③ 兩條的<b>交點</b> \\(O\\) 就是外心。'
+        ],
+        formula: { label: '找公廁的位置<span class="pgref">課本 印 159 第 1 題</span>', tex: 'OA=OB=OC' },
+        visual: (h) => consDemo(h, [['找外心', '33-過外心']]),
+        caption: '按「步驟 1」播放，點影片可以暫停。要連網路。'
+      },
+
+      {
+        sec: '3-2', secName: '三角形的外心、內心與重心',
         title: '外心會跑：銳角在裡面、直角在斜邊中點、鈍角在外面',
         points: [
           '<b>銳角</b>三角形：外心在三角形<b>裡面</b>。',
@@ -1597,6 +1625,19 @@ window.DECK = window.DECK || [];
           steps: ['\\(IA\\) 是到頂點的距離，不是到邊'],
           ans: '不一定；半徑要量到邊的垂直距離'
         }
+      },
+
+      {
+        sec: '3-2', secName: '三角形的外心、內心與重心',
+        title: '尺規作圖｜畫內心、內切圓',
+        points: [
+          '<b>內心</b>：畫 \\(\\angle A\\)、\\(\\angle C\\) 的<span class="k">角平分線</span>，交點就是 \\(I\\)。',
+          '<b>內切圓</b>：① 過 \\(I\\) 畫 \\(\\overline{EF}\\) 的<span class="k">垂線</span>，和 \\(\\overline{EF}\\) 交於一點。',
+          '② 以 \\(I\\) 為圓心、\\(I\\) 到這一點的長度為<b>半徑</b>，畫圓。'
+        ],
+        formula: { label: '畫內心、內切圓<span class="pgref">課本 印 167</span>', tex: '\\text{內心：角平分線}\\;\\cdot\\;\\text{半徑：垂線}' },
+        visual: (h) => consDemo(h, [['內心', '34-作三角形ABC的內心'], ['內切圓', '36-作直角三角形DEF的內切圓']]),
+        caption: '按「步驟 1」播放，點影片可以暫停。要連網路。'
       },
 
       {
