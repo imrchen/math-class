@@ -190,6 +190,17 @@
 .slide-visual .visual-host:has(.ictrl) > div > .ictrl {
   flex: 0 0 auto;
 }
+/* 圖多包一層的頁（host > div > div.fig > div > svg，三站的「圖＋滑桿」多半是這種；2026-12-24 第 319 輪）：
+   上面那條只認得 `> div > svg`。這種頁的圖寬 100%，欄高不夠時 text-scale.js 縮到 0.5 倍，
+   圖照樣撐滿欄寬、高度不變，只有滑桿變成一半大，最後還是掉出欄外（1024×599 實測）。
+   讓中間兩層也是 flex column，高度不夠時由圖讓；`0 1 auto`＝只讓、不長高，放得下的頁不變。 */
+.slide-visual .visual-host:has(.ictrl) > div > div:has(> div > svg:only-child),
+.slide-visual .visual-host:has(.ictrl) > div > div > div:has(> svg:only-child) {
+  display: flex; flex-direction: column; flex: 0 1 auto; min-height: 0;
+}
+.slide-visual .visual-host:has(.ictrl) > div > div > div > svg:only-child {
+  flex: 0 1 auto; min-height: 0;
+}
 
 /* 螢光筆（`highlighter.js`，本專案自有；Roger 2026-09-24，三站相同）。
    筆畫是不透明的黃，透明度與 multiply 由畫布本身負責：同一筆來回塗不會變深、黑字仍是黑的。
