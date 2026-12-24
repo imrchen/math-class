@@ -18,6 +18,48 @@
     return (cfg && cfg.fitFloor) || 0.55;
   }
 
+  var INFO_MAX = 1.6, INFO_PX = 25, INFO_SAME = 0.95;
+
+  function applyInfo() {
+    var info = slideEl.querySelector(':scope > .slide-info');
+    var col = info && info.querySelector(':scope > .col-fit');
+    if (!col || !info.clientHeight) return;
+    var sol = col.querySelector('.ex-sol');
+    var isOpen = !!sol && sol.classList.contains('show');
+    var forms = [].slice.call(col.querySelectorAll('.formula'));
+
+    function setZ(z) { if (z === 1) info.style.removeProperty('--ts-info'); else info.style.setProperty('--ts-info', z.toFixed(2)); }
+    function fits() {
+      return col.scrollHeight <= info.clientHeight + 1 && col.scrollWidth <= col.clientWidth + 1 &&
+        col.lastElementChild.getBoundingClientRect().bottom <= info.getBoundingClientRect().bottom + 1 &&
+        forms.every(function (f) { return f.scrollWidth <= f.clientWidth + 1; });
+    }
+
+    function best(cap) {
+      for (var k = Math.floor(cap * 20 + 1e-6); k > 20; k--) { setZ(k / 20); if (fits()) return k / 20; }
+      setZ(1); return 1;
+    }
+
+    setZ(1);
+    col.style.transform = 'none';
+    if (getComputedStyle(slideEl).gridTemplateColumns.split(' ').length > 1) {
+      var px = 0;
+      col.querySelectorAll('.points li, .points li [style*="font-size"]').forEach(function (e) { px = Math.max(px, parseFloat(getComputedStyle(e).fontSize) || 0); });
+      var cap = Math.min(INFO_MAX, px ? INFO_PX / px : INFO_MAX) * want;
+      if (sol) sol.classList.add('show');
+      var z = best(cap);
+      if (sol && !isOpen) {
+        sol.classList.remove('show');
+        var zc = best(cap);
+        if (z < zc * INFO_SAME) z = zc;
+      }
+      setZ(z);
+    }
+
+    var need = col.scrollHeight, avail = info.clientHeight;
+    if (need > avail + 1) col.style.transform = 'scale(' + Math.max(0.5, (avail - 6) / need) + ')';
+  }
+
   function apply() {
     var vis = slideEl.querySelector(':scope > .slide-visual');
     var h = vis && vis.querySelector(':scope > .visual-host');
@@ -78,11 +120,13 @@
   function schedule() {
     if (queued) return;
     queued = true;
-    requestAnimationFrame(function () { queued = false; apply(); });
+    requestAnimationFrame(function () { queued = false; applyInfo(); apply(); });
   }
 
   new MutationObserver(schedule).observe(slideEl, { childList: true, subtree: true });
   window.addEventListener('resize', schedule);
+
+  slideEl.addEventListener('click', function (e) { if (e.target.closest('.ex-toggle')) schedule(); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(schedule);
 
   var pop = null;
@@ -152,7 +196,7 @@
   function set(v) {
     want = clamp(v);
     try { localStorage.setItem(KEY, String(want)); } catch (e) {}
-    apply();
+    applyInfo(); apply();
 
     [200, 500, 1000, 2000, 4000].forEach(function (t) { setTimeout(schedule, t); });
   }

@@ -447,3 +447,36 @@ body:not(.bd-open) .bd-qnext { display: none; }
 .step-bar.in-zoom button { box-shadow: none; }
 .has-steps .vis-zoom { top: 12px; }
 .sn-pair { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+
+/* ---------- 16. 左欄的解說文字（text-scale.js 的 applyInfo；Roger 2026-12-24，三站相同） ----------
+   「左邊的解說文字太小，八年級普通班版本特別嚴重。」兩個成因：
+   ① 上游的左欄字級寫死，空著也不會變大 → 逐頁量，放得下就放大（倍率在 --ts-info）。
+      標題與節名徽章除回原大小，空間留給解說；公式卡等比縮到欄寬，長公式才不會擋住放大。
+   ② 810 的視窗 1024×599 落在上游 `max-width:1080px` 的上下一欄，左欄被 engine 縮到最低 0.5 倍
+      （條列字中位數 9px）→ 寬 900～1080 平常也用左右兩欄，跟投影模式一樣。
+      這條取代 2026-10-07「810 版面先不動」；寬 900 以下（直式平板、手機）照舊上下一欄。 */
+.slide > .slide-info { zoom: var(--ts-info, 1); }
+.slide-info .slide-title, .slide-info .badge { zoom: calc(1 / var(--ts-info, 1)); }
+.slide-info .formula mjx-container[jax="SVG"] { max-width: 100%; }
+.slide-info .formula mjx-container[jax="SVG"] > svg { max-width: 100%; height: auto; }
+/* 收掉沒有用處的留白，換成字級：公式上下的 1em、條列的縮排與行距、範例的間距 */
+.slide-info .formula { padding: 8px 14px; margin-bottom: 8px; }
+.slide-info .formula mjx-container[jax="SVG"][display="true"] { margin: 0.3em 0 !important; }
+.slide-info .points { margin-bottom: 10px; }
+.slide-info .points li { padding: 3px 0 3px 21px; line-height: 1.45; }
+.slide-info .points li::before { left: 3px; top: 10px; }
+.slide-info .example { padding: 9px 14px; }
+.slide-info .ex-head { margin-bottom: 4px; }
+.slide-info .ex-q { line-height: 1.5; }
+.slide-info .ex-toggle { margin-top: 7px; }
+@media (min-width: 900px) and (max-width: 1080px) {
+  .stage { padding: 10px 78px 0 12px; }
+  .slide { padding: 16px 20px; }
+  .slide:not(.divider) {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    grid-template-rows: minmax(0, 1fr);
+    gap: 18px; overflow: hidden;
+  }
+  .slide-info, .slide-visual { overflow: hidden; }
+  .slide-visual { padding: 12px; }
+}
