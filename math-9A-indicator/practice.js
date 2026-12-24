@@ -158,7 +158,7 @@ window.PRACTICE = (function () {
     const isAsk = lines.map(t => QNUM.test(String(t)));
     const stepsHtml = lines.map((t, i) =>
       `<div class="q-line" data-i="${i}" style="${isAsk[i] ? '' : 'visibility:hidden;'}font-size:${i === lines.length - 1 && d.ans ? 19 : 17}px;
-        font-weight:${i === lines.length - 1 && d.ans ? 900 : isAsk[i] ? 800 : 700};color:${i === lines.length - 1 && d.ans ? ANS : INK};line-height:1.5${isAsk[i] ? '' : ';padding-left:20px'}">${t}</div>`).join('');
+        font-weight:${i === lines.length - 1 && d.ans ? 900 : isAsk[i] ? 800 : 700};color:${i === lines.length - 1 && d.ans ? ANS : INK};line-height:var(--pf-lh,1.5)${isAsk[i] ? '' : ';padding-left:20px'}">${t}</div>`).join('');
 
     h.innerHTML = `<div style="width:97%;margin:0 auto;display:flex;flex-direction:column;gap:9px">
       <div style="background:#fff;border:1.5px solid #dce3ee;border-radius:14px;overflow:hidden">
@@ -167,15 +167,15 @@ window.PRACTICE = (function () {
           <span style="font-size:13px;font-weight:900;color:#fff;background:rgba(255,255,255,.22);border-radius:8px;padding:1px 9px">${d.page}</span>
         </div>
         ${cptHtml}
-        <div style="padding:8px 14px;font-size:15px;color:${INK};line-height:1.55"><span class="p-qtext">${d.q.replace(/\n/g, '<br>')}</span>
+        <div style="padding:8px 14px;font-size:15px;color:${INK};line-height:var(--pf-lh,1.55)"><span class="p-qtext">${d.q.replace(/\n/g, '<br>')}</span>
           ${needRef && d.ref ? `<div style="font-size:12px;color:${GREY};margin-top:4px">（${d.ref}）</div>` : ''}
           ${seeAlsoHtml(sec, tag)}</div>
       </div>
       <div class="q-body" style="display:flex;gap:10px;align-items:stretch">
-        ${hasFig ? `<div class="q-fig" style="flex:0 0 44%;min-width:0;overflow:hidden;background:#fff;border:1.5px solid #dce3ee;border-radius:14px;padding:6px;display:flex;align-items:center;justify-content:center"></div>` : ''}
-        <div class="q-stepbox" style="position:relative;flex:1 1 0;min-width:0;background:#fff;border:1.5px solid #dce3ee;border-radius:14px;padding:12px 16px 26px">
+        ${hasFig ? `<div class="q-fig" style="flex:0 0 var(--pf-fw,44%);min-width:0;overflow:hidden;background:#fff;border:1.5px solid #dce3ee;border-radius:14px;padding:6px;display:flex;align-items:center;justify-content:center"></div>` : ''}
+        <div class="q-stepbox" style="position:relative;flex:1 1 0;min-width:0;background:#fff;border:1.5px solid #dce3ee;border-radius:14px;padding:12px 16px var(--pf-pb,26px)">
           ${(d.segs && d.segs.length > 1 && lines.length > 10) ? `<div class="q-seg" style="position:absolute;right:10px;bottom:5px;font-size:11.5px;font-weight:900;color:${GREY}"></div>` : ''}
-          <div class="q-steps" style="display:flex;flex-direction:column;gap:${sec === '九下1-1' && lines.length > 8 ? 9 : 20}px">${stepsHtml}</div>
+          <div class="q-steps" style="display:flex;flex-direction:column;gap:min(${sec === '九下1-1' && lines.length > 8 ? 9 : 20}px,var(--pf-gap,20px))">${stepsHtml}</div>
         </div>
       </div>
       <div style="display:flex;gap:8px;justify-content:center">
@@ -213,7 +213,7 @@ window.PRACTICE = (function () {
         const cur = k <= 0 ? 0 : segOf(Math.min(k, lines.length) - 1);
         els.forEach((e, i) => { e.style.display = segOf(i) === cur ? '' : 'none'; });
         if (segTag) segTag.textContent = '第 ' + (cur + 1) + '／' + segs.length + ' 段';
-        if (cur !== curSeg && curSeg >= 0) setTimeout(() => { const box = h.querySelector('.q-stepbox'); if (box) fitSteps(box); }, 0);
+        if (cur !== curSeg && curSeg >= 0) setTimeout(() => { fit(h); setTimeout(() => { const box = h.querySelector('.q-stepbox'); if (box) fitSteps(box); }, 120); }, 0);
         curSeg = cur;
       }
       if (figBox) {
@@ -247,16 +247,59 @@ window.PRACTICE = (function () {
     return true;
   }
 
+  const CFG = { fitFloor: 0.55 };
+  const PF = ['--pf-gap', '--pf-pb', '--pf-fw', '--pf-lh'];
+  const TIGHT = [['15px', '18px', '44%', 1.5], ['11px', '12px', '40%', 1.45], ['8px', '10px', '36%', 1.4], ['5px', '8px', '32%', 1.35]];
+  function tighten(h, st) {
+    CFG.fitFloor = 0.55;
+    const vis = h.closest && h.closest('.slide-visual');
+    if (!vis) return;
+    PF.forEach(k => vis.style.removeProperty(k));
+    vis.dataset.pfSize = [vis.clientWidth, vis.clientHeight].join('x');
+    const box = h.querySelector('.q-stepbox'), fig = h.querySelector('.q-fig');
+    if (!box) return;
+    if (parseFloat(vis.style.getPropertyValue('--ts-hz')) > 1) vis.style.removeProperty('--ts-hz');
+    st.style.zoom = CFG.fitFloor;
+
+    const over = () => { if (fig) figWide(fig, Math.round(h.clientHeight * 0.52)); fitSteps(box); return h.scrollHeight > h.clientHeight; };
+    const svgs = [...box.querySelectorAll('mjx-container svg')], mw = svgs.map(v => v.style.maxWidth), wrap = box.querySelector('.q-steps'), wz = wrap ? wrap.style.zoom : '';
+    let bad = over();
+    if (!bad) {
+
+      svgs.forEach((v, i) => { v.style.maxWidth = mw[i]; });
+      if (wrap) wrap.style.zoom = wz;
+      delete box.dataset.fitW;
+      st.style.zoom = '';
+      if (fig) figWide(fig, Math.round(h.clientHeight * 0.52));
+      return;
+    }
+    for (let i = 0; bad && i < TIGHT.length; i++) {
+      PF.forEach((k, j) => vis.style.setProperty(k, TIGHT[i][j]));
+      bad = over();
+    }
+    while (bad && CFG.fitFloor > 0.4) { CFG.fitFloor = +(CFG.fitFloor - 0.01).toFixed(2); st.style.zoom = CFG.fitFloor; bad = over(); }
+    st.style.zoom = '';
+  }
+  if (typeof window !== 'undefined' && window.addEventListener) {
+    window.addEventListener('resize', () => {
+      const vis = document.querySelector('#slide > .slide-visual');
+      const h = vis && vis.querySelector(':scope > .visual-host'), st = h && h.firstElementChild;
+      if (!st || !vis.dataset.pfSize || vis.dataset.pfSize === [vis.clientWidth, vis.clientHeight].join('x')) return;
+      tighten(h, st);
+    });
+  }
+
   function fit(h, floor) {
     if (typeof window === 'undefined' || typeof setTimeout !== 'function') return;
     const go = () => {
       const st = h.firstElementChild;
       if (!st || !h.clientHeight) return;
       st.style.zoom = '';
+      tighten(h, st);
       const cs = window.getComputedStyle(h);
       const pad = (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0);
       const need = st.scrollHeight, have = h.clientHeight - pad;
-      if (have > 0 && need > have) st.style.zoom = Math.max(floor || 0.55, (have / need) * 0.985).toFixed(3);
+      if (have > 0 && need > have) st.style.zoom = Math.max(floor || CFG.fitFloor, (have / need) * 0.985).toFixed(3);
       if (window.dispatchEvent) window.dispatchEvent(new Event('resize'));
     };
     if (window.MathJax && window.MathJax.typesetPromise) window.MathJax.typesetPromise([h]).then(go).catch(go);
@@ -373,5 +416,5 @@ window.PRACTICE = (function () {
   const answerKey = (window.ANSWER_KEY || { create: () => (h) => { h.innerHTML = '<div>對答案（需 answer-key.js）</div>'; } })
     .create({ get: (sec, tag) => S(sec)[tag], math: 'paren', tex: (s) => s, fit });
 
-  return { page, detail, answerKey, refit: refitAll };
+  return { config: CFG, page, detail, answerKey, refit: refitAll };
 })();

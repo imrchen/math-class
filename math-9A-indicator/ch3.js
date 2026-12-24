@@ -257,6 +257,30 @@ window.DECK = window.DECK || [];
       + ` target="_blank" rel="noopener" style="text-decoration:none">GeoGebra：${label} ↗</a>`);
   };
 
+  const twoCircles = (h) => {
+    const on = (c, R, deg) => [c[0] + R * Math.cos(deg * Math.PI / 180), c[1] - R * Math.sin(deg * Math.PI / 180)];
+    const tri = (c, R, degs) => degs.map(d => on(c, R, d));
+    const c1 = [142, 142], R1 = 116, T1 = tri(c1, R1, [110, 190, 350]);
+    const c2 = [142, 160], R2 = 116, T2 = tri(c2, R2, [100, 160, 20]);
+    const names = ([A, B, Cc]) => NM(A, 'A', -4, -8) + NM(B, 'B', -12, 10) + NM(Cc, 'C', 12, 10);
+    const outC = (c, R) => CI(c, R, { stroke: BLU, sw: 3 });
+    const inC = ([A, B, Cc]) => { const { I, r } = incen(A, B, Cc); return CI(I, r, { stroke: AMB, sw: 3 }); };
+    const O = (c, dx, dy) => PT(c, BLU) + NM(c, 'O', dx, dy, BLU);
+    const I_ = ([A, B, Cc], dx, dy) => { const { I } = incen(A, B, Cc); return PT(I, AMB) + NM(I, 'I', dx, dy, AMB); };
+    const spokeO = (c, t) => t.map(p => L(c, p, BLU, 2, '6 4')).join('');
+    const spokeI = ([A, B, Cc]) => { const { I } = incen(A, B, Cc);
+      return [[B, Cc], [A, Cc], [A, B]].map(([p, q]) => { const F = foot(I, p, q); return L(I, F, AMB, 2.2) + RA(F, q, I, 7, AMB); }).join(''); };
+    const card = (y, col, big, small) => BOX(286, y, 148, 74, { r: 12, fill: '#fff', stroke: col, sw: 2 })
+      + TX(360, y + 32, big, { anchor: 'middle', fs: 17, c: col }) + TX(360, y + 58, small, { anchor: 'middle', fs: 14.5, c: INK });
+    const cO = card(40, BLU, '外心→外接圓', '圓在三角形外面'), cI = card(130, AMB, '內心→內切圓', '圓在三角形裡面');
+    SV.stepper(h, SECVB, [
+      { t: '<b>外心 O</b>：到三個頂點一樣遠，畫出來的圓包在<b>外面</b>。', d: () => SECBG + outC(c1, R1) + PG(T1) + spokeO(c1, T1) + O(c1, 12, -8) + names(T1) + cO },
+      { t: '<b>內心 I</b>：到三個邊一樣遠，畫出來的圓在<b>裡面</b>。', d: () => SECBG + PG(T1) + inC(T1) + spokeI(T1) + I_(T1, 13, 16) + names(T1) + cI },
+      { t: '同一個三角形，<b>一個圓在外，一個圓在內</b>。', d: () => SECBG + outC(c1, R1) + PG(T1) + inC(T1) + O(c1, 27, 5) + I_(T1, -12, 4) + names(T1) + cO + cI },
+      { t: '換成鈍角三角形：圓還是一外一內，只是<b>外心 O 跑到三角形外面</b>。', d: () => SECBG + outC(c2, R2) + PG(T2) + inC(T2) + O(c2, 14, 6) + I_(T2, 12, 5) + names(T2) + cO + cI }
+    ], { acc: false });
+  };
+
   const HLE = 'https://h5.hle.com.tw/h5mp4/02j/03Hm/ConstClip/textbook/';
   const consDemo = (h, demos) => {
     const show = (i) => {
@@ -1564,6 +1588,19 @@ window.DECK = window.DECK || [];
 
       {
         sec: '3-2', secName: '三角形的外心、內心與重心',
+        title: '先看圖：外心的圓在外，內心的圓在內',
+        points: [
+          '<b>剛才學的</b>：<span class="k">外心</span>到三個<b>頂點</b>一樣遠，畫出<b>外接圓</b>，包在三角形外面。',
+          '<b>接下來要學</b>：<span class="k">內心</span>到三個<b>邊</b>一樣遠，畫出<b>內切圓</b>，在三角形裡面。',
+          '先記名字：<b>外</b>心配<b>外</b>接圓，<b>內</b>心配<b>內</b>切圓。'
+        ],
+        formula: { label: '圓心<span class="pgref">課本 印 157–167</span>', tex: '\\text{外心}\\to\\text{外接圓}\\qquad\\text{內心}\\to\\text{內切圓}' },
+        visual: (h) => twoCircles(h),
+        caption: '「一外一內」說的是<b>圓</b>，不是圓心的位置。'
+      },
+
+      {
+        sec: '3-2', secName: '三角形的外心、內心與重心',
         title: '內心：三個角平分線的交點，到三個邊一樣遠',
         points: [
           '三個內角的<span class="k">角平分線</span>交在同一點，叫做<span class="k">內心</span> \\(I\\)。',
@@ -1638,6 +1675,19 @@ window.DECK = window.DECK || [];
         formula: { label: '畫內心、內切圓<span class="pgref">課本 印 167</span>', tex: '\\text{內心：角平分線}\\;\\cdot\\;\\text{半徑：垂線}' },
         visual: (h) => consDemo(h, [['內心', '34-作三角形ABC的內心'], ['內切圓', '36-作直角三角形DEF的內切圓']]),
         caption: '按「步驟 1」播放，點影片可以暫停。要連網路。'
+      },
+
+      {
+        sec: '3-2', secName: '三角形的外心、內心與重心',
+        title: '外心、內心：一個圓在外，一個圓在內',
+        points: [
+          '<span class="k">外心</span>是<b>外接圓</b>的圓心：圓包在三角形<b>外面</b>，通過三個頂點。',
+          '<span class="k">內心</span>是<b>內切圓</b>的圓心：圓在三角形<b>裡面</b>，碰到三個邊。',
+          '看名字就知道：<b>外</b>心配<b>外</b>接圓，<b>內</b>心配<b>內</b>切圓。'
+        ],
+        formula: { label: '圓心<span class="pgref">課本 印 157–167</span>', tex: '\\text{外心}\\to\\text{外接圓}\\qquad\\text{內心}\\to\\text{內切圓}' },
+        visual: (h) => twoCircles(h),
+        caption: '「一外一內」說的是<b>圓</b>，不是圓心的位置。'
       },
 
       {
