@@ -221,6 +221,28 @@ window.DECK = window.DECK || [];
     ]);
   }
 
+  const crossGarden = (X, Y, S, t, k, fs) => {
+    const m = S / 2, tri = [[[t, 0], [S - t, 0], [m, m - t]], [[S, t], [S, S - t], [m + t, m]], [[S - t, S], [t, S], [m, m + t]], [[0, S - t], [0, t], [m - t, m]]];
+    const lab = [[m, (m - t) * 0.42], [S - (m - t) * 0.4, m], [m, S - (m - t) * 0.26], [(m - t) * 0.4, m]];
+    return `<g opacity="${k}"><rect x="${X}" y="${Y}" width="${S}" height="${S}" fill="#e2e8f0" stroke="${INK}" stroke-width="2.5"/>`
+      + tri.map(q => `<polygon points="${q.map(([a, b]) => (X + a) + ',' + (Y + b)).join(' ')}" fill="#d7ebe2" stroke="${INK}" stroke-width="1.8" stroke-linejoin="round"/>`).join('')
+      + lab.map(([a, b]) => TX(X + a, Y + b + 5, '花圃', { anchor: 'middle', fs, c: GRN })).join('') + '</g>';
+  };
+
+  const dimLine = (x1, y1, x2, y2, c = INK) => SV.seg(x1, y1, x2, y2, c, 2) + (x1 === x2 ? [y1, y2].map(y => SV.seg(x1 - 6, y, x1 + 6, y, c, 2)) : [x1, x2].map(x => SV.seg(x, y1 - 6, x, y1 + 6, c, 2))).join('');
+
+  const condCards = (rows) => {
+    let y = 6;
+    return svg('0 0 440 280', rows.map(([a, b, col]) => {
+      const H = 52 + b.length * 30, y0 = y; y += H + 14;
+      return BOX(16, y0, 408, H, { r: 12, stroke: col, sw: 2 }) + TX(36, y0 + 30, a, { fs: 17, c: col }) + b.map((t, j) => TX(36, y0 + 62 + j * 30, t, { fs: 20 })).join('');
+    }).join(''));
+  };
+
+  const feeTable = (rows) => svg('0 0 440 250', BOX(40, 12, 360, 46, { r: 10, fill: '#f1f5f9' }) + TX(130, 42, '人數', { anchor: 'middle', fs: 20 }) + TX(300, 42, '每人收費', { anchor: 'middle', fs: 20 })
+    + rows.map(([a, b], i) => TX(130, 94 + i * 46, a, { anchor: 'middle', fs: 22 }) + TX(300, 94 + i * 46, b, { anchor: 'middle', fs: 22, c: i ? RED : INK }) + SV.seg(40, 110 + i * 46, 400, 110 + i * 46, '#cbd5e1', 1.4)).join('')
+    + TX(130, 232, '⋮', { anchor: 'middle', fs: 22, c: GREY }) + TX(300, 232, '⋮', { anchor: 'middle', fs: 22, c: GREY }));
+
   window.DECK.push({
     ch: 4,
     title: '一元二次方程式',
@@ -2111,6 +2133,224 @@ window.DECK = window.DECK || [];
           ]);
         },
         caption: '按「下一步」，一次出現一行。'
+      },
+
+      {
+        sec: '4-3', secName: '一元二次方程式的應用',
+        title: '加練 1｜交叉道路（題目）',
+        points: [
+          '<span style="font-size:1.25em">正方形花園每邊長 \\(70\\) 公尺，在園內開闢兩條<b>同寬</b>的交叉道路，其餘空地做為花圃。</span>',
+          '<span style="font-size:1.25em">已知花圃的面積為 \\(3600\\) 平方公尺，則：</span>',
+          '<span style="font-size:1.25em">(1) \\(x\\) 的值為多少？</span>',
+          '<span style="font-size:1.25em">(2) 道路寬為多少公尺？</span>'
+        ],
+        visual: (h) => {
+          const X = 120, Y = 34, S = 210, t = 24;
+          h.innerHTML = svg('0 0 440 300', crossGarden(X, Y, S, t, 1, 20)
+            + dimLine(X - 18, Y, X - 18, Y + S) + TX(X - 30, Y + S / 2 + 7, '70', { anchor: 'end', fs: 21 }) + dimLine(X, Y + S + 18, X + S, Y + S + 18) + TX(X + S / 2, Y + S + 44, '70', { anchor: 'middle', fs: 21 })
+            + SV.seg(X + S - t, Y, X + S, Y, RED, 5) + SV.seg(X + S, Y, X + S, Y + t, RED, 5) + TX(X + S - t / 2, Y - 10, 'x', { anchor: 'middle', fs: 22, c: RED }) + TX(X + S + 10, Y + t / 2 + 7, 'x', { fs: 22, c: RED }));
+        },
+        caption: '四個角都一樣，\\(x\\) 是角上留給道路的那一小段。'
+      },
+      {
+        sec: '4-3', secName: '一元二次方程式的應用',
+        title: '加練 1｜交叉道路（解答）',
+        points: [
+          '<span style="font-size:1.25em">四塊花圃都是<b>等腰直角三角形</b>，最長邊是 \\(70-2x\\)。</span>',
+          '<span style="font-size:1.25em">把道路拿掉，四塊往中間靠，拼成一個<b>正方形</b>。</span>',
+          '<span style="font-size:1.25em">邊長不能是負的。</span>'
+        ],
+        formula: { label: '等量關係', tex: '(70-2x)^2=3600' },
+        visual: (h) => {
+          const M = { anchor: 'middle' }, X = 22, Y = 30, S = 150, t = 18, w = S - 2 * t, X2 = 278, Y2 = Y + t;
+          SV.stepper(h, '0 0 440 300', [
+            { t: '花圃最長邊：70 扣掉兩段 x', d: k => crossGarden(X, Y, S, t, k, 15) + `<g opacity="${k}">` + SV.seg(X + t, Y, X + S - t, Y, RED, 4) + '</g>' + TX(X + S / 2, Y - 10, '70 − 2x', { ...M, fs: 18, c: RED, op: k }) },
+            { t: '四塊靠在一起，拼成正方形', d: k => TX(225, Y + S / 2 + 8, '→', { ...M, fs: 30, c: GREY, op: k }) + `<g opacity="${k}"><rect x="${X2}" y="${Y2}" width="${w}" height="${w}" fill="#d7ebe2" stroke="${INK}" stroke-width="2.2"/>` + SV.seg(X2, Y2, X2 + w, Y2 + w, INK, 1.6) + SV.seg(X2 + w, Y2, X2, Y2 + w, INK, 1.6) + '</g>'
+              + TX(X2 + w / 2, Y2 - 10, '70 − 2x', { ...M, fs: 18, c: RED, op: k }) + TX(X2 + w / 2, Y2 + w + 24, '面積 3600', { ...M, fs: 18, c: GRN, op: k }) },
+            { t: '用面積列式', d: k => TX(220, 216, '(70 − 2x)² ＝ 3600', { ...M, fs: 21, op: k }) },
+            { t: '平方開回去，正負都要寫', d: k => TX(220, 246, '70 − 2x ＝ 60 或 −60（邊長不能是負的，−60 不合）', { ...M, fs: 16.5, c: RED, op: k }) },
+            { t: '(1) 的答案', d: k => TX(220, 282, '70 − 2x ＝ 60，x ＝ 5', { ...M, fs: 22, c: GRN, op: k }) }
+          ]);
+        },
+        caption: '(2) 的道路寬在左邊的範例，用畢氏定理。',
+        example: {
+          q: '(2) 角上兩段都是 \\(5\\)，夾直角，道路寬就是斜邊。',
+          steps: ['寬\\(^2=5^2+5^2=50\\)', '寬 \\(=\\sqrt{50}=5\\sqrt2\\)'],
+          ans: '\\(x=5\\)，道路寬 \\(5\\sqrt2\\) 公尺'
+        }
+      },
+      {
+        sec: '4-3', secName: '一元二次方程式的應用',
+        title: '加練 2｜農地涼亭（題目）',
+        points: [
+          '<span style="font-size:1.25em">阿土伯有一塊農地，長比寬多 \\(10\\) 公尺。</span>',
+          '<span style="font-size:1.25em">在農地內部建一座涼亭，涼亭與農地四周的垂直距離都是 \\(5\\) 公尺，剩下的農地作為菜園。</span>',
+          '<span style="font-size:1.25em">若菜園面積是涼亭面積的 \\(2\\) 倍，則原來農地的長、寬各是多少公尺？</span>'
+        ],
+        visual: (h) => {
+          const M = { anchor: 'middle' }, X = 50, Y = 36, W = 340, H = 220, r = 52;
+          h.innerHTML = svg('0 0 440 290', `<rect x="${X}" y="${Y}" width="${W}" height="${H}" fill="#d7ebe2" stroke="${INK}" stroke-width="2.5"/><rect x="${X + r}" y="${Y + r}" width="${W - 2 * r}" height="${H - 2 * r}" fill="#d4d8de" stroke="${INK}" stroke-width="2.2"/>`
+            + TX(X + W / 2, Y + H / 2 + 8, '涼亭', { ...M, fs: 24 }) + TX(X + W / 2, Y + H - 18, '菜園', { ...M, fs: 22, c: GRN })
+            + dimLine(X + W / 2, Y + 3, X + W / 2, Y + r - 3, RED) + TX(X + W / 2 + 12, Y + r / 2 + 8, '5', { fs: 22, c: RED }) + dimLine(X + 3, Y + H / 2, X + r - 3, Y + H / 2, RED) + TX(X + r / 2, Y + H / 2 - 10, '5', { ...M, fs: 22, c: RED }));
+        },
+        caption: '上、下、左、右，涼亭到農地邊都是 \\(5\\) 公尺。'
+      },
+      {
+        sec: '4-3', secName: '一元二次方程式的應用',
+        title: '加練 2｜農地涼亭（解答）',
+        points: [
+          '<span style="font-size:1.25em">左右各 \\(5\\)、上下各 \\(5\\)：涼亭的長、寬都要扣 \\(10\\)。</span>',
+          '<span style="font-size:1.25em">菜園 \\(2\\) 份、涼亭 \\(1\\) 份，農地就是 \\(3\\) 份。</span>',
+          '<span style="font-size:1.25em">不要兩邊同除以 \\(x\\)，用<b>提公因式</b>。</span>'
+        ],
+        formula: { label: '等量關係', tex: '\\text{農地面積}=3\\times\\text{涼亭面積}' },
+        visual: (h) => {
+          const M = { anchor: 'middle' }, X = 46, Y = 32, W = 186, H = 124, r = 31;
+          SV.stepper(h, '0 0 440 300', [
+            { t: '農地的寬設為 x，長就是 x ＋ 10', d: k => `<rect x="${X}" y="${Y}" width="${W}" height="${H}" fill="#d7ebe2" stroke="${INK}" stroke-width="2.5" opacity="${k}"/>` + TX(X + W / 2, Y - 10, 'x ＋ 10', { ...M, fs: 19, op: k }) + TX(X - 10, Y + H / 2 + 6, 'x', { anchor: 'end', fs: 19, op: k }) },
+            { t: '涼亭的長、寬各扣<b>兩段</b> 5', d: k => `<rect x="${X + r}" y="${Y + r}" width="${W - 2 * r}" height="${H - 2 * r}" fill="#d4d8de" stroke="${INK}" stroke-width="2" opacity="${k}"/>` + TX(X + W / 2, Y + H / 2 + 6, '涼亭', { ...M, fs: 18, op: k })
+              + [[X + r / 2, Y + H / 2 + 6], [X + W - r / 2, Y + H / 2 + 6], [X + W / 2, Y + 22], [X + W / 2, Y + H - 9]].map(([a, b]) => TX(a, b, '5', { ...M, fs: 17, c: RED, op: k })).join('')
+              + TX(256, 60, '涼亭長：x ＋ 10 − 10', { fs: 17, op: k }) + TX(312, 86, '＝ x', { fs: 17, op: k }) + TX(256, 118, '涼亭寬：x − 10', { fs: 17, op: k }) },
+            { t: '農地 ＝ 3 × 涼亭', d: k => TX(220, 190, 'x(x ＋ 10) ＝ 3x(x − 10)', { ...M, fs: 21, op: k }) },
+            { t: '整理成 ＝ 0，提公因式', d: k => TX(220, 220, '2x² − 40x ＝ 0，2x(x − 20) ＝ 0', { ...M, fs: 19, op: k }) },
+            { t: '寬不能是 0', d: k => TX(220, 249, 'x ＝ 0（不合）或 x ＝ 20', { ...M, fs: 19, c: RED, op: k }) },
+            { t: '答案', d: k => TX(220, 284, '長 30 公尺，寬 20 公尺', { ...M, fs: 23, c: GRN, op: k }) }
+          ]);
+        },
+        caption: '驗算：涼亭 \\(20\\times10=200\\)，菜園 \\(600-200=400\\)，剛好 \\(2\\) 倍。'
+      },
+      {
+        sec: '4-3', secName: '一元二次方程式的應用',
+        title: '加練 3｜墾丁旅遊（題目）',
+        points: [
+          '<span style="font-size:1.25em">某旅行社舉辦墾丁兩天一夜的旅遊，預定人數為 \\(20\\) 人，每人收費 \\(6000\\) 元。</span>',
+          '<span style="font-size:1.25em">當人數達 \\(20\\) 人後，每增加 \\(1\\) 人，<b>每人</b>可便宜 \\(100\\) 元。</span>',
+          '<span style="font-size:1.25em">若此次旅遊旅行社的總收入為 \\(160000\\) 元，則共有多少人參加？</span>'
+        ],
+        visual: (h) => { h.innerHTML = feeTable([['20 人', '6000 元'], ['21 人', '5900 元'], ['22 人', '5800 元']]); },
+        caption: '多 \\(1\\) 人，全部的人都便宜 \\(100\\) 元。'
+      },
+      {
+        sec: '4-3', secName: '一元二次方程式的應用',
+        title: '加練 3｜墾丁旅遊（解答）',
+        points: [
+          '<span style="font-size:1.25em">設<b>多了</b> \\(x\\) 人：人數加 \\(x\\)，每人少 \\(100x\\) 元。</span>',
+          '<span style="font-size:1.25em">兩邊先<b>同除以 \\(100\\)</b>。</span>',
+          '<span style="font-size:1.25em">\\(x\\) 是多出來的人，最後要加 \\(20\\)。</span>'
+        ],
+        formula: { label: '人數 × 每人收費 ＝ 總收入', tex: '(20+x)(6000-100x)=160000' },
+        visual: (h) => {
+          lineSteps(h, [
+            ['同除 100', '\\((20+x)(60-x)=1600\\)'],
+            ['展開', '\\(1200+40x-x^2=1600\\)'],
+            ['整理', '\\(x^2-40x+400=0\\)'],
+            ['因式分解', '\\((x-20)^2=0\\)，\\(x=20\\)'],
+            ['加回來', '\\(20+20=40\\)'],
+            ['答', '共有 \\(40\\) 人參加', GRN],
+            ['驗算', '每人 \\(6000-2000=4000\\) 元，\\(40\\times4000=160000\\)']
+          ]);
+        },
+        caption: '按「下一步」，一次出現一行。'
+      },
+      {
+        sec: '4-3', secName: '一元二次方程式的應用',
+        title: '加練 4｜冬令營（題目）',
+        points: [
+          '<span style="font-size:1.25em">青山國中舉辦冬令營，預定人數為 \\(15\\) 人，每人收費 \\(2000\\) 元。</span>',
+          '<span style="font-size:1.25em">當人數達 \\(15\\) 人後，每增加 \\(1\\) 人，<b>每人</b>可少收 \\(50\\) 元。</span>',
+          '<span style="font-size:1.25em">若此次冬令營的總收入為 \\(33300\\) 元，則共有多少人參加？</span>'
+        ],
+        visual: (h) => { h.innerHTML = feeTable([['15 人', '2000 元'], ['16 人', '1950 元'], ['17 人', '1900 元']]); },
+        caption: '多 \\(1\\) 人，全部的人都少收 \\(50\\) 元。'
+      },
+      {
+        sec: '4-3', secName: '一元二次方程式的應用',
+        title: '加練 4｜冬令營（解答）',
+        points: [
+          '<span style="font-size:1.25em">設<b>多了</b> \\(x\\) 人：人數加 \\(x\\)，每人少 \\(50x\\) 元。</span>',
+          '<span style="font-size:1.25em">兩邊先<b>同除以 \\(50\\)</b>。</span>',
+          '<span style="font-size:1.25em">題目沒有限制人數，兩個答案都要檢查。</span>'
+        ],
+        formula: { label: '人數 × 每人收費 ＝ 總收入', tex: '(15+x)(2000-50x)=33300' },
+        visual: (h) => {
+          lineSteps(h, [
+            ['同除 50', '\\((15+x)(40-x)=666\\)'],
+            ['展開', '\\(600+25x-x^2=666\\)'],
+            ['整理', '\\(x^2-25x+66=0\\)'],
+            ['因式分解', '\\((x-3)(x-22)=0\\)，\\(x=3\\) 或 \\(22\\)'],
+            ['加回來', '\\(15+3=18\\)，\\(15+22=37\\)，都合'],
+            ['答', '共有 \\(18\\) 人或 \\(37\\) 人參加', GRN],
+            ['驗算', '\\(18\\times1850=33300\\)，\\(37\\times900=33300\\)']
+          ]);
+        },
+        caption: '按「下一步」，一次出現一行。'
+      },
+      {
+        sec: '4-3', secName: '一元二次方程式的應用',
+        title: '加練 5｜買明信片（題目）',
+        points: [
+          '<span style="font-size:1.25em">阿和購買明信片，已知每張價格為購買張數的 \\(2\\) 倍。</span>',
+          '<span style="font-size:1.25em">結帳時，店員說：「若再多買 \\(6\\) 張，每張可少 \\(5\\) 元，只要 \\(450\\) 元。」</span>',
+          '<span style="font-size:1.25em">試問此人原購買幾張明信片？</span>'
+        ],
+        visual: (h) => {
+          h.innerHTML = condCards([['原來', ['每張的價格 ＝ 張數的 2 倍'], BLU], ['店員說的', ['張數：多 6 張', '每張：少 5 元', '一共：450 元'], AMB]]);
+        },
+        caption: '\\(450\\) 元是多買 \\(6\\) 張之後，<b>全部</b>的錢。'
+      },
+      {
+        sec: '4-3', secName: '一元二次方程式的應用',
+        title: '加練 5｜買明信片（解答）',
+        points: [
+          '<span style="font-size:1.25em">設原來買 \\(x\\) 張，每張 \\(2x\\) 元。</span>',
+          '<span style="font-size:1.25em">多買之後：\\(x+6\\) 張，每張 \\(2x-5\\) 元。</span>',
+          '<span style="font-size:1.25em">解出來要檢查：<b>張數必須是正整數</b>。</span>'
+        ],
+        formula: { label: '張數 × 每張價格 ＝ 450', tex: '(x+6)(2x-5)=450' },
+        visual: (h) => {
+          lineSteps(h, [
+            ['展開', '\\(2x^2+7x-30=450\\)'],
+            ['整理', '\\(2x^2+7x-480=0\\)'],
+            ['判別式', '\\(7^2-4\\times2\\times(-480)=3889\\)'],
+            ['開根號', '\\(62^2=3844\\)，\\(63^2=3969\\)，\\(\\sqrt{3889}\\) 不是整數'],
+            ['代公式', '\\(x=\\frac{-7\\pm\\sqrt{3889}}{4}\\)，都不是整數', RED],
+            ['答', '張數要是正整數，所以此題無解', GRN]
+          ]);
+        },
+        caption: '方程式有解，但是<b>不合題意</b>，所以這一題無解。'
+      },
+      {
+        sec: '4-3', secName: '一元二次方程式的應用',
+        title: '加練 6｜蘋果禮盒（題目）',
+        points: [
+          '<span style="font-size:1.25em">某水果批發商將一批蘋果分裝成數個禮盒，已知每盒的蘋果顆數比總禮盒數少 \\(6\\)。</span>',
+          '<span style="font-size:1.25em">若賣出 \\(8\\) 盒後，蘋果總數剩下 \\(16\\) 顆。</span>',
+          '<span style="font-size:1.25em">試問每盒有幾顆蘋果？</span>'
+        ],
+        visual: (h) => {
+          h.innerHTML = condCards([['原來', ['每盒的顆數 ＝ 總盒數 − 6'], BLU], ['賣出 8 盒後', ['盒數：少 8 盒', '每盒的顆數：不變', '剩下：16 顆'], AMB]]);
+        },
+        caption: '問的是<b>每盒幾顆</b>，不是幾盒。'
+      },
+      {
+        sec: '4-3', secName: '一元二次方程式的應用',
+        title: '加練 6｜蘋果禮盒（解答）',
+        points: [
+          '<span style="font-size:1.25em">設每盒 \\(x\\) 顆，總共 \\(x+6\\) 盒。</span>',
+          '<span style="font-size:1.25em">賣出 \\(8\\) 盒，剩 \\(x+6-8=x-2\\) 盒。</span>',
+          '<span style="font-size:1.25em">解出來要檢查：<b>顆數必須是正整數</b>。</span>'
+        ],
+        formula: { label: '每盒顆數 × 剩下盒數 ＝ 16', tex: 'x(x-2)=16' },
+        visual: (h) => {
+          lineSteps(h, [
+            ['整理', '\\(x^2-2x-16=0\\)'],
+            ['判別式', '\\((-2)^2-4\\times1\\times(-16)=68\\)'],
+            ['代公式', '\\(x=\\frac{2\\pm\\sqrt{68}}{2}=\\frac{2\\pm2\\sqrt{17}}{2}=1\\pm\\sqrt{17}\\)'],
+            ['檢查', '\\(\\sqrt{17}\\) 不是整數，兩個解都不是整數', RED],
+            ['答', '顆數要是正整數，所以此題無解', GRN]
+          ]);
+        },
+        caption: '方程式有解，但是<b>不合題意</b>，所以這一題無解。'
       },
 
       {
