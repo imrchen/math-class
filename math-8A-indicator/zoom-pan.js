@@ -66,6 +66,22 @@
     });
   }
 
+  function eachStep(host, visit) {
+    var g = host.querySelector('svg .stepg'), sl = host.querySelector('.ictrl .steps-r');
+    if (!g || !sl || typeof sl.oninput !== 'function') return;
+    var keep = [g, host.querySelector('.step-txt'), host.querySelector('.stepv')].filter(Boolean)
+      .map(function (el) { return { el: el, kids: [].slice.call(el.childNodes) }; });
+    var put = function (o) { o.el.replaceChildren.apply(o.el, o.kids); };
+    var v0 = sl.value;
+    try {
+      for (var i = 1; i <= +sl.max; i++) {
+        sl.value = i; sl.oninput();
+        keep.slice(1).forEach(put);
+        visit();
+      }
+    } finally { sl.value = v0; keep.forEach(put); }
+  }
+
   var box = null;
   function contentBox(fresh) {
     var b = body();
@@ -77,7 +93,10 @@
 
     var host = b.querySelector(':scope > .visual-host');
     var main = newBox(), all = newBox();
-    if (host) { inkWalk(host, main, false); inkWalk(host, all, true); }
+    if (host) {
+      inkWalk(host, main, false); inkWalk(host, all, true);
+      eachStep(host, function () { inkWalk(host, main, false); inkWalk(host, all, true); });
+    }
     else [].forEach.call(b.children, function (el) { add(all, el.getBoundingClientRect()); });
     if (main.l === Infinity) main = all;
     b.style.transform = prev;
