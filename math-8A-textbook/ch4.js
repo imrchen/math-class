@@ -231,6 +231,15 @@ window.DECK = window.DECK || [];
 
   const dimLine = (x1, y1, x2, y2, c = INK) => SV.seg(x1, y1, x2, y2, c, 2) + (x1 === x2 ? [y1, y2].map(y => SV.seg(x1 - 6, y, x1 + 6, y, c, 2)) : [x1, x2].map(x => SV.seg(x, y1 - 6, x, y1 + 6, c, 2))).join('');
 
+  const overlapPapers = (X, Y, u, k, fs) => {
+    const p = (a, b) => [X + a * u, Y + b * u], R = (a, b, w, hh, f, ex = '') => { const [x, y] = p(a, b); return `<rect x="${x}" y="${y}" width="${w * u}" height="${hh * u}" fill="${f}" stroke="${INK}" stroke-width="2.2"${ex}/>`; };
+    const T = (a, b, dx, dy, t, an) => { const [x, y] = p(a, b); return TX(x + dx, y + dy, t, { anchor: an, fs, c: INK }); };
+    const D = (a1, b1, a2, b2, dx, dy) => { const [x1, y1] = p(a1, b1), [x2, y2] = p(a2, b2); return dimLine(x1 + dx, y1 + dy, x2 + dx, y2 + dy, GREY); };
+    return `<g opacity="${k}">` + R(0, 0, 25, 20, '#e3ecfa') + R(14, 9, 26, 24, '#fbf0dc') + R(14, 9, 11, 11, '#c3c8d0', ' stroke-dasharray="6 4"')
+      + D(25, 0, 25, 9, 12, 0) + T(25, 4.5, 22, fs * 0.36, '9', 'start') + D(0, 20, 14, 20, 0, 12) + T(7, 20, 0, 18 + fs, '14', 'middle')
+      + D(25, 9, 40, 9, 0, 12) + T(32.5, 9, 0, 18 + fs, '15', 'middle') + D(14, 20, 14, 33, 12, 0) + T(14, 26.5, 22, fs * 0.36, '13', 'start') + '</g>';
+  };
+
   const condCards = (rows) => {
     let y = 6;
     return svg('0 0 440 280', rows.map(([a, b, col]) => {
@@ -2158,18 +2167,20 @@ window.DECK = window.DECK || [];
         points: [
           '<span style="font-size:1.25em">四塊花圃都是<b>等腰直角三角形</b>，最長邊是 \\(70-2x\\)。</span>',
           '<span style="font-size:1.25em">把道路拿掉，四塊往中間靠，拼成一個<b>正方形</b>。</span>',
-          '<span style="font-size:1.25em">邊長不能是負的。</span>'
+          '<span style="font-size:1.25em">兩個解都寫出來，再檢查<b>合不合</b>。</span>'
         ],
         formula: { label: '等量關係', tex: '(70-2x)^2=3600' },
         visual: (h) => {
           const M = { anchor: 'middle' }, X = 22, Y = 30, S = 150, t = 18, w = S - 2 * t, X2 = 278, Y2 = Y + t;
-          SV.stepper(h, '0 0 440 300', [
+          SV.stepper(h, '0 0 440 326', [
             { t: '花圃最長邊：70 扣掉兩段 x', d: k => crossGarden(X, Y, S, t, k, 15) + `<g opacity="${k}">` + SV.seg(X + t, Y, X + S - t, Y, RED, 4) + '</g>' + TX(X + S / 2, Y - 10, '70 − 2x', { ...M, fs: 18, c: RED, op: k }) },
             { t: '四塊靠在一起，拼成正方形', d: k => TX(225, Y + S / 2 + 8, '→', { ...M, fs: 30, c: GREY, op: k }) + `<g opacity="${k}"><rect x="${X2}" y="${Y2}" width="${w}" height="${w}" fill="#d7ebe2" stroke="${INK}" stroke-width="2.2"/>` + SV.seg(X2, Y2, X2 + w, Y2 + w, INK, 1.6) + SV.seg(X2 + w, Y2, X2, Y2 + w, INK, 1.6) + '</g>'
               + TX(X2 + w / 2, Y2 - 10, '70 − 2x', { ...M, fs: 18, c: RED, op: k }) + TX(X2 + w / 2, Y2 + w + 24, '面積 3600', { ...M, fs: 18, c: GRN, op: k }) },
-            { t: '用面積列式', d: k => TX(220, 216, '(70 − 2x)² ＝ 3600', { ...M, fs: 21, op: k }) },
-            { t: '平方開回去，正負都要寫', d: k => TX(220, 246, '70 − 2x ＝ 60 或 −60（邊長不能是負的，−60 不合）', { ...M, fs: 16.5, c: RED, op: k }) },
-            { t: '(1) 的答案', d: k => TX(220, 282, '70 − 2x ＝ 60，x ＝ 5', { ...M, fs: 22, c: GRN, op: k }) }
+            { t: '用面積列式', d: k => TX(220, 212, '(70 − 2x)² ＝ 3600', { ...M, fs: 20, op: k }) },
+            { t: '平方開回去，正負都要寫', d: k => TX(220, 238, '70 − 2x ＝ 60 或 70 − 2x ＝ −60', { ...M, fs: 18, op: k }) },
+            { t: '兩個解都寫出來', d: k => TX(220, 264, 'x ＝ 5 或 x ＝ 65', { ...M, fs: 20, op: k }) },
+            { t: '檢查：花園一邊只有 70', d: k => TX(220, 290, '兩段 65 是 130，比 70 長，65 不合', { ...M, fs: 17, c: RED, op: k }) },
+            { t: '(1) 的答案', d: k => TX(220, 318, 'x ＝ 5', { ...M, fs: 23, c: GRN, op: k }) }
           ]);
         },
         caption: '(2) 的道路寬在左邊的範例，用畢氏定理。',
@@ -2351,6 +2362,40 @@ window.DECK = window.DECK || [];
           ]);
         },
         caption: '方程式有解，但是<b>不合題意</b>，所以這一題無解。'
+      },
+      {
+        sec: '4-3', secName: '一元二次方程式的應用',
+        title: '加練 7｜重疊的紙（題目）',
+        points: [
+          '<span style="font-size:1.25em">桌面上有兩張長方形紙張重疊，重疊的部分（圖中陰影）為<b>正方形</b>。</span>',
+          '<span style="font-size:1.25em">已知兩張紙重疊後的總面積是 \\(1003\\) 平方公分，那麼陰影部分的正方形邊長是多少公分？</span>',
+          '<span style="font-size:1.25em">(A) \\(10\\)　(B) \\(11\\)<br>(C) \\(12\\)　(D) \\(13\\)</span>'
+        ],
+        visual: (h) => { h.innerHTML = svg('0 0 440 300', overlapPapers(80, 40, 6.6, 1, 20) + TX(376, 290, '單位：公分', { anchor: 'middle', fs: 17, c: GREY })); },
+        caption: '總面積是兩張紙<b>蓋住的範圍</b>，陰影只算一次。'
+      },
+      {
+        sec: '4-3', secName: '一元二次方程式的應用',
+        title: '加練 7｜重疊的紙（解答）',
+        points: [
+          '<span style="font-size:1.25em">設陰影正方形的邊長是 \\(x\\) 公分。</span>',
+          '<span style="font-size:1.25em">兩張紙相加，陰影<b>算了兩次</b>，要扣掉一次 \\(x^2\\)。</span>',
+          '<span style="font-size:1.25em">兩個解都寫出來，再檢查<b>合不合</b>。</span>'
+        ],
+        formula: { label: '等量關係', tex: '\\text{兩張紙的面積和}-\\text{陰影}=1003' },
+        visual: (h) => {
+          const M = { anchor: 'middle' }, X = 24, Y = 20, u = 4.4;
+          SV.stepper(h, '0 0 440 326', [
+            { t: '陰影的邊長設為 x', d: k => overlapPapers(X, Y, u, k, 16) + TX(X + 19.5 * u, Y + 14.5 * u + 7, 'x', { ...M, fs: 20, c: RED, op: k }) },
+            { t: '兩張紙的長、寬都是「多出來的 ＋ x」', d: k => TX(228, 40, '左上：(x ＋ 14)(x ＋ 9)', { fs: 18, c: BLU, op: k }) + TX(228, 72, '右下：(x ＋ 15)(x ＋ 13)', { fs: 18, c: AMB, op: k }) },
+            { t: '相加，扣掉重複的一次 x²', d: k => TX(220, 196, '(x ＋ 14)(x ＋ 9) ＋ (x ＋ 15)(x ＋ 13) − x² ＝ 1003', { ...M, fs: 16.5, op: k }) },
+            { t: '展開、整理', d: k => TX(220, 222, 'x² ＋ 51x ＋ 321 ＝ 1003，x² ＋ 51x − 682 ＝ 0', { ...M, fs: 16.5, op: k }) },
+            { t: '十字交乘，兩個解都寫出來', d: k => TX(220, 248, '(x − 11)(x ＋ 62) ＝ 0，x ＝ 11 或 x ＝ −62', { ...M, fs: 17, op: k }) },
+            { t: '檢查', d: k => TX(220, 276, '邊長不能是負的，−62 不合', { ...M, fs: 18, c: RED, op: k }) },
+            { t: '答案', d: k => TX(220, 310, 'x ＝ 11（公分），選 (B)', { ...M, fs: 23, c: GRN, op: k }) }
+          ]);
+        },
+        caption: '驗算：\\(25\\times20+26\\times24-11^2=500+624-121=1003\\)。'
       },
 
       {
