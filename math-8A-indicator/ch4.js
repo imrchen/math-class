@@ -1465,14 +1465,14 @@ window.DECK = window.DECK || [];
         points: [
           '<b>為什麼</b>：\\(x^2+2x-5=0\\) 拆不成兩個整數括號，前一節的方法用不上。',
           '<b>長什麼樣</b>：答案可能帶根號，例如 \\(x=3\\pm\\sqrt5\\)。',
-          '<b>做什麼</b>：平方開回去；或把 \\(a\\)、\\(b\\)、\\(c\\) 代進<span class="k">公式</span>。'
+          '<b>做什麼</b>：平方開回去；或先算 \\(b^2-4ac\\)，再代進<span class="k">公式</span>。'
         ],
         formula: { label: '這一節的地圖<span class="pgref">課本 印 170–183</span>', tex: 'x=\\dfrac{-b\\pm\\sqrt{b^2-4ac}}{2a}' },
         visual: (h) => {
           h.innerHTML = mapCards([
             ['1', '平方開回去', 'x² ＝ 25 → x ＝ 5 或 x ＝ −5', VIO],
             ['2', '配方（老師示範）', '補上一塊，拼成完全平方——公式就是這樣來的', BLU],
-            ['3', '公式解', '抄 a、b、c，代進公式；考試不會給公式', GRN]
+            ['3', '公式解', '先算 b² − 4ac，再代進公式', GRN]
           ]);
         },
         caption: '<b>考試不會給公式</b>：要背起來，也要會代。',
@@ -1788,11 +1788,193 @@ window.DECK = window.DECK || [];
 
       {
         sec: '4-2', secName: '配方法與一元二次方程式的公式解',
+        title: '先問右邊是 0 嗎，再抄 a、b、c',
+        points: [
+          '\\(x^2+3x=-2\\) 直接抄會以為 \\(c=0\\)——<b>先移項</b>：\\(x^2+3x+2=0\\)，\\(c=2\\)。',
+          '負號跟著抄：\\(x^2-5x-4=0\\) 的 \\(b=-5\\)，不是 \\(5\\)。',
+          '少一項就是 \\(0\\)：\\(3x^2-4=0\\) 的 \\(b=0\\)。'
+        ],
+        formula: { label: '整理成標準式<span class="pgref">課本 印 181 例 8</span>', tex: 'x^2+3x=-2\\;\\Rightarrow\\;x^2+3x+2=0' },
+        visual: (h) => abcView(h, [
+          { e: 'x² ＋ 3x ＝ −2', z: 'x² ＋ 3x ＋ 2 ＝ 0', a: 1, b: 3, c: 2 },
+          { e: '2x² − 5x ＝ 0', z: null, a: 2, b: -5, c: 0 },
+          { e: '3x² − 4 ＝ 0', z: null, a: 3, b: 0, c: -4 },
+          { e: 'x² − 5x − 4 ＝ 0', z: null, a: 1, b: -5, c: -4 },
+          { e: 'x² ＋ 3 ＝ −2x', z: 'x² ＋ 2x ＋ 3 ＝ 0', a: 1, b: 2, c: 3 }
+        ]),
+        caption: '抄錯 \\(a\\)、\\(b\\)、\\(c\\)，後面算得再好都是錯的——跟 4-1 同一條規矩：先問右邊是不是 \\(0\\)。',
+        example: {
+          q: '\\(2x^2=7x-3\\) 的 \\(a\\)、\\(b\\)、\\(c\\)？',
+          steps: ['移項：\\(2x^2-7x+3=0\\)'],
+          ans: '\\(a=2,\\ b=-7,\\ c=3\\)'
+        }
+      },
+
+      {
+        sec: '4-2', secName: '配方法與一元二次方程式的公式解',
+        title: '第一步：先背 b² − 4ac',
+        points: [
+          '先會背這一個就好：<b>\\(b\\) 平方，減 \\(4ac\\)</b>。它叫做<span class="k">判別式</span>。',
+          '把 \\(a\\)、\\(b\\)、\\(c\\) 代進去，算出<b>一個數</b>。',
+          '代負數要加括號：\\((-5)^2=25\\)，\\(-4\\times1\\times(-4)=+16\\)。'
+        ],
+        formula: { label: '判別式<span class="pgref">課本 印 180</span>', tex: 'b^2-4ac' },
+        visual: (h) => {
+
+          const eq = (y, e, abc, k) =>
+            TX(36, y, e, { fs: 17, c: INK, op: k }) +
+            TX(404, y, abc, { anchor: 'end', fs: 14.5, c: VIO, op: k });
+          SV.stepper(h, '0 0 440 276', [
+            {
+              t: '唸三次：b 平方，減 4ac', d: k =>
+                BOX(100, 8, 240, 56, { r: 14, fill: 'rgba(37,99,235,.08)', stroke: BLU, sw: 2 }) +
+                TX(220, 46, 'b² − 4ac', { anchor: 'middle', fs: 27, c: BLU })
+            },
+            {
+              t: '都是正數：直接代', d: k =>
+                eq(98, 'x² ＋ 5x ＋ 6 ＝ 0', 'a ＝ 1　b ＝ 5　c ＝ 6', k) +
+                TX(36, 126, '5² − 4 × 1 × 6 ＝ 25 − 24 ＝ 1', { fs: 17, c: GRN, op: k })
+            },
+            {
+              t: '有負數：先加括號再算', d: k =>
+                SV.seg(36, 144, 404, 144, LINE, 1.4) +
+                eq(172, 'x² − 5x − 4 ＝ 0', 'a ＝ 1　b ＝ −5　c ＝ −4', k) +
+                TX(36, 200, '(−5)² − 4 × 1 × (−4) ＝ 25 ＋ 16 ＝ 41', { fs: 17, c: GRN, op: k })
+            },
+            {
+              t: '算出來的數，還不是 x', d: k =>
+                BOX(36, 220, 368, 46, { r: 12, fill: 'rgba(217,119,6,.10)', stroke: AMB, sw: 2, op: k }) +
+                TX(220, 249, '1 和 41 都不是 x，是用來看「有幾個解」', { anchor: 'middle', fs: 16, c: INK, op: k })
+            }
+          ]);
+        },
+        caption: '\\(b^2\\) 一定不是負的；後面那一段，\\(a\\)、\\(c\\) 一正一負時會變成<b>加</b>。',
+        example: {
+          q: '\\(x^2-6x+5=0\\) 的 \\(b^2-4ac\\)？',
+          steps: ['\\(a=1,\\ b=-6,\\ c=5\\)', '\\((-6)^2-4\\times1\\times5=36-20\\)'],
+          ans: '\\(16\\)'
+        }
+      },
+
+      {
+        sec: '4-2', secName: '配方法與一元二次方程式的公式解',
+        title: '看 b² − 4ac：有幾個解',
+        points: [
+          '這個數等一下要<b>開根號</b>，所以先看它是正的、\\(0\\)、還是負的。',
+          '正的 → 開回去有 \\(\\pm\\)，<b>兩個解</b>；\\(0\\) → \\(\\pm0\\) 一樣，<b>一個解</b>。',
+          '負的 → 沒有數的平方是負的，<b>無解</b>，不用再往下算。'
+        ],
+        formula: { label: '負的就停<span class="pgref">課本 印 180、181 例 8</span>', tex: 'b^2-4ac\\lt 0\\;\\Rightarrow\\;\\text{無解}' },
+        visual: (h) => {
+          h.innerHTML = `<div style="width:100%"><div class="fig"></div>
+            <div class="ictrl">
+              <label>常數項 c ＝ <span class="ival cv">−3</span></label>
+              <input type="range" class="cs" min="-3" max="3" step="1" value="-3">
+            </div></div>`;
+          const draw = () => {
+            const c = +h.querySelector('.cs').value, D = 4 - 4 * c;
+            h.querySelector('.cv').textContent = N(c);
+            const eq = c === 0 ? 'x² ＋ 2x ＝ 0' : `x² ＋ 2x ${c > 0 ? '＋' : '−'} ${Math.abs(c)} ＝ 0`;
+            let s = TX(220, 38, eq, { anchor: 'middle', fs: 22, c: INK });
+            s += TX(220, 74, `b² − 4ac ＝ 2² − 4 × 1 × ${c < 0 ? '(' + N(c) + ')' : c} ＝ ${N(D)}`, { anchor: 'middle', fs: 16, c: BLU });
+            const X = (t) => 220 + t * 11;
+            s += `<rect x="${X(-8)}" y="100" width="${X(0) - X(-8)}" height="22" fill="${RED}" opacity=".18"/>`;
+            s += `<rect x="${X(0)}" y="100" width="${X(16) - X(0)}" height="22" fill="${GRN}" opacity=".18"/>`;
+            s += SV.seg(X(0), 94, X(0), 128, INK, 2);
+            s += TX(X(0), 144, '0', { anchor: 'middle', fs: 13, c: INK });
+            s += TX(X(-4), 116, '負的', { anchor: 'middle', fs: 12.5, c: RED });
+            s += TX(X(10), 116, '正的', { anchor: 'middle', fs: 12.5, c: GRN });
+            s += `<polygon points="${X(D) - 8},90 ${X(D) + 8},90 ${X(D)},100" fill="${D < 0 ? RED : D === 0 ? AMB : GRN}"/>`;
+            const col = D < 0 ? RED : D === 0 ? AMB : GRN;
+            s += BOX(30, 160, 380, 64, { r: 12, fill: D < 0 ? '#fdeef2' : 'rgba(5,150,105,.08)', stroke: col, sw: 2 });
+            s += TX(220, 186, D < 0 ? '是負的 → 停，寫「無解」' : D === 0 ? '是 0 → 只有一個解（課本寫重根）' : '是正的 → 兩個不一樣的解',
+              { anchor: 'middle', fs: 16, c: col });
+            s += TX(220, 212, D < 0 ? '沒有數的平方是負的，開不出來' : D === 0 ? '＋0 和 −0 一樣' : `開回去有兩個：＋${RT(D)} 和 −${RT(D)}`, { anchor: 'middle', fs: 16, c: D < 0 ? GREY : INK });
+            h.querySelector('.fig').innerHTML = svg('0 0 440 236', s);
+            radBars(h);
+          };
+          h.querySelector('.cs').oninput = draw;
+          draw();
+        },
+        caption: '拖到 \\(c=1\\)：剛好是 \\(0\\)；再往右就變成負的，無解。',
+        example: {
+          q: '\\(x^2+3=-2x\\)（課本例 8 ③）',
+          steps: ['移項：\\(x^2+2x+3=0\\)', '\\(b^2-4ac=4-12=-8\\lt 0\\)'],
+          ans: '負的，無解'
+        }
+      },
+
+      {
+        sec: '4-2', secName: '配方法與一元二次方程式的公式解',
+        title: '三種情形：正、0、負',
+        points: [
+          '\\(b^2-4ac>0\\)：兩個<b>不一樣</b>的解（課本寫相異根）。',
+          '\\(b^2-4ac=0\\)：兩個解一樣，只寫一個（課本寫<b>重根</b>）。',
+          '\\(b^2-4ac\\lt 0\\)：<b>無解</b>。'
+        ],
+        formula: { label: '判別式<span class="pgref">課本 印 180、182 例 9</span>', tex: 'b^2-4ac\\;\\to\\;\\text{正、}0\\text{、負}' },
+        visual: (h) => {
+
+          const row = (y, sym, t, ex, col) =>
+            BOX(20, y, 400, 68, { r: 14, fill: '#fff', stroke: col, sw: 2 }) +
+            BOX(30, y + 10, 80, 48, { r: 10, fill: col, stroke: col, op: .14 }) +
+            TX(70, y + 42, sym, { anchor: 'middle', fs: 20, c: col }) +
+            TX(126, y + 28, t, { fs: 16, c: INK }) +
+            TX(126, y + 52, ex, { fs: 13, c: GREY });
+          h.innerHTML = svg('0 0 440 250',
+            row(6, '＞ 0', '兩個不一樣的解', '例：x² − 5x − 4 ＝ 0，b² − 4ac ＝ 41', GRN) +
+            row(88, '＝ 0', '兩個解一樣（重根）', '例：4x² ＋ 12x ＋ 9 ＝ 0，b² − 4ac ＝ 0', AMB) +
+            row(170, '＜ 0', '無解', '例：x² ＋ 2x ＋ 3 ＝ 0，b² − 4ac ＝ −8', RED));
+        },
+        caption: '只看正負，還不用解出 \\(x\\)。',
+        example: {
+          q: '\\(x^2+6x+9=0\\) 有幾個解？',
+          steps: ['\\(6^2-4\\times1\\times9=36-36=0\\)'],
+          ans: '一個解（重根）'
+        }
+      },
+
+      {
+        sec: '4-2', secName: '配方法與一元二次方程式的公式解',
+        title: '練習｜只算 b² − 4ac',
+        points: [
+          '每題寫三樣：\\(a\\)、\\(b\\)、\\(c\\)，\\(b^2-4ac\\)，有幾個解。',
+          '<b>先不用解出 \\(x\\)</b>。',
+          '\\(b\\)、\\(c\\) 是負的，代進去要加括號。'
+        ],
+        formula: { label: '這一組在練<span class="pgref">課本 印 180、181</span>', tex: 'b^2-4ac' },
+        visual: (h) => {
+
+          const Q = [
+            ['x² ＋ x − 4 ＝ 0', '1² − 4 × 1 × (−4) ＝ 17', '兩個解', GRN],
+            ['x² ＋ 10x ＋ 25 ＝ 0', '10² − 4 × 1 × 25 ＝ 0', '一個解', AMB],
+            ['x² − 3x ＋ 4 ＝ 0', '(−3)² − 4 × 1 × 4 ＝ −7', '無解', RED],
+            ['2x² − 7x ＋ 3 ＝ 0', '(−7)² − 4 × 2 × 3 ＝ 25', '兩個解', GRN]
+          ];
+          const y = i => 6 + i * 67;
+          SV.stepper(h, '0 0 440 272', [
+            {
+              t: '先自己算四題', d: () => Q.map(([e], i) =>
+                BOX(16, y(i), 408, 59, { r: 12, fill: '#fff', stroke: LINE, sw: 1.8 }) +
+                TX(32, y(i) + 25, `${'①②③④'[i]}　${e}`, { fs: 17, c: INK })).join('')
+            },
+            ...Q.map(([, d, n, col], i) => ({
+              t: `對第 ${'①②③④'[i]} 題`, d: k =>
+                TX(60, y(i) + 49, d, { fs: 15.5, c: BLU, op: k }) +
+                TX(406, y(i) + 37, n, { anchor: 'end', fs: 18, c: col, op: k })
+            }))
+          ]);
+        },
+        caption: '①～③ 算好的數留著，等一下代公式會再用到。'
+      },
+
+      {
+        sec: '4-2', secName: '配方法與一元二次方程式的公式解',
         title: '公式解：把 a、b、c 代進去',
         points: [
-          '方程式整理成 \\(ax^2+bx+c=0\\)，先<b>抄三格</b>：\\(a\\)、\\(b\\)、\\(c\\)。',
-          '再算兩個數：\\(-b\\) 和 \\(b^2-4ac\\)。',
-          '代進公式，\\(\\pm\\) 拆成兩個答案。<b>考試不會給公式</b>，要背起來。'
+          '\\(a\\)、\\(b\\)、\\(c\\) 和 \\(b^2-4ac\\) 你已經會了，公式只多<b>三樣</b>。',
+          '把 \\(b^2-4ac\\) 放進根號，前面寫 \\(-b\\pm\\)，底下寫 \\(2a\\)。',
+          '\\(\\pm\\) 拆成兩個答案。<b>考試不會給公式</b>，要背起來。'
         ],
         formula: { label: '一元二次方程式的公式解<span class="pgref">課本 印 180</span>', tex: 'x=\\dfrac{-b\\pm\\sqrt{b^2-4ac}}{2a}' },
         visual: (h) => {
@@ -1809,12 +1991,11 @@ window.DECK = window.DECK || [];
               }
             },
             {
-              t: '算 −b 和 b² − 4ac', d: k =>
-                TX(110, 132, '−b ＝ −5', { anchor: 'middle', fs: 17, c: GRN, op: k }) +
-                TX(300, 132, 'b² − 4ac ＝ 25 − 24 ＝ 1', { anchor: 'middle', fs: 16, c: INK, op: k })
+              t: '第一步：算 b² − 4ac', d: k =>
+                TX(220, 132, 'b² − 4ac ＝ 25 − 24 ＝ 1　正的，有兩個解', { anchor: 'middle', fs: 16, c: BLU, op: k })
             },
             {
-              t: '代進公式', d: k =>
+              t: '1 放進根號，前面 −b ±，底下 2a', d: k =>
                 TX(178, 186, 'x ＝', { anchor: 'end', fs: 20, c: INK }) +
                 FR(236, 180, `−5 ± ${RT(1)}`, '2', { fs: 20, w: 104 })
             },
@@ -1884,30 +2065,6 @@ window.DECK = window.DECK || [];
 
       {
         sec: '4-2', secName: '配方法與一元二次方程式的公式解',
-        title: '先問右邊是 0 嗎，再抄 a、b、c',
-        points: [
-          '\\(x^2+3x=-2\\) 直接抄會以為 \\(c=0\\)——<b>先移項</b>：\\(x^2+3x+2=0\\)，\\(c=2\\)。',
-          '負號跟著抄：\\(x^2-5x-4=0\\) 的 \\(b=-5\\)，所以 \\(-b=5\\)。',
-          '少一項就是 \\(0\\)：\\(3x^2-4=0\\) 的 \\(b=0\\)。'
-        ],
-        formula: { label: '整理成標準式<span class="pgref">課本 印 181 例 8</span>', tex: 'x^2+3x=-2\\;\\Rightarrow\\;x^2+3x+2=0' },
-        visual: (h) => abcView(h, [
-          { e: 'x² ＋ 3x ＝ −2', z: 'x² ＋ 3x ＋ 2 ＝ 0', a: 1, b: 3, c: 2 },
-          { e: '2x² − 5x ＝ 0', z: null, a: 2, b: -5, c: 0 },
-          { e: '3x² − 4 ＝ 0', z: null, a: 3, b: 0, c: -4 },
-          { e: 'x² − 5x − 4 ＝ 0', z: null, a: 1, b: -5, c: -4 },
-          { e: 'x² ＋ 3 ＝ −2x', z: 'x² ＋ 2x ＋ 3 ＝ 0', a: 1, b: 2, c: 3 }
-        ], { negB: true, note: '−b 那一格一定要寫：多寫一行，少錯一半' }),
-        caption: '抄錯 \\(a\\)、\\(b\\)、\\(c\\)，後面算得再好都是錯的——跟 4-1 同一條規矩：先問右邊是不是 \\(0\\)。',
-        example: {
-          q: '\\(2x^2=7x-3\\) 的 \\(a\\)、\\(b\\)、\\(c\\)？',
-          steps: ['移項：\\(2x^2-7x+3=0\\)'],
-          ans: '\\(a=2,\\ b=-7,\\ c=3\\)'
-        }
-      },
-
-      {
-        sec: '4-2', secName: '配方法與一元二次方程式的公式解',
         title: '公式解四格：答案可以帶根號',
         points: [
           '照順序填四格：① 右邊是 \\(0\\) 嗎 ② 抄 \\(a\\)、\\(b\\)、\\(c\\) ③ 算 \\(b^2-4ac\\) ④ 代公式。',
@@ -1944,7 +2101,7 @@ window.DECK = window.DECK || [];
           radBars(h);
           { const sl = h.querySelector('.steps-r'); if (sl) sl.addEventListener('input', () => radBars(h)); }
         },
-        caption: '第 ③ 格每題都要寫：它是正的才往下走，是負的就停（下一頁）。',
+        caption: '第 ③ 格每題都要寫：是負的就停，寫無解；不是負的才往下走。',
         example: {
           q: '\\(x^2-4x+1=0\\)',
           steps: ['\\(b^2-4ac=16-4=12\\)', '\\(x=\\frac{4\\pm\\sqrt{12}}{2}=\\frac{4\\pm2\\sqrt3}{2}\\)'],
@@ -1954,60 +2111,11 @@ window.DECK = window.DECK || [];
 
       {
         sec: '4-2', secName: '配方法與一元二次方程式的公式解',
-        title: '根號裡是負的：停，寫無解',
-        points: [
-          '\\(x^2+2x+3=0\\)：\\(b^2-4ac=4-12=-8\\)。',
-          '根號裡面是負的 → 沒有數的平方是負的 → <b>無解</b>，不用再往下算。',
-          '是 \\(0\\) 的話：\\(\\pm0\\) 一樣，只有一個答案（課本寫重根）。'
-        ],
-        formula: { label: '負的就停<span class="pgref">課本 印 180、181 例 8</span>', tex: 'b^2-4ac\\lt 0\\;\\Rightarrow\\;\\text{無解}' },
-        visual: (h) => {
-          const ANS = { '-3': 'x ＝ 1 和 x ＝ −3', '-2': `x ＝ −1 ± ${RT(3)}`, '-1': `x ＝ −1 ± ${RT(2)}`, '0': 'x ＝ 0 和 x ＝ −2', '1': 'x ＝ −1（只有一個）' };
-          h.innerHTML = `<div style="width:100%"><div class="fig"></div>
-            <div class="ictrl">
-              <label>常數項 c ＝ <span class="ival cv">−3</span></label>
-              <input type="range" class="cs" min="-3" max="3" step="1" value="-3">
-            </div></div>`;
-          const draw = () => {
-            const c = +h.querySelector('.cs').value, D = 4 - 4 * c;
-            h.querySelector('.cv').textContent = N(c);
-            const eq = c === 0 ? 'x² ＋ 2x ＝ 0' : `x² ＋ 2x ${c > 0 ? '＋' : '−'} ${Math.abs(c)} ＝ 0`;
-            let s = TX(220, 38, eq, { anchor: 'middle', fs: 22, c: INK });
-            s += TX(220, 74, `b² − 4ac ＝ 2² − 4 × 1 × ${c < 0 ? '(' + N(c) + ')' : c} ＝ ${N(D)}`, { anchor: 'middle', fs: 16, c: BLU });
-            const X = (t) => 220 + t * 11;
-            s += `<rect x="${X(-8)}" y="100" width="${X(0) - X(-8)}" height="22" fill="${RED}" opacity=".18"/>`;
-            s += `<rect x="${X(0)}" y="100" width="${X(16) - X(0)}" height="22" fill="${GRN}" opacity=".18"/>`;
-            s += SV.seg(X(0), 94, X(0), 128, INK, 2);
-            s += TX(X(0), 144, '0', { anchor: 'middle', fs: 13, c: INK });
-            s += TX(X(-4), 116, '負的', { anchor: 'middle', fs: 12.5, c: RED });
-            s += TX(X(10), 116, '正的', { anchor: 'middle', fs: 12.5, c: GRN });
-            s += `<polygon points="${X(D) - 8},90 ${X(D) + 8},90 ${X(D)},100" fill="${D < 0 ? RED : D === 0 ? AMB : GRN}"/>`;
-            const col = D < 0 ? RED : D === 0 ? AMB : GRN;
-            s += BOX(30, 160, 380, 64, { r: 12, fill: D < 0 ? '#fdeef2' : 'rgba(5,150,105,.08)', stroke: col, sw: 2 });
-            s += TX(220, 186, D < 0 ? '根號裡是負的 → 停，寫「無解」' : D === 0 ? '根號裡是 0 → 只有一個答案' : '根號裡是正的 → 兩個答案',
-              { anchor: 'middle', fs: 16, c: col });
-            s += TX(220, 212, D < 0 ? '沒有數的平方是負的' : ANS[c], { anchor: 'middle', fs: 16, c: D < 0 ? GREY : INK });
-            h.querySelector('.fig').innerHTML = svg('0 0 440 236', s);
-            radBars(h);
-          };
-          h.querySelector('.cs').oninput = draw;
-          draw();
-        },
-        caption: '這一頁就是課本「判別式」要你會的部分：<b>負的就停</b>。哪一種情形叫什麼名字，不必背。',
-        example: {
-          q: '\\(x^2+3=-2x\\)（課本例 8 ③）',
-          steps: ['移項：\\(x^2+2x+3=0\\)', '\\(b^2-4ac=4-12=-8\\lt 0\\)'],
-          ans: '無解'
-        }
-      },
-
-      {
-        sec: '4-2', secName: '配方法與一元二次方程式的公式解',
         title: '練習｜公式解',
         points: [
           '四格照順序：右邊是 \\(0\\) 嗎 → 抄 \\(a,b,c\\) → 算 \\(b^2-4ac\\) → 代公式。',
           '第 ② 題右邊不是 \\(0\\)，先移項。',
-          '第 ③ 題算完 \\(b^2-4ac\\) 就知道要不要往下。'
+          '這三題的 \\(b^2-4ac\\) 前面算過了，直接拿來用。'
         ],
         formula: { label: '這一組在練<span class="pgref">課本 印 181 例 8</span>', tex: 'x=\\dfrac{-b\\pm\\sqrt{b^2-4ac}}{2a}' },
         visual: (h) => {
@@ -2018,36 +2126,6 @@ window.DECK = window.DECK || [];
               pItem('印12 續', 'x^2-3x+4=0', '', '印12 ③')), '4-2');
         },
         caption: '考試不會給公式，要背起來；這一頁練<b>抄對 \\(a\\)、\\(b\\)、\\(c\\)</b>。'
-      },
-
-      {
-        sec: '4-2', secName: '配方法與一元二次方程式的公式解',
-        title: 'b² − 4ac 的三種情形（行有餘力）',
-        points: [
-          '\\(b^2-4ac>0\\)：開得出來，\\(\\pm\\) 給兩個<b>不一樣</b>的解。',
-          '\\(b^2-4ac=0\\)：\\(\\pm0\\) 一樣，兩個解相同（重根）。',
-          '\\(b^2-4ac\\lt 0\\)：無解。題目說「有重根」，就是在說 \\(b^2-4ac=0\\)。'
-        ],
-        formula: { label: '判別式<span class="pgref">課本 印 180、182 例 9</span>', tex: 'b^2-4ac=0\\;\\Leftrightarrow\\;\\text{重根}' },
-        visual: (h) => {
-
-          const row = (y, sym, t, ex, col) =>
-            BOX(20, y, 400, 68, { r: 14, fill: '#fff', stroke: col, sw: 2 }) +
-            BOX(30, y + 10, 80, 48, { r: 10, fill: col, stroke: col, op: .14 }) +
-            TX(70, y + 42, sym, { anchor: 'middle', fs: 20, c: col }) +
-            TX(126, y + 28, t, { fs: 16, c: INK }) +
-            TX(126, y + 52, ex, { fs: 13, c: GREY });
-          h.innerHTML = svg('0 0 440 250',
-            row(6, '＞ 0', '兩個不一樣的解', '例：x² − 5x − 4 ＝ 0，b² − 4ac ＝ 41', GRN) +
-            row(88, '＝ 0', '兩個解一樣（重根）', '例：4x² ＋ 12x ＋ 9 ＝ 0，b² − 4ac ＝ 0', AMB) +
-            row(170, '＜ 0', '無解', '例：x² ＋ 2x ＋ 3 ＝ 0，b² − 4ac ＝ −8', RED));
-        },
-        caption: '這一頁是<b>行有餘力</b>的：習作有「有重根求 \\(m\\)」「兩相異根求範圍」兩題用得到。',
-        example: {
-          q: '\\(x^2+6x+k=0\\) 有重根，求 \\(k\\)。',
-          steps: ['重根：\\(b^2-4ac=0\\)', '\\(36-4k=0\\)'],
-          ans: '\\(k=9\\)'
-        }
       },
 
       {
