@@ -68,6 +68,8 @@
 /* 放大層本身不再捲動——圖解模式下捲頁等於講到一半畫面要拉，投影很難用。
    （範例放大模式仍需要捲動，因此只鎖圖解那一種。） */
 .zoom-modal { padding-bottom: 28px; }
+/* 右邊讓出教具列（寬 60＋離邊 14），1× 時內容不會鑽到它底下；左邊少留一點，寬度不減反增。Roger 2026-12-28 */
+@media (min-width: 900px) { .zoom-modal { padding-left: 24px; padding-right: 88px; } }
 
 .zoom-body > .visual-host {
   display: flex;

@@ -25,6 +25,47 @@
     return { x: r.left - m.scrollLeft + b.offsetLeft, y: r.top - m.scrollTop + b.offsetTop };
   }
 
+  function inkRect(el) {
+    var q = el.getBoundingClientRect();
+    if (String(el.tagName).toLowerCase() !== 'svg' || !el.getBBox) return q;
+    try {
+      var g = el.getBBox(), m = el.getScreenCTM();
+      if (!m || !g.width || !g.height) return q;
+      var l = Math.max(q.left, m.a * g.x + m.e), t = Math.max(q.top, m.d * g.y + m.f);
+      var r = Math.min(q.right, m.a * (g.x + g.width) + m.e), b = Math.min(q.bottom, m.d * (g.y + g.height) + m.f);
+      if (r <= l || b <= t) return q;
+      return { left: l, top: t, right: r, bottom: b, width: r - l, height: b - t };
+    } catch (_) { return q; }
+  }
+
+  function newBox() { return { l: Infinity, t: Infinity, r: -Infinity, b: -Infinity }; }
+  function add(o, q) {
+    if (!q.width || !q.height) return;
+    o.l = Math.min(o.l, q.left); o.t = Math.min(o.t, q.top);
+    o.r = Math.max(o.r, q.right); o.b = Math.max(o.b, q.bottom);
+  }
+
+  function inkWalk(el, o, withCtrl) {
+    [].forEach.call(el.childNodes, function (n) {
+      if (n.nodeType === 3) {
+        if (!n.nodeValue.trim()) return;
+        var g = document.createRange(); g.selectNodeContents(n); add(o, g.getBoundingClientRect());
+        return;
+      }
+      if (n.nodeType !== 1) return;
+      if (n.classList.contains('ictrl')) { if (withCtrl) add(o, n.getBoundingClientRect()); return; }
+      var tag = n.tagName.toLowerCase();
+      if (tag === 'svg') { add(o, inkRect(n)); return; }
+      var cs = getComputedStyle(n);
+      if (cs.display === 'none') return;
+      if (/^(mjx-container|button|table|img|iframe|video|input)$/.test(tag) || cs.overflow === 'hidden' ||
+          parseFloat(cs.borderTopWidth) > 0 || !/^(rgba\(0, 0, 0, 0\)|transparent)$/.test(cs.backgroundColor)) {
+        add(o, n.getBoundingClientRect()); return;
+      }
+      inkWalk(n, o, withCtrl);
+    });
+  }
+
   var box = null;
   function contentBox(fresh) {
     var b = body();
@@ -33,29 +74,38 @@
     var prev = b.style.transform;
     b.style.transform = 'none';
     var br = b.getBoundingClientRect();
-    var l = Infinity, t = Infinity, r = -Infinity, bo = -Infinity;
-    [].forEach.call(b.children, function (el) {
-      var q = el.getBoundingClientRect();
-      if (!q.width && !q.height) return;
-      l = Math.min(l, q.left - br.left);  t = Math.min(t, q.top - br.top);
-      r = Math.max(r, q.right - br.left); bo = Math.max(bo, q.bottom - br.top);
-    });
+
+    var host = b.querySelector(':scope > .visual-host');
+    var main = newBox(), all = newBox();
+    if (host) { inkWalk(host, main, false); inkWalk(host, all, true); }
+    else [].forEach.call(b.children, function (el) { add(all, el.getBoundingClientRect()); });
+    if (main.l === Infinity) main = all;
     b.style.transform = prev;
-    box = (l === Infinity)
-      ? { x: 0, y: 0, w: b.offsetWidth, h: b.offsetHeight }
-      : { x: l, y: t, w: r - l, h: bo - t };
+    if (all.l === Infinity) box = { x: 0, y: 0, w: b.offsetWidth, h: b.offsetHeight, mx: 0, mw: b.offsetWidth };
+    else box = { x: all.l - br.left, y: all.t - br.top, w: all.r - all.l, h: all.b - all.t,
+                 mx: main.l - br.left, mw: main.r - main.l };
     return box;
+  }
+
+  function viewArea() {
+    var m = modal().getBoundingClientRect();
+    var bar = document.getElementById('zoomBar'), dock = document.querySelector('.dock');
+    var top = bar ? bar.getBoundingClientRect().bottom : m.top;
+    var d = dock && dock.getBoundingClientRect();
+    var right = d && d.width && d.left > m.width / 2 ? d.left : m.right;
+    return { l: m.left + 12, t: top + 12, r: right - 12, b: m.bottom - 12 };
   }
 
   function clamp() {
     var m = modal(), c = contentBox();
     if (!m || !c) return;
-    var vw = m.clientWidth, vh = m.clientHeight;
+    var a = viewArea(), o = baseXY();
+    var l = a.l - o.x, t = a.t - o.y, r = a.r - o.x, bo = a.b - o.y;
     var cw = c.w * k, ch = c.h * k;
-    tx = cw > vw ? Math.min(-k * c.x, Math.max(vw - k * (c.x + c.w), tx))
-                 : (vw - cw) / 2 - k * c.x;
-    ty = ch > vh ? Math.min(-k * c.y, Math.max(vh - k * (c.y + c.h), ty))
-                 : (vh - ch) / 2 - k * c.y;
+    tx = cw > r - l ? Math.min(l - k * c.x, Math.max(r - k * (c.x + c.w), tx))
+                    : (l + r - cw) / 2 - k * c.x;
+    ty = ch > bo - t ? Math.min(t - k * c.y, Math.max(bo - k * (c.y + c.h), ty))
+                     : (t + bo - ch) / 2 - k * c.y;
   }
 
   function apply(quiet) {
@@ -89,9 +139,13 @@
     var base = baseXY();
 
     if (clientX == null) {
-      var c = contentBox(true);
-      clientX = base.x + tx + k * (c.x + c.w / 2);
-      clientY = base.y + ty + k * (c.y + c.h / 2);
+      var c = contentBox(true), a = viewArea();
+      if (k === 1) {
+        k = nk; ty = 1e6;
+        tx = a.l - base.x - k * c.mx + Math.max(0, (a.r - a.l - k * c.mw) / 2);
+        apply(); return;
+      }
+      clientX = (a.l + a.r) / 2; clientY = (a.t + a.b) / 2;
     }
     var qx = clientX - base.x, qy = clientY - base.y;
     var r2 = nk / k;
