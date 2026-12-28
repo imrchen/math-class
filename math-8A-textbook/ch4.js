@@ -89,6 +89,42 @@ window.DECK = window.DECK || [];
     };
   })());
 
+  Object.assign(window.FIGURES_LOCAL, (() => {
+    const K = '#17212B';
+    const T = (x, y, t, a = 'middle', i = 0, fs = 28) => `<text x="${x}" y="${y}" text-anchor="${a}" font-size="${fs}" font-weight="700" ${i ? 'font-style="italic" ' : ''}fill="${K}">${t}</text>`;
+    const R = (x, y, w, h, f, sw = 2.4) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" stroke="${K}" stroke-width="${sw}"/>`;
+
+    const D = (x1, y1, x2, y2) => { const v = x1 === x2; const e = (x, y) => v ? `M${x - 6},${y} H${x + 6}` : `M${x},${y - 6} V${y + 6}`;
+      return `<path d="M${x1},${y1} L${x2},${y2} ${e(x1, y1)} ${e(x2, y2)}" fill="none" stroke="#64748b" stroke-width="2"/>`; };
+    const W = (vb, g) => `<svg viewBox="${vb}" preserveAspectRatio="xMidYMid meet" style="display:block;width:100%;height:100%" font-family="'Noto Sans TC','PingFang TC',sans-serif">${g}</svg>`;
+    return {
+
+      'farmland-cross-40-25': W('-14 -92 352 282', R(0, 0, 280, 175, '#DDEFD5') + R(142, 0, 30, 175, '#FFFFFF') + R(0, 76, 280, 30, '#FFFFFF')
+        + '<path d="M143.2,77.2 H170.8 V104.8 H143.2 Z" fill="#FFFFFF"/>' + D(0, -14, 280, -14) + T(140, -24, '40') + D(294, 0, 294, 175) + T(304, 98, '25', 'start')),
+
+      'concentric-rings-2': W('-8 -66 246 304', `<circle cx="115" cy="115" r="115" fill="#EAF3FB" stroke="${K}" stroke-width="2.4"/><circle cx="115" cy="115" r="80" fill="#FFFFFF" stroke="${K}" stroke-width="2.4"/>`
+        + D(196, 115, 229, 115) + T(212, 104, '2')),
+
+      'rect-cut-corners-15-12': W('-14 -92 326 304', R(0, 0, 250, 200, '#FFFFFF') + [[0, 0], [200, 0], [0, 150], [200, 150]].map(([x, y]) => R(x, y, 50, 50, '#BFBFBF')).join('')
+        + D(0, -14, 250, -14) + T(125, -24, '15') + D(264, 0, 264, 200) + T(272, 110, '12', 'start')),
+
+      'venue-carpet-1': W('-52 -62 252 322', R(0, 0, 180, 250, '#FFFFFF') + R(42, 42, 96, 166, '#E5E7EB')
+        + D(-14, 0, -14, 250) + T(-34, 134, 'x', 'middle', 1) + D(90, 1, 90, 41) + T(106, 31, '1') + D(90, 209, 90, 249) + T(106, 239, '1')
+        + D(1, 125, 41, 125) + T(21, 115, '1') + D(139, 125, 179, 125) + T(159, 115, '1')),
+
+      'square-strip-cut': W('-8 -112 236 340', R(0, 0, 220, 220, '#FFFFFF') + R(0, 0, 186, 186, '#C9CDD3') + R(186, 0, 34, 220, '#EEF0F3')
+        + D(186, -14, 220, -14) + T(203, -26, '1') + T(203, 120, '甲', 'middle', 0, 26) + T(93, 103, '乙', 'middle', 0, 30)),
+
+      'square-to-octagon-2': (() => { const n = 220, c = n * (2 - Math.SQRT2) / 2;
+        const P = [[c, 0], [n - c, 0], [n, c], [n, n - c], [n - c, n], [c, n], [0, n - c], [0, c]].map((q) => q.map((t) => +t.toFixed(2)).join(',')).join(' ');
+        return W('-8 -92 236 320', R(0, 0, n, n, '#FFFFFF', 1.8) + `<polygon points="${P}" fill="#EAF3FB" stroke="${K}" stroke-width="2.6" stroke-linejoin="round"/>` + D(0, -14, n, -14) + T(n / 2, -24, '2')); })(),
+
+      'overlap-rect-pool': W('-10 -52 320 330', R(0, 0, 180, 118, '#FFFFFF') + R(126, 64, 154, 140, 'none') + R(126, 64, 54, 54, '#BFBFBF')
+        + D(192, 0, 192, 60) + T(202, 40, '9', 'start') + D(0, 132, 122, 132) + T(61, 164, '14')
+        + D(184, 78, 278, 78) + T(232, 108, '15') + D(140, 122, 140, 202) + T(150, 172, '13', 'start') + T(203, 240, '單位：公尺', 'middle', 0, 24))
+    };
+  })());
+
   const mapCards = (rows) => svg('0 0 440 250', rows.map(([n, q, a, col], i) => {
     const y = 6 + i * 82;
     return BOX(20, y, 400, 68, { r: 14, fill: '#fff', stroke: col, sw: 2 }) +
@@ -2429,6 +2465,164 @@ window.DECK = window.DECK || [];
           }
           PRACTICE.page(h, '4-3', [
             { src: '試卷・課堂評量', page: '印 39', sub: '計算 1、2', tags: ['評計1', '評計2'] }
+          ]);
+        },
+        caption: '一頁最多四題，投影出去看得清楚；改完卷子照題號挑。'
+      },
+
+      {
+        sec: '4-3', secName: '一元二次方程式的應用',
+        title: '對答案｜平時練習卷 ①（選擇 1～10）',
+        points: [
+          '<b>先對答案，再檢討。</b>這一頁只給答案，不給過程。',
+          '交換改：按右上角 <b>🔍 放大</b> 投成整頁（那一層字最大），老師唸題號，學生照著改同學的卷子。',
+          '改完再往後翻——後面每一頁是<b>逐題詳解</b>，點題號就展開。'
+        ],
+        visual: (h) => {
+          if (typeof PRACTICE === 'undefined') {
+            h.innerHTML = '<div>對答案（需 practice.js）</div>'; return;
+          }
+          PRACTICE.answerKey(h, '4-3', [
+            { label: '選擇 1～10（印 1）', cols: 4, items: [
+              ['1', '平選1'], ['2', '平選2'], ['3', '平選3'], ['4', '平選4'], ['5', '平選5'], ['6', '平選6'], ['7', '平選7'], ['8', '平選8'], ['9', '平選9'], ['10', '平選10']
+            ] }
+          ]);
+        },
+        caption: '只到「答」這一層——為什麼錯，留到後面的詳解頁再講。'
+      },
+      {
+        sec: '4-3', secName: '一元二次方程式的應用',
+        title: '對答案｜平時練習卷 ②（填充、計算）',
+        points: [
+          '<b>先對答案，再檢討。</b>這一頁只給答案，不給過程。',
+          '交換改：按右上角 <b>🔍 放大</b> 投成整頁（那一層字最大），老師唸題號，學生照著改同學的卷子。',
+          '改完再往後翻——後面每一頁是<b>逐題詳解</b>，點題號就展開。'
+        ],
+        visual: (h) => {
+          if (typeof PRACTICE === 'undefined') {
+            h.innerHTML = '<div>對答案（需 practice.js）</div>'; return;
+          }
+          PRACTICE.answerKey(h, '4-3', [
+            { label: '填充（印 1–2）', cols: 3, items: [
+              ['填 1', '平填1'], ['填 2', '平填2'], ['填 3', '平填3'], ['填 4', '平填4'], ['填 5', '平填5'], ['填 6', '平填6'], ['填 7', '平填7'], ['填 8', '平填8']
+            ] },
+            { label: '計算（印 2）', cols: 2, items: [
+              ['計 1', '平計1'], ['計 2', '平計2']
+            ] }
+          ]);
+        },
+        caption: '只到「答」這一層——為什麼錯，留到後面的詳解頁再講。'
+      },
+      {
+        sec: '4-3', secName: '一元二次方程式的應用',
+        title: '檢討｜平時練習卷 ①（選擇 1～4）',
+        points: [
+          '這是<b>平時練習卷</b>：改完卷子就用這裡逐題檢討。',
+          '題號跟紙本一樣（選 / 填 / 計），老師唸題號、學生翻卷子。',
+          '點題號看<b>逐行詳解</b>，行間留白可以直接用畫筆補寫。'
+        ],
+        formula: { label: '這一節在檢討', tex: '\\text{設}\\to\\text{列}\\to\\text{解}\\to\\text{選答案}' },
+        visual: (h) => {
+          if (typeof PRACTICE === 'undefined') {
+            h.innerHTML = '<div>檢討題目列表（需 practice.js）</div>'; return;
+          }
+          PRACTICE.page(h, '4-3', [
+            { src: '試卷・平時練習卷', page: '印 1', sub: '選擇 1～4', tags: ['平選1', '平選2', '平選3', '平選4'] }
+          ]);
+        },
+        caption: '一頁最多四題，投影出去看得清楚；改完卷子照題號挑。'
+      },
+      {
+        sec: '4-3', secName: '一元二次方程式的應用',
+        title: '檢討｜平時練習卷 ②（選擇 5～7）',
+        points: [
+          '這是<b>平時練習卷</b>：改完卷子就用這裡逐題檢討。',
+          '題號跟紙本一樣（選 / 填 / 計），老師唸題號、學生翻卷子。',
+          '點題號看<b>逐行詳解</b>，行間留白可以直接用畫筆補寫。'
+        ],
+        formula: { label: '這一節在檢討', tex: '\\text{設}\\to\\text{列}\\to\\text{解}\\to\\text{選答案}' },
+        visual: (h) => {
+          if (typeof PRACTICE === 'undefined') {
+            h.innerHTML = '<div>檢討題目列表（需 practice.js）</div>'; return;
+          }
+          PRACTICE.page(h, '4-3', [
+            { src: '試卷・平時練習卷', page: '印 1', sub: '選擇 5～7', tags: ['平選5', '平選6', '平選7'] }
+          ]);
+        },
+        caption: '一頁最多四題，投影出去看得清楚；改完卷子照題號挑。'
+      },
+      {
+        sec: '4-3', secName: '一元二次方程式的應用',
+        title: '檢討｜平時練習卷 ③（選擇 8～10）',
+        points: [
+          '這是<b>平時練習卷</b>：改完卷子就用這裡逐題檢討。',
+          '題號跟紙本一樣（選 / 填 / 計），老師唸題號、學生翻卷子。',
+          '點題號看<b>逐行詳解</b>，行間留白可以直接用畫筆補寫。'
+        ],
+        formula: { label: '這一節在檢討', tex: '\\text{設}\\to\\text{列}\\to\\text{解}\\to\\text{選答案}' },
+        visual: (h) => {
+          if (typeof PRACTICE === 'undefined') {
+            h.innerHTML = '<div>檢討題目列表（需 practice.js）</div>'; return;
+          }
+          PRACTICE.page(h, '4-3', [
+            { src: '試卷・平時練習卷', page: '印 1', sub: '選擇 8～10', tags: ['平選8', '平選9', '平選10'] }
+          ]);
+        },
+        caption: '一頁最多四題，投影出去看得清楚；改完卷子照題號挑。'
+      },
+      {
+        sec: '4-3', secName: '一元二次方程式的應用',
+        title: '檢討｜平時練習卷 ④（填充 1～4）',
+        points: [
+          '這是<b>平時練習卷</b>：改完卷子就用這裡逐題檢討。',
+          '題號跟紙本一樣（選 / 填 / 計），老師唸題號、學生翻卷子。',
+          '點題號看<b>逐行詳解</b>，行間留白可以直接用畫筆補寫。'
+        ],
+        formula: { label: '這一節在檢討', tex: '\\text{設}\\to\\text{列}\\to\\text{解}\\to\\text{選答案}' },
+        visual: (h) => {
+          if (typeof PRACTICE === 'undefined') {
+            h.innerHTML = '<div>檢討題目列表（需 practice.js）</div>'; return;
+          }
+          PRACTICE.page(h, '4-3', [
+            { src: '試卷・平時練習卷', page: '印 1–2', sub: '填充 1～4', tags: ['平填1', '平填2', '平填3', '平填4'] }
+          ]);
+        },
+        caption: '一頁最多四題，投影出去看得清楚；改完卷子照題號挑。'
+      },
+      {
+        sec: '4-3', secName: '一元二次方程式的應用',
+        title: '檢討｜平時練習卷 ⑤（填充 5～8）',
+        points: [
+          '這是<b>平時練習卷</b>：改完卷子就用這裡逐題檢討。',
+          '題號跟紙本一樣（選 / 填 / 計），老師唸題號、學生翻卷子。',
+          '點題號看<b>逐行詳解</b>，行間留白可以直接用畫筆補寫。'
+        ],
+        formula: { label: '這一節在檢討', tex: '\\text{設}\\to\\text{列}\\to\\text{解}\\to\\text{選答案}' },
+        visual: (h) => {
+          if (typeof PRACTICE === 'undefined') {
+            h.innerHTML = '<div>檢討題目列表（需 practice.js）</div>'; return;
+          }
+          PRACTICE.page(h, '4-3', [
+            { src: '試卷・平時練習卷', page: '印 2', sub: '填充 5～8', tags: ['平填5', '平填6', '平填7', '平填8'] }
+          ]);
+        },
+        caption: '一頁最多四題，投影出去看得清楚；改完卷子照題號挑。'
+      },
+      {
+        sec: '4-3', secName: '一元二次方程式的應用',
+        title: '檢討｜平時練習卷 ⑥（計算 1、2）',
+        points: [
+          '這是<b>平時練習卷</b>：改完卷子就用這裡逐題檢討。',
+          '題號跟紙本一樣（選 / 填 / 計），老師唸題號、學生翻卷子。',
+          '點題號看<b>逐行詳解</b>，行間留白可以直接用畫筆補寫。'
+        ],
+        formula: { label: '這一節在檢討', tex: '\\text{設}\\to\\text{列}\\to\\text{解}\\to\\text{選答案}' },
+        visual: (h) => {
+          if (typeof PRACTICE === 'undefined') {
+            h.innerHTML = '<div>檢討題目列表（需 practice.js）</div>'; return;
+          }
+          PRACTICE.page(h, '4-3', [
+            { src: '試卷・平時練習卷', page: '印 2', sub: '計算 1、2', tags: ['平計1', '平計2'] }
           ]);
         },
         caption: '一頁最多四題，投影出去看得清楚；改完卷子照題號挑。'
