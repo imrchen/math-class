@@ -102,7 +102,7 @@ window.DECK = window.DECK || [];
         const xx = x + lw + j * cw, hl = ro.hl && ro.hl.includes(j);
         s += BOX(xx, yy, cw, rh, { r: 0, fill: head ? '#f3f6fb' : hl ? (ro.hc || 'rgba(225,29,72,.13)') : '#fff', stroke: LINE, sw: 1.4 });
         if (t !== '' && t !== null && t !== undefined)
-          s += txt(xx + cw / 2, yy + rh / 2, t, { anchor: 'middle', fs: ro.fs || fs, c: ro.c || INK, op: ro.op });
+          s += txt(xx + cw / 2, yy + rh / 2, t, { anchor: 'middle', fs: ro.fs || (head && /^\d+～\d{3}$/.test(t) ? Math.min(fs, cw / 4.5) : fs), c: ro.c || INK, op: ro.op });
       });
     });
     return s;
@@ -136,6 +136,8 @@ window.DECK = window.DECK || [];
     lo: [100, 120, 140, 160, 180, 200, 220], f: [3, 10, 6, 5, 10, 4, 2],
     cum: [3, 13, 19, 24, 34, 38, 40], rel: [7.5, 25, 15, 12.5, 25, 10, 5], crel: [7.5, 32.5, 47.5, 60, 85, 95, 100]
   };
+
+  const DELI = { b: [10, 20, 30, 40, 50], a: [0, 10, 50, 90, 100], z: [0, 10, 40, 80, 100] };
   const g400 = S400.lo.map(a => `${a}～${a + 10}`);
 
   const cumPage = (h, o) => {
@@ -245,9 +247,9 @@ window.DECK = window.DECK || [];
         },
         caption: '最常錯的就是邊界：\\(70\\) 分被放進 \\(60\\)～\\(70\\)。每一筆只能算一次。',
         example: {
-          q: '課本溫故啟思的 \\(30\\) 個成績裡，\\(60\\)～\\(70\\) 分的是哪幾個？',
-          steps: ['\\(60,\\ 60,\\ 64,\\ 64,\\ 66,\\ 68\\)'],
-          ans: '\\(6\\) 人'
+          q: '課本溫故啟思的 \\(30\\) 個成績：\\(60\\) 分要放哪一組？\\(50\\)～\\(60\\) 分這組有幾人？',
+          steps: ['\\(60\\) 分往右送，放 \\(60\\)～\\(70\\)', '圈出 \\(50,\\ 52,\\ 55,\\ 55\\)'],
+          ans: '\\(4\\) 人'
         }
       },
 
@@ -298,6 +300,48 @@ window.DECK = window.DECK || [];
 
       {
         sec: '5-1', secName: '相對與累積次數分配圖表',
+        title: '外送：20～30 分送到的，哪一家比例高？',
+        points: [
+          '兩家外送店記下每一單等了幾分鐘，先只看 \\(20\\)～\\(30\\) 分這一組。',
+          '乙店 \\(30\\) 單、甲店 \\(20\\) 單，好像乙店比較多？',
+          '甲店一共 \\(50\\) 單、乙店 \\(100\\) 單，要比的是<b>各占自己店裡幾 %</b>。'
+        ],
+        formula: { label: '一樣先除以總數<span class="pgref">課本 印 198 同型</span>', tex: '\\dfrac{20}{50}=40\\%\\qquad\\dfrac{30}{100}=30\\%' },
+        visual: (h) => {
+
+          const x0 = 84, u = 3;
+          const bar = (y, n, col) => `<rect x="${x0}" y="${y}" width="${n * u}" height="34" fill="${col}" opacity=".8"/>`;
+          const box = (y, n, k) => `<rect x="${x0}" y="${y}" width="${n * u}" height="34" fill="none" stroke="${GREY}" stroke-width="1.6" stroke-dasharray="5 4" opacity="${k}"/>`;
+          SV.stepper(h, '0 0 440 262', [
+            {
+              t: '只看單數：乙店比較多', d: k =>
+                TX(44, 74, '甲店', { anchor: 'middle', fs: 16 }) + TX(44, 176, '乙店', { anchor: 'middle', fs: 16 }) +
+                bar(52, 20, BLU) + bar(154, 30, AMB) +
+                TX(x0, 42, '20 單', { fs: 15, c: BLU, op: k }) + TX(x0, 144, '30 單', { fs: 15, c: AMB, op: k })
+            },
+            {
+              t: '可是兩家的總單數不一樣', d: k => box(52, 50, k) + box(154, 100, k) +
+                TX(x0 + 150, 42, '一共 50 單', { anchor: 'end', fs: 14, c: GREY, op: k }) +
+                TX(x0 + 300, 144, '一共 100 單', { anchor: 'end', fs: 14, c: GREY, op: k })
+            },
+            {
+              t: '各自除以總數：甲店的比例比較高', d: k =>
+                TX(x0, 108, '20 ÷ 50 ＝ 40%', { fs: 16, c: BLU, op: k }) +
+                TX(x0, 210, '30 ÷ 100 ＝ 30%', { fs: 16, c: AMB, op: k }) +
+                TX(220, 250, '單數多，不等於比例高', { anchor: 'middle', fs: 17, c: C, op: k })
+            }
+          ], { acc: true });
+        },
+        caption: '總數不同，就先各自除以總數，再比較。',
+        example: {
+          q: '乙店 \\(10\\)～\\(20\\) 分送到的有 \\(10\\) 單，占乙店幾 %？',
+          steps: ['\\(\\frac{10}{100}\\times100\\%\\)'],
+          ans: '\\(10\\%\\)'
+        }
+      },
+
+      {
+        sec: '5-1', secName: '相對與累積次數分配圖表',
         title: '相對次數分配表：一格一格除，加起來是 100%',
         points: [
           '每一組都除以總數 \\(400\\)，再乘 \\(100\\%\\)。',
@@ -321,7 +365,7 @@ window.DECK = window.DECK || [];
                 TX(220, 184, '100 ÷ 400 ＝ 25%　28 ÷ 400 ＝ 7%　12 ÷ 400 ＝ 3%', { anchor: 'middle', fs: 13.5, c: VIO, op: k })
             },
             {
-              t: '自己檢查：加起來是 100%', d: k =>
+              t: '自己檢查：加起來是 100%', d: k => tb(6) +
                 BOX(40, 202, 360, 40, { r: 12, fill: 'rgba(5,150,105,.10)', stroke: GRN, sw: 2, op: k }) +
                 TX(220, 228, '13 ＋ 19 ＋ 33 ＋ 25 ＋ 7 ＋ 3 ＝ 100 ✓', { anchor: 'middle', fs: 16, c: GRN, op: k })
             }
@@ -329,9 +373,9 @@ window.DECK = window.DECK || [];
         },
         caption: '課本隨堂那一題（\\(30\\) 人）四捨五入到小數一位，加起來是 \\(99.9\\%\\)——不是算錯。',
         example: {
-          q: '\\(400\\) 人裡 \\(90\\)～\\(100\\) 分有 \\(12\\) 人，相對次數？',
-          steps: ['\\(\\frac{12}{400}\\times100\\%\\)'],
-          ans: '\\(3\\%\\)'
+          q: '課本溫故啟思全班 \\(30\\) 人，\\(90\\)～\\(100\\) 分有 \\(3\\) 人，相對次數是多少？寫出算式。',
+          steps: ['\\(\\frac{3}{30}\\times100\\%\\)'],
+          ans: '\\(10\\%\\)'
         }
       },
 
@@ -451,6 +495,37 @@ window.DECK = window.DECK || [];
           q: '未滿 \\(70\\) 分的占幾 %？',
           steps: ['讀 \\(60\\)～\\(70\\) 那一格的累積相對次數'],
           ans: '\\(65\\%\\)'
+        }
+      },
+
+      {
+        sec: '5-1', secName: '相對與累積次數分配圖表',
+        title: '習作基礎 3：累積占幾 %，先看第一格',
+        points: [
+          '先對累積次數這一列：\\(21,\\ 32,\\ 38,\\ 50\\)，錯的改過來。',
+          '第一格 \\(10\\%\\) 已經印好：\\(\\frac{5}{50}\\times100\\%\\)，<b>到這一格為止</b>占 \\(10\\%\\)。',
+          '其餘四格自己填，最後一格是 \\(100\\%\\)。'
+        ],
+        formula: { label: '累積次數 ÷ 總數<span class="pgref">習作 印 66</span>', tex: '\\dfrac{5}{50}\\times100\\%=10\\%' },
+        visual: (h) => {
+
+          const tb = (r, hl) => TBL([
+            ['成績（分）', g400], ['累積次數（人）', [5, 11, 21, 32, 38, 50], { c: AMB }],
+            ['累積相對（%）', r, { c: RED, fs: 15, hl }]
+          ], { x: 8, y: 14, lw: 92, cw: 56, rh: 40, fs: 14 });
+          const say = (a, b, col, k) => BOX(30, 158, 380, 74, { r: 12, stroke: col, sw: 2, op: k }) +
+            TX(220, 188, a, { anchor: 'middle', fs: 17, c: col, op: k }) + TX(220, 216, b, { anchor: 'middle', fs: 14.5, c: GREY, op: k });
+          SV.stepper(h, '0 0 440 246', [
+            { t: '第一格：5 ÷ 50 ＝ 10%', d: k => tb([10, '', '', '', '', 100], [0]) + say('5 ÷ 50 ＝ 10%', '未滿 50 分的占 10%', C, k) },
+            { t: '其餘四格，自己填', d: k => tb([10, '', '', '', '', 100], [1, 2, 3, 4]) + say('累積次數 ÷ 50', '每一格都除以總人數 50', INK, k) },
+            { t: '對答案', d: k => tb([10, 22, 42, 64, 76, 100], [1, 2, 3, 4]) + say('22、42、64、76', '最後一格 ＝ 100% ✓', GRN, k) }
+          ], { acc: false });
+        },
+        caption: '每一格都說得出「<b>未滿幾分的占幾 %</b>」，才算會。',
+        example: {
+          q: '\\(70\\)～\\(80\\) 分那一格的 \\(64\\%\\) 是什麼意思？',
+          steps: ['到 \\(70\\)～\\(80\\) 這一格為止'],
+          ans: '未滿 \\(80\\) 分的占 \\(64\\%\\)'
         }
       },
 
@@ -642,6 +717,51 @@ window.DECK = window.DECK || [];
 
       {
         sec: '5-1', secName: '相對與累積次數分配圖表',
+        title: '自己畫一張：從 0 畫到 100%',
+        points: [
+          '課本的圖已經畫好前半段，這次在空白格線上<b>從頭畫到尾</b>。',
+          '第一點：第一組的下限，\\((100,\\ 0)\\)。',
+          '其餘各點：橫坐標是<b>上限</b>，縱坐標是累積相對次數，依序連線。'
+        ],
+        formula: { label: '累積相對次數分配折線圖<span class="pgref">課本 印 206 隨堂</span>', tex: '(100,0)\\to(120,7.5)\\to\\cdots\\to(240,100)' },
+        visual: (h) => {
+          const B = [100, 120, 140, 160, 180, 200, 220, 240], CR = [0, ...JUMP.crel];
+          h.innerHTML = `<div style="width:100%"><div class="fig"></div>
+            <div class="ictrl">
+              <label>已經畫了 <span class="ival nv">0</span> 個點</label>
+              <input type="range" class="ns" min="0" max="8" step="1" value="0">
+            </div></div>`;
+          const draw = () => {
+            const n = +h.querySelector('.ns').value || 0;
+            h.querySelector('.nv').textContent = n;
+            let s = TBL([
+              ['距離', JUMP.lo.map(a => `${a}～\n${a + 20}`)],
+              ['累積相對(%)', JUMP.crel, { c: RED, fs: 13, hl: n > 1 ? [n - 2] : [] }]
+            ], { x: 4, y: 2, lw: 82, cw: 50, rh: 28, fs: 13.5 });
+            const P = PLOT({ px0: 64, px1: 404, py0: 262, py1: 92, xmin: 100, xmax: 240, xs: 20, ymin: 0, ymax: 100, ys: 20, xl: '距離（公分）', yl: '累積相對次數（%）' });
+            s += B.map(b => SV.seg(P.X(b), P.Y(0), P.X(b), P.Y(100), '#eef1f6', 1)).join('') + P.s;
+            const pts = B.slice(0, n).map((b, j) => [P.X(b), P.Y(CR[j])]);
+            if (n > 1) s += line(pts, RED);
+            pts.forEach(([x, y], j) => { s += dot(x, y, j === n - 1 ? C : RED, j === n - 1 ? 6.5 : 4.5); });
+            if (n) {
+              const [x, y] = pts[n - 1];
+              s += TX(n > 4 ? x - 10 : x + 10, n > 4 ? y - 8 : y - 10, `(${B[n - 1]}, ${CR[n - 1]})`, { anchor: n > 4 ? 'end' : 'start', fs: 14, c: C });
+            }
+            h.querySelector('.fig').innerHTML = svg('0 0 440 300', s);
+          };
+          h.querySelector('.ns').oninput = draw;
+          draw();
+        },
+        caption: '先在自己的格線上畫完，再拖滑桿一點一點對。',
+        example: {
+          q: '畫完檢查：起點和終點各在哪裡？',
+          steps: ['起點：第一組的下限、\\(0\\%\\)', '終點：最後一組的上限、\\(100\\%\\)'],
+          ans: '\\((100,\\ 0)\\)、\\((240,\\ 100)\\)'
+        }
+      },
+
+      {
+        sec: '5-1', secName: '相對與累積次數分配圖表',
         title: '練習｜累積相對次數折線圖',
         points: [
           '點畫在上限、起點 \\((100,\\ 0)\\)。',
@@ -761,6 +881,84 @@ window.DECK = window.DECK || [];
 
       {
         sec: '5-1', secName: '相對與累積次數分配圖表',
+        title: '折線在上面，是好還是不好？',
+        points: [
+          '折線在上面，只代表<b>累積得比較快</b>。',
+          '橫軸是<b>等待時間</b>：很快就送到的單比較多，送得快。',
+          '橫軸是<b>成績</b>：低分的人比較多，考得比較不好。'
+        ],
+        formula: { label: '先看橫軸是什麼<span class="pgref">習作 印 70 同型</span>', tex: '\\text{折線在上}=\\text{累積得比較快}' },
+        visual: (h) => {
+
+          h.innerHTML = `<div style="width:100%"><div class="fig"></div>
+            <div class="ictrl">
+              <label>橫軸：<span class="ival av">等待時間</span></label>
+              <input type="range" class="as" min="0" max="1" step="1" value="0">
+            </div></div>`;
+          const draw = () => {
+            const g = +h.querySelector('.as').value === 1;
+            h.querySelector('.av').textContent = g ? '成績' : '等待時間';
+            const off = g ? 50 : 0, u = g ? '班' : '店';
+            const P = PLOT({ px0: 64, px1: 404, py0: 212, py1: 36, xmin: 10 + off, xmax: 50 + off, xs: 10, ymin: 0, ymax: 100, ys: 20, xl: g ? '成績（分）' : '等待時間（分）', yl: '累積相對次數（%）' });
+            const pa = DELI.b.map((b, j) => [P.X(b + off), P.Y(DELI.a[j])]), pz = DELI.b.map((b, j) => [P.X(b + off), P.Y(DELI.z[j])]);
+            let s = P.s + line(pz, AMB) + line(pa, BLU);
+            pz.forEach(p => { s += dot(p[0], p[1], AMB, 4.5); }); pa.forEach(p => { s += dot(p[0], p[1], BLU, 4.5); });
+            s += TX(pa[2][0] - 10, pa[2][1] - 8, `甲${u}`, { anchor: 'end', fs: 16, c: BLU }) + TX(pz[2][0] + 12, pz[2][1] + 16, `乙${u}`, { fs: 16, c: AMB });
+            s += BOX(30, 256, 380, 40, { r: 12, stroke: g ? RED : GRN, sw: 2 });
+            s += TX(220, 282, g ? '甲班在上：低分的人比較多' : '甲店在上：比較早送到的單多', { anchor: 'middle', fs: 17, c: g ? RED : GRN });
+            h.querySelector('.fig').innerHTML = svg('0 0 440 300', s);
+          };
+          h.querySelector('.as').oninput = draw;
+          draw();
+        },
+        caption: '同樣的圖形，好壞相反。先看橫軸，再下結論。',
+        example: {
+          q: '外送圖上，甲、乙兩店的折線在哪一段分開？',
+          steps: ['\\(20\\) 分以前重合', '\\(50\\) 分兩店都到 \\(100\\%\\)'],
+          ans: '\\(20\\)～\\(50\\) 分之間'
+        }
+      },
+
+      {
+        sec: '5-1', secName: '相對與累積次數分配圖表',
+        title: '只肯賠一成，要承諾幾分鐘？（行有餘力）',
+        points: [
+          '店家承諾「滿 \\(N\\) 分鐘還沒送到就免費」，只肯賠<b>一成</b>的單。',
+          '賠一成，就是 \\(N\\) 分鐘以前要送到 \\(90\\%\\)：從縱軸 \\(90\\%\\) 找回橫軸。',
+          '甲店可以承諾 \\(40\\) 分鐘；乙店也承諾 \\(40\\) 分鐘的話，要賠<b>兩成</b>。'
+        ],
+        formula: { label: '賠的是「N 分以上」的單<span class="pgref">課本 印 208 例 5 同型</span>', tex: '100\\%-90\\%=10\\%' },
+        visual: (h) => {
+          h.innerHTML = `<div style="width:100%"><div class="fig"></div>
+            <div class="ictrl">
+              <label>承諾 <span class="ival nv">20</span> 分鐘</label>
+              <input type="range" class="ns" min="1" max="4" step="1" value="1">
+            </div></div>`;
+          const draw = () => {
+            const i = +h.querySelector('.ns').value || 1, N = DELI.b[i];
+            h.querySelector('.nv').textContent = N;
+            const P = PLOT({ px0: 64, px1: 404, py0: 196, py1: 36, xmin: 10, xmax: 50, xs: 10, ymin: 0, ymax: 100, ys: 10, xl: '等待時間（分）', yl: '累積相對次數（%）' });
+            const pa = DELI.b.map((b, j) => [P.X(b), P.Y(DELI.a[j])]), pz = DELI.b.map((b, j) => [P.X(b), P.Y(DELI.z[j])]);
+            let s = P.s + SV.seg(P.X(10), P.Y(90), P.X(50), P.Y(90), GRN, 1.8, '6 4') + SV.seg(P.X(N), P.Y(0), P.X(N), P.Y(100), GREY, 1.8, '4 3');
+            s += line(pz, AMB) + line(pa, BLU);
+            pz.forEach((p, j) => { s += dot(p[0], p[1], AMB, j === i ? 7 : 4); }); pa.forEach((p, j) => { s += dot(p[0], p[1], BLU, j === i ? 7 : 4); });
+            const row = (y, name, v, col) => TX(220, y, `${name}：未滿 ${N} 分送到 ${v}%，要賠 ${100 - v}%${100 - v === 10 ? ' ✓' : ''}`, { anchor: 'middle', fs: 17, c: col });
+            s += row(258, '甲店', DELI.a[i], BLU) + row(286, '乙店', DELI.z[i], AMB);
+            h.querySelector('.fig').innerHTML = svg('0 0 440 300', s);
+          };
+          h.querySelector('.ns').oninput = draw;
+          draw();
+        },
+        caption: '橫的虛線是 \\(90\\%\\)：哪一家的點剛好落在線上？',
+        example: {
+          q: '乙店 \\(100\\) 單，承諾 \\(40\\) 分鐘，要賠幾單？',
+          steps: ['\\(40\\) 分以上：\\(100\\%-80\\%=20\\%\\)', '\\(100\\times20\\%\\)'],
+          ans: '\\(20\\) 單'
+        }
+      },
+
+      {
+        sec: '5-1', secName: '相對與累積次數分配圖表',
         title: '最常錯的三件事',
         points: [
           '三個錯分別出在<b>把累積當這一組、以上的方向、點畫錯位置</b>。',
@@ -836,6 +1034,24 @@ window.DECK = window.DECK || [];
               pText('精熟1', '甲、乙兩班到校時間的累積次數折線圖：比較兩班到校的早晚。', '甲、乙、甲')), '5-1');
         },
         caption: '基礎 6「哪一組最多」：找<b>最陡</b>的那一段，兩個折點相減。'
+      },
+      {
+
+        sec: '5-1', secName: '相對與累積次數分配圖表',
+        title: '練習｜習作（素養選學）',
+        points: [
+          '①：各讀 \\(80\\) 分那一點，再相減。',
+          '②：先把折線圖<b>還原成次數分配表</b>，兩個相鄰的累積相減就是那一組。',
+          '還原之後，看哪一班的高分組人比較多。'
+        ],
+        formula: { label: '這一組在練<span class="pgref">課本 印 207、209</span>', tex: '\\text{這一組}=\\text{這一格的累積}-\\text{前一格的累積}' },
+        visual: (h) => {
+          pMount(h,
+            pCard('習作・總習題', '印 70', AMB, '科學競賽，甲、乙兩班各 \\(32\\) 人（點開看圖）',
+              pText('總素1', '未滿 \\(80\\) 分的人數，兩班相差多少？', '11 人', '①') +
+              pText('總素2', '乙班的折線在甲班上面，所以乙班考得比較好？', '不合理', '②')), '第5章');
+        },
+        caption: '這張圖的縱軸是<b>人數</b>，橫軸是<b>成績</b>：折線在上面，代表什麼人比較多？'
       },
       {
         sec: '5-1', secName: '相對與累積次數分配圖表',
