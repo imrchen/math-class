@@ -161,6 +161,82 @@ window.FIG = (function () {
     return out;
   }
 
+  function placeClear(labels, ob) {
+    const size = (l) => { let w = 0; for (const ch of l.text) w += (ch.charCodeAt(0) > 0x2000 ? 1 : 0.68) * (l.fs || 14); return [w, (l.fs || 14) * 0.76]; };
+    const cross = (b, s, m) => {
+      const x0 = b.x - m, x1 = b.x + b.w + m, y0 = b.y - m, y1 = b.y + b.h + m, dx = s[2] - s[0], dy = s[3] - s[1];
+      let t0 = 0, t1 = 1;
+      for (const [p, q] of [[-dx, s[0] - x0], [dx, x1 - s[0]], [-dy, s[1] - y0], [dy, y1 - s[1]]]) {
+        if (Math.abs(p) < 1e-9) { if (q < 0) return false; continue; }
+        const t = q / p;
+        if (p < 0) t0 = Math.max(t0, t); else t1 = Math.min(t1, t);
+        if (t0 > t1) return false;
+      }
+      return true;
+    };
+    const hit = (a, b, m) => a.x < b.x + b.w + m && b.x < a.x + a.w + m && a.y < b.y + b.h + m && b.y < a.y + a.h + m;
+    const placed = (ob.boxes || []).slice();
+    const at = (l, cx, cy) => { const [w, h] = size(l); return { x: cx - w / 2, y: cy - h / 2, w, h, cx, cy }; };
+    const dotBox = (d) => ({ x: d[0] - 3.2, y: d[1] - 3.2, w: 6.4, h: 6.4 });
+    const bad = (b, m) => {
+      let n = 0;
+      for (const q of placed) if (hit(q, b, m > 1.5 ? 4 : 1)) n += 6;
+      for (const d of ob.dots) if (hit(dotBox(d), b, m > 1 ? 1 : 0)) n += 3;
+      for (const s of ob.segs) if (cross(b, s, m)) n += 1;
+      return n;
+    };
+    const candidates = (l) => {
+      const out = [], [w, h] = size(l);
+      const push = (ax, ay, ux, uy, gap, cost) => {
+        const d = gap + Math.abs(ux) * w / 2 + Math.abs(uy) * h / 2;
+        out.push({ b: at(l, ax + ux * d, ay + uy * d), cost });
+      };
+      if (l.kind === 'side') {
+        const [a, b] = l.seg, n = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, nx = -(b[1] - a[1]) / n, ny = (b[0] - a[0]) / n;
+        const s0 = nx * l.ux + ny * l.uy >= 0 ? 1 : -1;
+        for (const t of [0.5, 0.42, 0.58, 0.34, 0.66, 0.26, 0.74]) for (const sd of [s0, -s0]) for (const g of [4, 7, 11])
+          push(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, nx * sd, ny * sd, g, Math.abs(t - 0.5) * 6 + (sd === s0 ? 0 : 0.8) + g * 0.08);
+      } else if (l.kind === 'angle' || l.kind === 'arc') {
+        for (let d = l.kind === 'arc' ? 10 : 14; d <= (l.d0 || 15) + 40; d += 3)
+          out.push({ b: at(l, l.x + l.ux * d, l.y + l.uy * d), cost: Math.abs(d - (l.d0 || 15)) * 0.05 });
+      } else {
+        for (let k = 0; k < 24; k++) for (const g of [5, 7, 10, 14, 19, 25]) {
+          const t = k * Math.PI / 12, ux = Math.cos(t), uy = Math.sin(t);
+          push(l.x, l.y, ux, uy, g, (1 - (ux * l.ux + uy * l.uy)) * 0.8 + g * 0.16);
+        }
+      }
+
+      if (!l.kind) out.forEach(c => {
+        const gapTo = (p) => Math.hypot(Math.max(c.b.x - p[0], 0, p[0] - c.b.x - c.b.w), Math.max(c.b.y - p[1], 0, p[1] - c.b.y - c.b.h));
+        const own = gapTo([l.x, l.y]);
+        for (const d of ob.dots) if (Math.hypot(d[0] - l.x, d[1] - l.y) > 1 && gapTo(d) < own + 3) c.cost += 4;
+      });
+      return out;
+    };
+    let out = '';
+    const order = labels.map((l, i) => [l, i]).sort((p, q) => (p[0].late || 0) - (q[0].late || 0) || p[1] - q[1]);
+    for (const [l] of order) {
+      let box = null;
+      for (const d of [l.d0 || 15, (l.d0 || 15) + 8]) { const b = at(l, l.x + l.ux * d, l.y + l.uy * d); if (!bad(b, 1.6)) { box = b; break; } }
+      if (!box) {
+        let best = Infinity;
+        for (const c of candidates(l)) {
+          if (c.cost >= best) continue;
+          const v = c.cost + bad(c.b, 2) * 3;
+          if (v < best) { best = v; box = c.b; }
+        }
+      }
+      placed.push(box);
+      out += T(box.cx, box.cy + (l.fs || 14) * 0.36, l.text, { fs: l.fs || 14, c: l.c, fw: l.fw });
+    }
+    placeLabels.boxes = placed;
+    placeLabels.bounds = placed.length ? {
+      x0: Math.min(...placed.map(b => b.x)) - 2, y0: Math.min(...placed.map(b => b.y)) - 3,
+      x1: Math.max(...placed.map(b => b.x + b.w)) + 2, y1: Math.max(...placed.map(b => b.y + b.h)) + 3,
+    } : null;
+    return out;
+  }
+
   function growToLabels(W, H, body) {
     const b = placeLabels.bounds;
     if (!b) return wrap(W, H, body);
@@ -618,6 +694,50 @@ window.FIG = (function () {
     });
     const labels = [];
 
+    const used = new Set();
+    [].concat(f.segments || [], f.lines || [], f.sides || []).forEach(t => { used.add(t.from); used.add(t.to); });
+    (f.polygons || []).forEach(t => (t.points || []).forEach(k => used.add(k)));
+    [].concat(f.angles || [], f.rightAngles || []).forEach(t => { used.add(t.at); (t.toward || []).forEach(k => used.add(k)); });
+    const textOnly = (i) => !!pts[i].label && !/^\$?[A-Z]/.test(pts[i].label) && !used.has(i);
+
+    const ob = { segs: [], dots: P.filter((q, i) => !textOnly(i)).concat(circles.filter(c => c.label && !/^[（(]/.test(String(c.label))).map(c => [sx(c.x), sy(c.y)])), boxes: [] };
+    const obLine = (a, b) => { if (a && b) ob.segs.push([a[0], a[1], b[0], b[1]]); };
+    const obArc = (c, from, sweep) => {
+      const n = Math.max(2, Math.ceil(sweep / 4));
+      for (let k = 0; k < n; k++) obLine(onArc(c, from + sweep * k / n), onArc(c, from + sweep * (k + 1) / n));
+    };
+    circles.forEach(c => { if (c.outline !== false) obArc(c, 0, 360); });
+    (f.sectors || []).forEach(t => { const c = circles[t.circle]; if (!c) return;
+      obArc(c, t.from, norm(t.from, t.to)); [t.from, t.to].forEach(d => obLine([sx(c.x), sy(c.y)], onArc(c, d))); });
+    (f.arcSegments || []).forEach(t => { const c = circles[t.circle]; if (!c) return;
+      obArc(c, t.from, norm(t.from, t.to)); obLine(onArc(c, t.from), onArc(c, t.to)); });
+    (f.arcs || []).forEach(t => { const c = circles[t.circle]; if (c) obArc(c, t.from, norm(t.from, t.to)); });
+    (f.polygons || []).forEach(t => { const d = (t.points || []).map(k => P[k]).filter(Boolean); if (d.length > 2) d.forEach((q, k) => obLine(q, d[(k + 1) % d.length])); });
+    (f.segments || []).forEach(t => obLine(P[t.from], P[t.to]));
+    (f.lines || []).forEach(t => { const a = pts[t.from], b = pts[t.to]; if (!a || !b) return;
+      const dx = b.x - a.x, dy = b.y - a.y, n = Math.hypot(dx, dy) || 1, e = t.extend || 1;
+      obLine([sx(a.x - dx / n * e), sy(a.y - dy / n * e)], [sx(b.x + dx / n * e), sy(b.y + dy / n * e)]); });
+    if (f.axes) {
+      obLine([sx(minX), sy(0)], [sx(maxX), sy(0)]); obLine([sx(0), sy(minY)], [sx(0), sy(maxY)]);
+      if (f.axes.xLabel) ob.boxes.push({ x: sx(maxX) - 16, y: sy(0) - 18, w: 12, h: 11 });
+      if (f.axes.yLabel) ob.boxes.push({ x: sx(0) + 11, y: sy(maxY) + 4, w: 12, h: 11 });
+    }
+    (f.rightAngles || []).forEach(ra => {
+      const o = P[ra.at], a = P[(ra.toward || [])[0]], b = P[(ra.toward || [])[1]]; if (!o || !a || !b) return;
+      const z = ra.size ? ra.size * unit : 14, u = (p) => { const n = Math.hypot(p[0] - o[0], p[1] - o[1]) || 1; return [(p[0] - o[0]) / n * z, (p[1] - o[1]) / n * z]; };
+      const u1 = u(a), u2 = u(b), p3 = [o[0] + u1[0] + u2[0], o[1] + u1[1] + u2[1]];
+      obLine([o[0] + u1[0], o[1] + u1[1]], p3); obLine(p3, [o[0] + u2[0], o[1] + u2[1]]);
+    });
+    (f.angles || []).forEach(an => {
+      const o = P[an.at], a = P[(an.toward || [])[0]], b = P[(an.toward || [])[1]]; if (!an.mark || !o || !a || !b) return;
+      const reach = Math.min(Math.hypot(a[0] - o[0], a[1] - o[1]), Math.hypot(b[0] - o[0], b[1] - o[1]));
+      const A = Math.atan2(a[1] - o[1], a[0] - o[0]); let d = Math.atan2(b[1] - o[1], b[0] - o[0]) - A;
+      while (d <= -Math.PI) d += 2 * Math.PI; while (d > Math.PI) d -= 2 * Math.PI;
+      for (let m = 0; m < Math.min(3, an.mark); m++) { const r = Math.max(13, reach * 0.2) + m * 5, q = (t) => [o[0] + r * Math.cos(A + d * t), o[1] + r * Math.sin(A + d * t)];
+        for (let k = 0; k < 6; k++) obLine(q(k / 6), q((k + 1) / 6)); }
+    });
+    const late = (e) => e.accent ? 1 + (e.step || 0) : 0;
+
     (f.angles || []).forEach(an => {
       const o = P[an.at], a = P[(an.toward || [])[0]], b = P[(an.toward || [])[1]];
       if (!o || !a || !b) return;
@@ -626,7 +746,7 @@ window.FIG = (function () {
       if (an.text) {
         const dir = bisect(o, a, b);
         labels.push({ x: o[0], y: o[1], ux: dir[0], uy: dir[1], text: tx(an.text),
-                      fs: 13, c: '#3b4a5e', d0: Math.max(14, reach * 0.38) + (an.mark ? 6 : 0) });
+                      fs: 13, c: '#3b4a5e', d0: Math.max(14, reach * 0.38) + (an.mark ? 6 : 0), kind: 'angle' });
       }
     });
 
@@ -669,7 +789,7 @@ window.FIG = (function () {
         const rad = mid * Math.PI / 180;
         const q = [sx(c.x + c.r * Math.cos(rad)), sy(c.y + c.r * Math.sin(rad))];
         labels.push({ x: q[0], y: q[1], ux: Math.cos(rad), uy: -Math.sin(rad), text: tx(sd.text),
-                      fs: 13.5, c: sd.accent ? ANS : '#3b4a5e', fw: sd.accent ? 900 : undefined, d0: 17 });
+                      fs: 13.5, c: sd.accent ? ANS : '#3b4a5e', fw: sd.accent ? 900 : undefined, d0: 17, kind: 'arc', late: late(sd) });
         return;
       }
       const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2;
@@ -679,7 +799,7 @@ window.FIG = (function () {
       const sl = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
       const d = awayDir([mx, my], [[(b[0] - a[0]) / sl, (b[1] - a[1]) / sl]], [dx / n, dy / n]);
       labels.push({ x: mx, y: my, ux: d[0], uy: d[1], text: tx(sd.text),
-                    fs: 13.5, c: sd.accent ? ANS : '#3b4a5e', fw: sd.accent ? 900 : undefined, d0: 15 });
+                    fs: 13.5, c: sd.accent ? ANS : '#3b4a5e', fw: sd.accent ? 900 : undefined, d0: 15, kind: 'side', seg: [a, b], late: late(sd) });
     });
 
     const incidentOf = (i) => {
@@ -701,18 +821,17 @@ window.FIG = (function () {
     pts.forEach((p, i) => {
       if (p.accent && !gate.pt(i)) return;
       const q = P[i];
-      g += `<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="3.2" fill="${p.accent ? ANS : INK}"/>`;
+      if (!textOnly(i)) g += `<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="3.2" fill="${p.accent ? ANS : INK}"/>`;
       if (!p.label) return;
       let dx, dy;
       if (typeof p._on === 'number') { const c = circles[p._on]; dx = q[0] - sx(c.x); dy = q[1] - sy(c.y); }
       else { dx = q[0] - cxy[0]; dy = q[1] - cxy[1]; }
+      if (textOnly(i) && /[\u4e00-\u9fff]/.test(p.label)) { dx = 0; dy = 1; }
       let n = Math.hypot(dx, dy);
       if (n < 4) { dx = -1; dy = 1; n = Math.SQRT2; }
-
-      const d = Array.isArray(p.dir) ? p.dir.map(v => v / (Math.hypot(p.dir[0], p.dir[1]) || 1))
-                                     : awayDir(q, incidentOf(i), [dx / n, dy / n]);
+      const d = awayDir(q, incidentOf(i), [dx / n, dy / n]);
       labels.push({ x: q[0], y: q[1], ux: d[0], uy: d[1], text: tx(p.label),
-                    fs: 14, c: p.accent ? ANS : INK, d0: p.d0 || 16 });
+                    fs: 14, c: p.accent ? ANS : INK, d0: 16, late: late(p) });
     });
 
     const isCaption = (t) => /^[（(]/.test(String(t));
@@ -722,6 +841,7 @@ window.FIG = (function () {
       const q = [sx(c.x), sy(c.y)];
       if (isCaption(c.label)) {
         g += T(q[0], capY, tx(c.label), { fs: 14, c: '#3b4a5e' });
+        ob.boxes.push({ x: q[0] - 20, y: capY - 11, w: 40, h: 12 });
         return;
       }
       g += `<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="3.2" fill="${INK}"/>`;
@@ -729,7 +849,7 @@ window.FIG = (function () {
       if (n < 1) { dx = -1; dy = 1; n = Math.SQRT2; }
       labels.push({ x: q[0], y: q[1], ux: dx / n, uy: dy / n, text: tx(c.label), fs: 14, c: INK, d0: 16 });
     });
-    g += placeLabels(labels);
+    g += placeClear(labels, ob);
     return growToLabels(W, H, g);
   }
 

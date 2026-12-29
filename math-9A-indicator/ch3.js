@@ -102,14 +102,6 @@ window.DECK = window.DECK || [];
     + (notes || []).map((t, i) =>
       TX(220, 224 + i * 26, t, { anchor: 'middle', fs: i ? 14 : 15, c: GREY })).join('');
 
-  window.FIGS_REPLACE = window.FIGS_REPLACE || {};
-  {
-    const up = (((window.SOLUTIONS || {})['3-2'] || {})['課P160 第1題'] || {}).fig;
-    const dir = { '$A$': [-0.55, -0.83], '$B$': [-1, 0], '$C$': [1, 0], '$O$': [0, 1] };
-    if (up && up.points) window.FIGS_REPLACE['3-2 課P160 第1題'] = [Object.assign({}, up, {
-      points: up.points.map(p => dir[p.label] ? Object.assign({}, p, { dir: dir[p.label] }) : p) })];
-  }
-
   const V = {
     add: (p, q) => [p[0] + q[0], p[1] + q[1]],
     sub: (p, q) => [p[0] - q[0], p[1] - q[1]],
@@ -1478,7 +1470,7 @@ window.DECK = window.DECK || [];
         visual: (h) => {
           const A = [60, 230], B = [60, 110], Cc = [220, 230], O = V.mid(B, Cc);
           const base = PG([A, B, Cc]) + RA(A, B, Cc, 12) + NM(A, 'A', -10, 12) + NM(B, 'B', -10, -4) + NM(Cc, 'C', 10, 12)
-            + TX(46, 176, '6', { anchor: 'end', fs: 16, c: BLU }) + TX(140, 254, '8', { anchor: 'middle', fs: 16, c: BLU });
+            + TX(68, 176, '6', { fs: 16, c: BLU }) + TX(140, 254, '8', { anchor: 'middle', fs: 16, c: BLU });
           const note = (lines) => lines.map(([t, c], i) => TX(250, 70 + i * 32, t, { fs: 15.5, c })).join('');
           SV.stepper(h, SECVB, [
             { t: '例 1：∠A ＝ 90°，AB ＝ 6，AC ＝ 8。', d: () => SECBG + base },
@@ -1546,10 +1538,10 @@ window.DECK = window.DECK || [];
             { t: '例 3：O 是外心，∠A ＝ 67°。', d: () => SECBG + base + AN(A, B, Cc, 30, BLU, '67°', { lr: 16 }) },
             { t: '以 O 為圓心畫出外接圓。', d: () => SECBG + CI(O, r, { stroke: GRN }) + base + AN(A, B, Cc, 30, BLU, '67°', { lr: 16 }) },
             { t: '∠A 是圓周角、∠BOC 是圓心角，對同一段弧 BC。', d: () => SECBG + CI(O, r, { stroke: GRN }) + `<path d="M${f1(B[0])},${f1(B[1])} A${r},${r} 0 0 0 ${f1(Cc[0])},${f1(Cc[1])}" fill="none" stroke="${AMB}" stroke-width="5"/>`
-                + base + L(O, B, RED, 2.2) + L(O, Cc, RED, 2.2) + AN(A, B, Cc, 30, BLU, '67°', { lr: 16 }) + AN(O, B, Cc, 22, RED, '?', { lr: 14 })
+                + base + L(O, B, RED, 2.2) + L(O, Cc, RED, 2.2) + AN(A, B, Cc, 30, BLU, '67°', { lr: 16 }) + AN(O, B, Cc, 13, RED, '') + TX(140, 178, '?', { anchor: 'middle', fs: 14, c: RED })
                 + note([['圓周角 ∠A', BLU], ['圓心角 ∠BOC', RED], ['同一段弧 BC', AMB]]) },
             { t: '圓心角 ＝ 2 × 圓周角 ＝ 134°。', d: () => SECBG + CI(O, r, { stroke: GRN }) + `<path d="M${f1(B[0])},${f1(B[1])} A${r},${r} 0 0 0 ${f1(Cc[0])},${f1(Cc[1])}" fill="none" stroke="${AMB}" stroke-width="5"/>`
-                + base + L(O, B, RED, 2.2) + L(O, Cc, RED, 2.2) + AN(A, B, Cc, 30, BLU, '67°', { lr: 16 }) + AN(O, B, Cc, 22, RED, '134°', { lr: 16 })
+                + base + L(O, B, RED, 2.2) + L(O, Cc, RED, 2.2) + AN(A, B, Cc, 30, BLU, '67°', { lr: 16 }) + AN(O, B, Cc, 13, RED, '') + TX(140, 178, '134°', { anchor: 'middle', fs: 14, c: RED })
                 + note([['∠BOC ＝ 2∠A', RED], ['　＝ 2 × 67°', INK], ['　＝ 134°', GRN]]) }
           ], { acc: false });
         },
@@ -1577,9 +1569,9 @@ window.DECK = window.DECK || [];
             + NM(A, 'A', -12, 6) + NM(B, 'B', 12, 6) + NM(Cc, 'C', -6, -10) + NM(D, 'D', 10, -8) + NM(O, 'O', 0, 20, RED);
           const note = (lines) => lines.map(([t, c], i) => TX(284, 60 + i * 30, t, { fs: 14.5, c })).join('');
           SV.stepper(h, SECVB, [
-            { t: '例 4：O 在 AB 上，是 △ABC 與 △BCD 的外心，∠D ＝ 130°。', d: () => SECBG + base + AN(D, Cc, B, 22, BLU, '130°', { lr: 18, fs: 12 }) },
-            { t: '畫出外接圓：A、B、C、D 都在圓上。', d: () => SECBG + CI(O, r, { stroke: GRN }) + base + AN(D, Cc, B, 22, BLU, '130°', { lr: 18, fs: 12 }) + note([['四個點都在', GRN], ['圓 O 上', GRN]]) },
-            { t: '圓內接四邊形 ACDB：對角互補。', d: () => SECBG + CI(O, r, { stroke: GRN }) + base + AN(D, Cc, B, 22, BLU, '130°', { lr: 18, fs: 12 }) + AN(A, B, Cc, 28, AMB, '50°', { lr: 14, fs: 12 })
+            { t: '例 4：O 在 AB 上，是 △ABC 與 △BCD 的外心，∠D ＝ 130°。', d: () => SECBG + base + AN(D, Cc, B, 12, BLU, '130°', { lr: 14, fs: 11.5 }) },
+            { t: '畫出外接圓：A、B、C、D 都在圓上。', d: () => SECBG + CI(O, r, { stroke: GRN }) + base + AN(D, Cc, B, 12, BLU, '130°', { lr: 14, fs: 11.5 }) + note([['四個點都在', GRN], ['圓 O 上', GRN]]) },
+            { t: '圓內接四邊形 ACDB：對角互補。', d: () => SECBG + CI(O, r, { stroke: GRN }) + base + AN(D, Cc, B, 12, BLU, '130°', { lr: 14, fs: 11.5 }) + AN(A, B, Cc, 28, AMB, '50°', { lr: 14, fs: 12 })
                 + note([['∠A ＋ ∠D ＝ 180°', AMB], ['∠A ＝ 50°', AMB]]) },
             { t: 'OC ＝ OA（半徑）：等腰三角形求 ∠COA。', d: () => SECBG + CI(O, r, { stroke: GRN }) + PG([O, A, Cc], { fill: 'rgba(225,29,72,.10)', stroke: 'none' }) + base + L(O, Cc, RED, 2.2)
                 + AN(A, B, Cc, 28, AMB, '50°', { lr: 14, fs: 12 }) + AN(O, Cc, A, 22, RED, '80°', { lr: 14, fs: 12 })

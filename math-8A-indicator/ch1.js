@@ -2007,7 +2007,7 @@ window.DECK = window.DECK || [];
                 + TX(132, 93, '① 先算這個乘法', { anchor: 'middle', fs: 15, c: VIO })
                 + BOX(246, 66, 160, 40, { r: 10, fill: 'rgba(225,29,72,.07)', stroke: RED, sw: 2 })
                 + TX(326, 93, '② 再處理減號', { anchor: 'middle', fs: 15, c: RED }) },
-            { t: '先乘：四格填滿 → \\(x^2+5x+6\\)。',
+            { t: '先乘：四格填滿 → x² ＋ 5x ＋ 6。',
               d: () => TX(220, 142, '(x ＋ 2)(x ＋ 3) ＝ x² ＋ 3x ＋ 2x ＋ 6', { anchor: 'middle', fs: 17, c: VIO })
                 + TX(220, 172, '＝ x² ＋ 5x ＋ 6', { anchor: 'middle', fs: 19, c: VIO }) },
             { t: '再減：減號<b>發給括號裡每一項</b>，然後合併同類項。',

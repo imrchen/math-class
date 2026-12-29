@@ -1807,7 +1807,7 @@ window.DECK = window.DECK || [];
         visual: (h) => {
           const row = (y, txt, fs, c) => TX(220, y, txt, { anchor: 'middle', fs: fs || 17, c: c || INK });
           SV.stepper(h, '0 0 440 268', [
-            { t: '題目：\\(3x^2-5x+7\\) 減去 \\(x^2-4x\\)。先原樣抄下來。',
+            { t: '題目：3x² − 5x ＋ 7 減去 x² − 4x。先原樣抄下來。',
               d: () => row(70, '(3x² − 5x + 7) − (x² − 4x)', 19) },
             { t: '錯誤示範：只把第一項變號，−4x 照抄。<b>這是最常見的失分點</b>。',
               d: () => row(70, '(3x² − 5x + 7) − (x² − 4x)', 19) +

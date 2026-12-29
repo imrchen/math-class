@@ -122,6 +122,11 @@ window.DECK = window.DECK || [];
     `<path d="M${cx},${cy} L${P(cx, cy, r, d0).map(v => v.toFixed(1)).join(',')} A${r},${r} 0 ${((d1 - d0 + 360) % 360) > 180 ? 1 : 0} 0 ${P(cx, cy, r, d1).map(v => v.toFixed(1)).join(',')} Z"`
     + ` fill="${o.fill || 'rgba(124,58,237,.14)'}" stroke="${o.stroke || VIO}" stroke-width="${o.sw || 2.2}"/>`;
   const DOT = (p, col, r) => `<circle cx="${p[0]}" cy="${p[1]}" r="${r || 4.4}" fill="#fff" stroke="${col || INK}" stroke-width="2.4"/>`;
+
+  const NAME = (cx, cy, r, deg, name, col, gap) => { const q = P(cx, cy, r + (gap || 17), deg); return TX(+q[0].toFixed(1), +(q[1] + 5).toFixed(1), name, { anchor: 'middle', fs: 14, c: col || INK }); };
+
+  const INANG = (V, a, b, r, col, label, o) => { let d0 = SV.angleOf(V[0], V[1], a[0], a[1]), d1 = SV.angleOf(V[0], V[1], b[0], b[1]);
+    if (((d1 - d0) % 360 + 360) % 360 > 180) [d0, d1] = [d1, d0]; return SV.angle(V[0], V[1], r, d0, d1, col, label || '', o); };
   const SEG = (p, q, col, w, dash) => SV.seg(p[0], p[1], q[0], q[1], col || INK, w || 2.4, dash || '');
 
   const BOARD = (x, y, hi) => {
@@ -209,13 +214,13 @@ window.DECK = window.DECK || [];
                 + TX(300, 120, '弧長、扇形面積', { anchor: 'middle', fs: 17, c: INK })
                 + TX(300, 152, '兩個公式的', { anchor: 'middle', fs: 15, c: GREY })
                 + TX(300, 180, '倍率是同一個', { anchor: 'middle', fs: 15, c: GREY }) },
-            { t: '後半在<b>比大小</b>：距離 \\(d\\) 和半徑 \\(r\\)，誰比較大。',
+            { t: '後半在<b>比大小</b>：距離 d 和半徑 r，誰比較大。',
               d: () => SECBG + TX(220, 32, '後半：比距離', { anchor: 'middle', fs: 16, c: GREY })
                 + CIRC(120, 152, 62, { stroke: BLU })
                 + DOT([120, 152], INK, 3.6) + TX(120, 142, 'O', { anchor: 'middle', fs: 13, c: GREY })
                 + DOT([206, 120], RED) + TX(214, 116, 'd ＞ r：外面', { fs: 14, c: RED })
-                + DOT(P(120, 152, 62, 235), GRN) + TX(60, 214, 'd ＝ r：在圓上', { fs: 14, c: GRN })
-                + DOT([104, 176], AMB) + TX(64, 186, 'd ＜ r', { anchor: 'end', fs: 14, c: AMB })
+                + DOT(P(120, 152, 62, 270), GRN) + TX(120, 238, 'd ＝ r：在圓上', { anchor: 'middle', fs: 14, c: GRN })
+                + DOT([96, 176], AMB) + TX(105, 181, 'd ＜ r', { fs: 14, c: AMB })
                 + TX(300, 214, '點是這樣、直線也是這樣', { anchor: 'middle', fs: 15, c: INK })
                 + TX(300, 244, '差別只在 d 從哪裡量起', { anchor: 'middle', fs: 14, c: GREY }) },
             { t: '整節就這兩件事，加一個萬用動作。',
@@ -364,7 +369,7 @@ window.DECK = window.DECK || [];
             }
             s += DOT([cx, cy], INK, 3.8) + TX(cx, cy - 10, 'O', { anchor: 'middle', fs: 13, c: GREY });
             s += DOT(A, INK) + DOT(B, INK);
-            s += TX(A[0] - 14, A[1] + 6, 'A', { fs: 15, c: INK }) + TX(B[0] + 6, B[1] + 6, 'B', { fs: 15, c: INK });
+            s += TX(A[0] - 20, A[1] + 9, 'A', { fs: 15, c: INK }) + TX(B[0] + 9, B[1] + 9, 'B', { fs: 15, c: INK });
             const NOTE = ['弦 AB：兩點之間的<直線段>', '弧 AB：兩點之間的<那段圓周>',
               '弓形：弦和弧圍起來的那一塊', '圓心角：頂點在圓心 O 上', '扇形：兩條半徑 ＋ 一段弧'];
             s += TX(220, 268, NOTE[i].replace('<', '').replace('>', ''), { anchor: 'middle', fs: 17, c: INK });
@@ -397,10 +402,10 @@ window.DECK = window.DECK || [];
           s += cell(14, 44, true, (x, y) => SECT(x, y + 14, 40, 60, 160, { fill: 'rgba(5,150,105,.16)', stroke: GRN }), '扇形');
 
           s += cell(156, 44, false, (x, y) =>
-            `<path d="${ARCP(x, y + 14, 40, 200, 340)} Z" fill="rgba(225,29,72,.10)" stroke="${RED}" stroke-width="2"/>`, '弓形');
+            `<path d="${ARCP(x, y - 24, 40, 200, 340)} Z" fill="rgba(225,29,72,.10)" stroke="${RED}" stroke-width="2"/>`, '弓形');
 
           s += cell(298, 44, false, (x, y) =>
-            `<path d="${ARCP(x, y + 16, 44, 210, 330)} A56,56 0 0 1 ${P(x, y + 16, 44, 210).map(v => v.toFixed(1)).join(',')} Z" fill="rgba(225,29,72,.10)" stroke="${RED}" stroke-width="2"/>`, '彎月形');
+            `<path d="${ARCP(x, y - 28, 44, 210, 330)} A56,56 0 0 1 ${P(x, y - 28, 44, 210).map(v => v.toFixed(1)).join(',')} Z" fill="rgba(225,29,72,.10)" stroke="${RED}" stroke-width="2"/>`, '彎月形');
           s += BOX(40, 176, 360, 92, { r: 12, fill: '#fbfcfe', stroke: '#dce3ee', sw: 1.6 });
           s += TX(220, 204, '判斷只問兩句', { anchor: 'middle', fs: 16, c: GREY });
           s += TX(220, 232, '① 兩條直的邊，是不是都從圓心出發？', { anchor: 'middle', fs: 16, c: INK });
@@ -426,7 +431,7 @@ window.DECK = window.DECK || [];
           const draw = () => {
             const k = +h.querySelector('#ks').value / 10;
             h.querySelector('#kv').textContent = k.toFixed(1);
-            const a = 46 * k, r = 44 * k;
+            const a = 46 * k, r = 36 * k;
             let s = '';
 
             s += BOX(112 - a / 2, 128 - a / 2, a, a, { r: 3, fill: 'rgba(37,99,235,.08)', stroke: BLU, sw: 2.4 });
@@ -435,7 +440,7 @@ window.DECK = window.DECK || [];
 
             s += CIRC(320, 128, r, { fill: 'rgba(124,58,237,.08)', stroke: VIO, sw: 2.4 });
             s += SEG([320 - r, 128], [320 + r, 128], VIO, 3);
-            s += TX(320, 128 + r + 20, '直徑 ' + (4 * k).toFixed(1), { anchor: 'middle', fs: 14, c: VIO });
+            s += TX(320, 128 + r + 15, '直徑 ' + (4 * k).toFixed(1), { anchor: 'middle', fs: 14, c: VIO });
             s += TX(320, 42, '圓', { anchor: 'middle', fs: 15, c: GREY });
 
             s += BOX(14, 200, 200, 70, { r: 12, fill: 'rgba(37,99,235,.06)', stroke: BLU, sw: 2 });
@@ -474,8 +479,8 @@ window.DECK = window.DECK || [];
             s += SECT(cx, cy, r, 90, 90 + x, { fill: 'rgba(124,58,237,.10)', stroke: '#cfc0f0', sw: 1.6 });
             s += ARC2(cx, cy, r, 90, 90 + x, AMB, 6);
             s += DOT([cx, cy], INK, 3.6);
-            s += SV.angle(cx, cy, 30, 90, 90 + x, RED, x + '°', { fs: 14, lr: 14 });
-            s += TX(cx, cy + r + 34, '半徑 r', { anchor: 'middle', fs: 14, c: GREY });
+            s += SV.angle(cx, cy, 30, 90, 90 + x, RED, x + '°', { fs: 14, lr: x >= 120 ? 22 : 14 });
+            s += TX(cx + 9, cy - r / 2 + 5, '半徑 r', { fs: 14, c: GREY });
             const g = (a, b) => { while (b) { [a, b] = [b, a % b]; } return a; };
             const G = g(x, 360);
             s += BOX(258, 52, 170, 74, { r: 12, fill: 'rgba(217,119,6,.07)', stroke: AMB, sw: 2 });
@@ -556,13 +561,13 @@ window.DECK = window.DECK || [];
                 + TX(270, 96, '弧長 ＝ 4π', { fs: 18, c: AMB })
                 + TX(270, 132, '圓心角 ＝ ?', { fs: 18, c: RED })
                 + TX(220, 258, '不要直接套——先算整圈', { anchor: 'middle', fs: 16, c: GREY }) },
-            { t: '第一步：<b>整個圓周長</b> ＝ \\(2\\pi\\times8=16\\pi\\)。',
+            { t: '第一步：<b>整個圓周長</b> ＝ 2π × 8 ＝ 16π。',
               d: () => CIRC(cx, cy, r, { stroke: BLU, sw: 3 }) + DOT([cx, cy], INK, 3.6)
                 + BOX(240, 70, 180, 60, { r: 11, fill: 'rgba(37,99,235,.07)', stroke: BLU, sw: 2 })
                 + TX(330, 96, '整圈周長', { anchor: 'middle', fs: 14, c: GREY })
                 + TX(330, 122, '2π × 8 ＝ 16π', { anchor: 'middle', fs: 18, c: BLU })
                 + TX(220, 246, '這一步先算完，後面才不會亂', { anchor: 'middle', fs: 15, c: GREY }) },
-            { t: '第二步：\\(4\\pi\\) 是 \\(16\\pi\\) 的<b>四分之一</b>。',
+            { t: '第二步：4π 是 16π 的<b>四分之一</b>。',
               d: () => CIRC(cx, cy, r, { stroke: '#d3dae6', dash: '5 5' })
                 + SECT(cx, cy, r, 90, 180, { fill: 'rgba(217,119,6,.14)', stroke: AMB })
                 + DOT([cx, cy], INK, 3.6)
@@ -570,7 +575,7 @@ window.DECK = window.DECK || [];
                 + TX(330, 96, '4π ÷ 16π', { anchor: 'middle', fs: 15, c: GREY })
                 + TX(330, 122, '＝ 1/4', { anchor: 'middle', fs: 20, c: AMB })
                 + TX(220, 246, 'π 上下消掉，剩下 4 ÷ 16', { anchor: 'middle', fs: 15, c: GREY }) },
-            { t: '第三步：四分之一圈就是 \\(360\\div4=\\) <b>90°</b>。',
+            { t: '第三步：四分之一圈就是 360 ÷ 4 ＝ <b>90°</b>。',
               d: () => CIRC(cx, cy, r, { stroke: '#d3dae6', dash: '5 5' })
                 + SECT(cx, cy, r, 90, 180, { fill: 'rgba(5,150,105,.14)', stroke: GRN })
                 + DOT([cx, cy], INK, 3.6)
@@ -606,8 +611,9 @@ window.DECK = window.DECK || [];
             let s = CIRC(cx, cy, r, { fill: 'rgba(37,99,235,.05)', stroke: BLU, sw: 2.4 });
             s += DOT([cx, cy], INK, 3.8) + TX(cx - 4, cy - 12, 'O', { anchor: 'end', fs: 14, c: GREY });
             s += SEG([cx, cy], [px, cy], state[1], 3, '5 4');
-            s += DOT([px, cy], state[1], 5.4) + TX(px, cy - 16, 'P', { anchor: 'middle', fs: 15, c: state[1] });
-            s += TX((cx + px) / 2, cy + 22, 'd ＝ ' + d, { anchor: 'middle', fs: 15, c: state[1] });
+            s += DOT([px, cy], state[1], 5.4)
+              + (d === R ? TX(px + 11, cy - 8, 'P', { fs: 15, c: state[1] }) : TX(px, cy - 16, 'P', { anchor: 'middle', fs: 15, c: state[1] }));
+            s += TX(Math.min((cx + px) / 2, cx + 46), cy + 22, 'd ＝ ' + d, { anchor: 'middle', fs: 15, c: state[1] });
             s += SEG([cx, cy], [cx, cy - r], BLU, 3);
             s += TX(cx - 8, cy - r / 2, 'r ＝ 5', { anchor: 'end', fs: 14, c: BLU });
             s += BOX(90, 228, 260, 48, { r: 12, fill: 'rgba(0,0,0,.02)', stroke: state[1], sw: 2.2 });
@@ -636,7 +642,7 @@ window.DECK = window.DECK || [];
           const draw = () => {
             const d = +h.querySelector('#ds').value;
             h.querySelector('#dv').textContent = d;
-            const cx = 220, cy = 118, R = 5, u = 17, r = R * u;
+            const cx = 220, cy = 96, R = 5, u = 16, r = R * u;
             const ly = cy + d * u;
             const st = d > R ? ['不相交', RED, '0 個交點'] : d === R ? ['相切', GRN, '1 個交點（切點）'] : ['相割', AMB, '2 個交點'];
             let s = CIRC(cx, cy, r, { fill: 'rgba(37,99,235,.05)', stroke: BLU, sw: 2.4 });
@@ -645,15 +651,15 @@ window.DECK = window.DECK || [];
 
             s += SEG([cx, cy], [cx, ly], st[1], 2.6, '5 4');
             s += SV.rightAngle(cx, ly, 0, 90, 11, '#7b8699');
-            s += TX(cx + 10, (cy + ly) / 2 + 5, 'd ＝ ' + d, { fs: 15, c: st[1] });
+            s += TX(cx + (d === 2 ? 18 : 9), Math.min((cy + ly) / 2, cy + 40) + 5, 'd ＝ ' + d, { fs: 15, c: st[1] });
             if (d < R) {
               const dx = Math.sqrt(r * r - (d * u) * (d * u));
               s += DOT([cx - dx, ly], AMB, 5) + DOT([cx + dx, ly], AMB, 5);
             } else if (d === R) s += DOT([cx, ly], GRN, 5.6);
             s += TX(400, ly - 12, 'L', { anchor: 'end', fs: 15, c: st[1] });
-            s += BOX(80, 228, 280, 48, { r: 12, fill: 'rgba(0,0,0,.02)', stroke: st[1], sw: 2.2 });
-            s += TX(220, 259, st[0] + '　' + st[2], { anchor: 'middle', fs: 18, c: st[1] });
-            h.querySelector('#fig').innerHTML = svg('0 0 440 286', s);
+            s += BOX(80, 238, 280, 48, { r: 12, fill: 'rgba(0,0,0,.02)', stroke: st[1], sw: 2.2 });
+            s += TX(220, 269, st[0] + '　' + st[2], { anchor: 'middle', fs: 18, c: st[1] });
+            h.querySelector('#fig').innerHTML = svg('0 0 440 294', s);
           };
           h.querySelector('#ds').oninput = draw;
           draw();
@@ -701,7 +707,7 @@ window.DECK = window.DECK || [];
                 + TX(cx - 6, cy + 4, 'O', { anchor: 'end', fs: 14, c: GREY })
                 + TX(A[0] - 6, A[1] - 10, 'A', { anchor: 'end', fs: 15, c: VIO })
                 + TX(Pp[0] + 8, Pp[1] + 4, 'P', { fs: 15, c: INK })
-                + TX(132, 134, '半徑（股）', { anchor: 'end', fs: 13.5, c: RED })
+                + TX(138, 128, '半徑', { anchor: 'end', fs: 13.5, c: RED }) + TX(144, 145, '（股）', { anchor: 'end', fs: 13.5, c: RED })
                 + TX(276, 116, '切線段（股）', { anchor: 'middle', fs: 13.5, c: VIO })
                 + TX(250, 184, '斜邊 OP', { anchor: 'middle', fs: 13.5, c: GRN })
                 + BOX(66, 226, 308, 40, { r: 11, fill: 'rgba(5,150,105,.09)', stroke: GRN, sw: 2.2 })
@@ -791,7 +797,7 @@ window.DECK = window.DECK || [];
                 + SV.rightAngle(M[0], M[1], 0, 90, 12, '#7b8699')
                 + DOT([cx, cy], INK, 3.6) + DOT(A, INK) + DOT(B, INK) + DOT(M, AMB, 4.6)
                 + TX(cx - 6, cy - 8, 'O', { anchor: 'end', fs: 14, c: GREY })
-                + TX(A[0] - 14, A[1] + 6, 'A', { fs: 15, c: INK }) + TX(B[0] + 6, B[1] + 6, 'B', { fs: 15, c: INK })
+                + TX(A[0] - 21, A[1] + 8, 'A', { fs: 15, c: INK }) + TX(B[0] + 11, B[1] + 8, 'B', { fs: 15, c: INK })
                 + TX(M[0] + 6, M[1] + 20, 'M', { fs: 14, c: AMB })
                 + TX(cx + 10, cy + 30, '弦心距', { fs: 14, c: AMB })
                 + TX(220, 252, '弦心距一定垂直，而且把弦切成兩半', { anchor: 'middle', fs: 16, c: INK }) },
@@ -801,7 +807,7 @@ window.DECK = window.DECK || [];
                 + SV.rightAngle(M[0], M[1], 0, 90, 12, '#7b8699')
                 + SV.ticks(A[0], A[1], M[0], M[1], 1, RED) + SV.ticks(M[0], M[1], B[0], B[1], 1, RED)
                 + DOT([cx, cy], INK, 3.6) + DOT(M, AMB, 4.6)
-                + TX(A[0] - 14, A[1] + 6, 'A', { fs: 15, c: INK }) + TX(B[0] + 6, B[1] + 6, 'B', { fs: 15, c: INK })
+                + TX(A[0] - 21, A[1] + 8, 'A', { fs: 15, c: INK }) + TX(B[0] + 11, B[1] + 8, 'B', { fs: 15, c: INK })
                 + TX(220, 252, '兩個紅記號：AM 和 MB 一樣長', { anchor: 'middle', fs: 16, c: RED }) },
             { t: '半徑、弦心距、<b>半條弦</b>組成直角三角形——<b>半徑是斜邊</b>。',
               d: () => CIRC(cx, cy, r, { stroke: '#dce3ee' })
@@ -810,8 +816,8 @@ window.DECK = window.DECK || [];
                 + SEG([cx, cy], B, GRN, 3.4)
                 + DOT([cx, cy], INK, 3.6) + DOT(M, AMB, 4.6) + DOT(B, INK)
                 + TX(cx + 8, cy + 30, 'd', { fs: 16, c: AMB })
-                + TX((M[0] + B[0]) / 2, M[1] + 22, '半條弦', { anchor: 'middle', fs: 14, c: VIO })
-                + TX(cx + 52, cy + 20, 'r（斜邊）', { fs: 14, c: GRN })
+                + TX(M[0] + 22, M[1] + 18, '半條弦', { anchor: 'middle', fs: 14, c: VIO })
+                + TX(cx + 14, cy - 5, 'r（斜邊）', { fs: 14, c: GRN })
                 + TX(220, 252, '別把半徑當股——它是斜邊', { anchor: 'middle', fs: 16, c: RED }) },
             { t: '畢氏算出來的是<b>半條</b>，最後<b>乘 2</b> 才是整條弦。',
               d: () => BOX(30, 40, 380, 52, { r: 12, fill: '#fff', stroke: GREY, sw: 1.8 })
@@ -1226,7 +1232,7 @@ window.DECK = window.DECK || [];
                 + SEG(Q, A, GRN, 2.8) + SEG(Q, B, GRN, 2.8)
                 + DOT([cx, cy], VIO, 4.6) + DOT(Q, GRN, 4.6) + DOT(A, INK) + DOT(B, INK)
                 + TX(cx + 8, cy - 8, 'O', { fs: 13, c: VIO }) + TX(Q[0] + 8, Q[1] - 6, 'C', { fs: 14, c: GRN })
-                + TX(A[0] - 14, A[1] + 6, 'A', { fs: 14, c: INK }) + TX(B[0] + 6, B[1] + 6, 'B', { fs: 14, c: INK })
+                + TX(A[0] - 20, A[1] + 9, 'A', { fs: 14, c: INK }) + TX(B[0] + 10, B[1] + 10, 'B', { fs: 14, c: INK })
                 + TX(258, 86, '紫色：頂點在圓心', { fs: 15, c: VIO })
                 + TX(258, 118, '＝ 圓心角', { fs: 16, c: VIO })
                 + TX(258, 168, '綠色：頂點在圓上', { fs: 15, c: GRN })
@@ -1303,8 +1309,8 @@ window.DECK = window.DECK || [];
           s += ARC2(cx, cy, R1, d0, d1, AMB, 7) + ARC2(cx, cy, R2, d0, d1, GRN, 7);
           s += SV.angle(cx, cy, 26, d0, d1, VIO, '50°', { fs: 13.5, lr: 12 });
           s += DOT([cx, cy], INK, 3.6);
-          s += TX(cx + 96, cy - 78, '大圓 r＝5', { fs: 14, c: AMB });
-          s += TX(cx + 62, cy - 48, '小圓 r＝3', { fs: 14, c: GRN });
+          s += TX(cx, cy + 79, '大圓 r＝5', { anchor: 'middle', fs: 14, c: AMB });
+          s += TX(cx, cy + 34, '小圓 r＝3', { anchor: 'middle', fs: 14, c: GRN });
           s += BOX(252, 60, 174, 66, { r: 11, fill: 'rgba(5,150,105,.07)', stroke: GRN, sw: 2 });
           s += TX(339, 86, '度數比', { anchor: 'middle', fs: 15, c: GREY });
           s += TX(339, 114, '50° : 50° ＝ 1 : 1', { anchor: 'middle', fs: 17, c: GRN });
@@ -1343,13 +1349,12 @@ window.DECK = window.DECK || [];
             s += SEG([cx, cy], A, '#cfc0f0', 2.4) + SEG([cx, cy], B, '#cfc0f0', 2.4);
             s += SV.angle(cx, cy, 24, d0, d1, VIO, x + '°', { fs: 13, lr: 11 });
             s += SEG(Q, A, GRN, 3) + SEG(Q, B, GRN, 3);
-            s += SV.angle(Q[0], Q[1], 30, SV.angleOf(Q[0], Q[1], B[0], B[1]), SV.angleOf(Q[0], Q[1], A[0], A[1]), GRN, (x / 2) + '°', { fs: 14, lr: 14 });
+            s += INANG(Q, A, B, 30, GRN) + TX(cx, 132, (x / 2) + '°', { anchor: 'middle', fs: 13, c: GRN });
             s += DOT([cx, cy], INK, 3.4) + DOT(Q, GRN, 4.8) + DOT(A, INK) + DOT(B, INK);
-            s += TX(Q[0] + 8, Q[1] - 8, 'C', { fs: 14, c: GRN });
-            s += TX(A[0] - 14, A[1] + 8, 'A', { fs: 14, c: INK }) + TX(B[0] + 6, B[1] + 8, 'B', { fs: 14, c: INK });
-            s += BOARD(240, 78, 1);
-            s += TX(220, 256, '弧 ' + x + '° → 圓周角 ' + (x / 2) + '°', { anchor: 'middle', fs: 18, c: GRN });
-            h.querySelector('#fig').innerHTML = svg('0 0 440 272', s);
+            s += NAME(cx, cy, r, 90, 'C', GRN) + NAME(cx, cy, r, d0, 'A', INK, 19) + NAME(cx, cy, r, d1, 'B', INK, 19);
+            s += BOARD(244, 78, 1);
+            s += TX(260, 262, '弧 ' + x + '° → 圓周角 ' + (x / 2) + '°', { anchor: 'middle', fs: 18, c: GRN });
+            h.querySelector('#fig').innerHTML = svg('0 0 520 276', s);
           };
           h.querySelector('#as').oninput = draw;
           draw();
@@ -1386,10 +1391,9 @@ window.DECK = window.DECK || [];
             s += ARC2(cx, cy, r, d1, d0, '#f6cdd8', 6);
             s += ARC2(cx, cy, r, d0, d1, RED, 7);
             s += SEG(Q, A, RED, 3.4) + SEG(Q, B, RED, 3.4);
-            s += SV.angle(Q[0], Q[1], 28, SV.angleOf(Q[0], Q[1], B[0], B[1]), SV.angleOf(Q[0], Q[1], A[0], A[1]), RED, '', { w: 2.4 });
+            s += INANG(Q, A, B, 28, RED, '', { w: 2.4 });
             s += DOT(Q, RED, 5) + DOT(A, INK) + DOT(B, INK);
-            s += TX(Q[0] + (cdeg === 140 ? -8 : 8), Q[1] - 8, 'C', { anchor: cdeg === 140 ? 'end' : 'start', fs: 15, c: RED });
-            s += TX(A[0] - 14, A[1] + 8, 'A', { fs: 14, c: INK }) + TX(B[0] + 6, B[1] + 8, 'B', { fs: 14, c: INK });
+            s += NAME(cx, cy, r, cdeg, 'C', RED, 19) + NAME(cx, cy, r, d0, 'A', INK, 19) + NAME(cx, cy, r, d1, 'B', INK, 19);
             s += TX(220, 250, '紅色粗的那段＝角對的弧（不含 C）', { anchor: 'middle', fs: 16, c: RED });
             s += TX(220, 278, 'C 怎麼移都一樣——它對的永遠是下面那段', { anchor: 'middle', fs: 14, c: GREY });
             h.querySelector('#fig').innerHTML = svg('0 0 440 292', s);
@@ -1418,14 +1422,14 @@ window.DECK = window.DECK || [];
           [60, 95, 135].forEach((dg, i) => {
             const Q = P(cx, cy, r, dg);
             s += SEG(Q, A, COL[i], 2.6) + SEG(Q, B, COL[i], 2.6);
-            s += SV.angle(Q[0], Q[1], 24, SV.angleOf(Q[0], Q[1], B[0], B[1]), SV.angleOf(Q[0], Q[1], A[0], A[1]), COL[i], '', { w: 2.2 });
+            s += INANG(Q, A, B, 24, COL[i], '', { w: 2.2 });
             s += DOT(Q, COL[i], 4.4);
           });
           s += DOT(A, INK) + DOT(B, INK);
-          s += TX(A[0] - 14, A[1] + 8, 'A', { fs: 14, c: INK }) + TX(B[0] + 6, B[1] + 8, 'B', { fs: 14, c: INK });
-          s += TX(220, 252, '三個角都對琥珀色那段弧 → 三個一樣大', { anchor: 'middle', fs: 17, c: INK });
-          s += TX(220, 278, '頂點換位置不影響，因為弧沒有換', { anchor: 'middle', fs: 14, c: GREY });
-          h.innerHTML = svg('0 0 440 292', s);
+          s += NAME(cx, cy, r, d0, 'A', INK, 19) + NAME(cx, cy, r, d1, 'B', INK, 19);
+          s += TX(220, 264, '三個角都對琥珀色那段弧 → 三個一樣大', { anchor: 'middle', fs: 17, c: INK });
+          s += TX(220, 288, '頂點換位置不影響，因為弧沒有換', { anchor: 'middle', fs: 14, c: GREY });
+          h.innerHTML = svg('0 0 440 298', s);
         },
         caption: '三個不同顏色的角<b>度數完全一樣</b>——它們對的是同一段弧。'
       },
@@ -1446,17 +1450,16 @@ window.DECK = window.DECK || [];
           const draw = () => {
             const i = +h.querySelector('#ps').value;
             h.querySelector('#pv').textContent = i + 1;
-            const cx = 140, cy = 150, r = 80;
+            const cx = 140, cy = 128, r = 80, qd = [40, 70, 110, 145][i];
             const A = P(cx, cy, r, 180), B = P(cx, cy, r, 0);
-            const Q = P(cx, cy, r, [40, 70, 110, 145][i]);
+            const Q = P(cx, cy, r, qd);
             let s = CIRC(cx, cy, r, { stroke: '#d3dae6' });
             s += ARC2(cx, cy, r, 180, 360, AMB, 7);
             s += SEG(A, B, VIO, 3.4);
             s += SEG(Q, A, GRN, 3) + SEG(Q, B, GRN, 3);
             s += SV.rightAngle(Q[0], Q[1], SV.angleOf(Q[0], Q[1], B[0], B[1]), SV.angleOf(Q[0], Q[1], A[0], A[1]), 15, '#7b8699');
             s += DOT([cx, cy], INK, 3.4) + DOT(A, INK) + DOT(B, INK) + DOT(Q, GRN, 4.8);
-            s += TX(A[0] - 14, A[1] + 6, 'A', { fs: 14, c: INK }) + TX(B[0] + 6, B[1] + 6, 'B', { fs: 14, c: INK });
-            s += TX(Q[0] + 6, Q[1] - 8, 'C', { fs: 14, c: GRN });
+            s += NAME(cx, cy, r, 180, 'A') + NAME(cx, cy, r, 0, 'B') + NAME(cx, cy, r, qd, 'C', GRN);
             s += TX(cx, cy + 22, '直徑', { anchor: 'middle', fs: 14, c: VIO });
             s += TX(cx, cy + r + 26, '下半圈 ＝ 180°', { anchor: 'middle', fs: 14, c: AMB });
             s += BOX(248, 88, 180, 96, { r: 12, fill: 'rgba(5,150,105,.08)', stroke: GRN, sw: 2.2 });
@@ -1492,8 +1495,7 @@ window.DECK = window.DECK || [];
           s += ARC2(cx, cy, r, a0, a0 + gap, GRN, 7);
           s += ARC2(cx, cy, r, a1 - gap, a1, GRN, 7);
           s += DOT(A, INK) + DOT(B, INK) + DOT(Cc, INK) + DOT(D, INK);
-          s += TX(A[0] - 14, A[1] + 4, 'A', { fs: 14, c: INK }) + TX(B[0] + 6, B[1] + 4, 'B', { fs: 14, c: INK });
-          s += TX(Cc[0] - 16, Cc[1] + 12, 'C', { fs: 14, c: INK }) + TX(D[0] + 6, D[1] + 12, 'D', { fs: 14, c: INK });
+          s += NAME(cx, cy, r, a0, 'A', INK, 19) + NAME(cx, cy, r, a1, 'B', INK, 19) + NAME(cx, cy, r, a0 + gap, 'C', INK, 19) + NAME(cx, cy, r, a1 - gap, 'D', INK, 19);
           s += SV.ticks(A[0], A[1], Cc[0], Cc[1], 1, RED) + SV.ticks(B[0], B[1], D[0], D[1], 1, RED);
           s += TX(220, 258, '兩段綠色的弧一樣長（紅記號）', { anchor: 'middle', fs: 17, c: GRN });
           s += TX(220, 284, '⚠ 是左右兩側那兩段，不是上下那兩段', { anchor: 'middle', fs: 14, c: RED });
@@ -1515,33 +1517,35 @@ window.DECK = window.DECK || [];
           const cx = 152, cy = 146, r = 86;
           const deg = [140, 220, 320, 50];
           const V = deg.map(d => P(cx, cy, r, d));
+
+          const arcBCD = (col) => ARC2(cx, cy, r, deg[1], deg[3], col, 7), arcDAB = (col) => ARC2(cx, cy, r, deg[3], deg[1], col, 7);
+          const names = (hi, col) => 'ABCD'.split('').map((n, i) => NAME(cx, cy, r, deg[i], n, i === hi ? col : INK, 20)).join('');
           SV.stepper(h, '0 0 440 282', [
             { t: '四個頂點都在圓上，叫<b>圓內接四邊形</b>。',
               d: () => CIRC(cx, cy, r, { stroke: '#d3dae6' })
                 + SV.poly(V, 'rgba(37,99,235,.06)', BLU, 2.4)
                 + V.map((p, i) => DOT(p, INK)).join('')
-                + TX(V[0][0] - 14, V[0][1], 'A', { fs: 14, c: INK }) + TX(V[1][0] - 8, V[1][1] + 18, 'B', { fs: 14, c: INK })
-                + TX(V[2][0] + 6, V[2][1] + 16, 'C', { fs: 14, c: INK }) + TX(V[3][0] + 6, V[3][1], 'D', { fs: 14, c: INK })
+                + names(-1)
                 + TX(220, 262, '四個點都在圓上', { anchor: 'middle', fs: 16, c: GREY }) },
-            { t: '\\(\\angle A\\) 對的是<b>不含 A</b> 的那段弧（B→C→D）。',
+            { t: '∠A 對的是<b>不含 A</b> 的那段弧（B→C→D）。',
               d: () => CIRC(cx, cy, r, { stroke: '#d3dae6' })
-                + ARC2(cx, cy, r, deg[3], deg[1], AMB, 7)
+                + arcBCD(AMB)
                 + SV.poly(V, 'rgba(37,99,235,.04)', '#c9d3e2', 2)
                 + SEG(V[0], V[1], AMB, 3) + SEG(V[0], V[3], AMB, 3)
                 + V.map(p => DOT(p, INK)).join('')
-                + TX(V[0][0] - 14, V[0][1], 'A', { fs: 14, c: AMB })
+                + INANG(V[0], V[1], V[3], 22, AMB) + names(0, AMB)
                 + TX(300, 120, '∠A ＝ 那段弧 ÷ 2', { fs: 16, c: AMB }) },
-            { t: '\\(\\angle C\\) 對的是<b>另外那一段</b>（D→A→B）。兩段合起來是整圈。',
+            { t: '∠C 對的是<b>另外那一段</b>（D→A→B）。兩段合起來是整圈。',
               d: () => CIRC(cx, cy, r, { stroke: '#d3dae6' })
-                + ARC2(cx, cy, r, deg[3], deg[1], '#f2dcc0', 7)
-                + ARC2(cx, cy, r, deg[1], deg[3], GRN, 7)
+                + arcBCD('#f2dcc0')
+                + arcDAB(GRN)
                 + SV.poly(V, 'rgba(37,99,235,.04)', '#c9d3e2', 2)
                 + SEG(V[2], V[1], GRN, 3) + SEG(V[2], V[3], GRN, 3)
                 + V.map(p => DOT(p, INK)).join('')
-                + TX(V[2][0] + 6, V[2][1] + 16, 'C', { fs: 14, c: GRN })
+                + INANG(V[2], V[1], V[3], 22, GRN) + names(2, GRN)
                 + TX(292, 120, '∠C ＝ 另一段 ÷ 2', { fs: 16, c: GRN })
                 + TX(220, 262, '兩段弧加起來 ＝ 360°', { anchor: 'middle', fs: 16, c: INK }) },
-            { t: '各取一半再相加：\\(360\\div2=180\\degree\\)。',
+            { t: '各取一半再相加：360 ÷ 2 ＝ 180°。',
               d: () => BOX(30, 50, 380, 52, { r: 12, fill: '#fff', stroke: GREY, sw: 1.8 })
                 + TX(220, 82, '兩段弧加起來 ＝ 360°', { anchor: 'middle', fs: 19, c: INK })
                 + TX(220, 126, '各取一半再相加', { anchor: 'middle', fs: 16, c: GREY })
@@ -1566,7 +1570,7 @@ window.DECK = window.DECK || [];
           '理由很短：外角 ＝ \\(180\\degree-\\) 鄰角，而對角也 ＝ \\(180\\degree-\\) 鄰角。',
           '⚠ 要找<b>斜對面</b>那個，不是旁邊那個。'
         ],
-        formula: { label: '外角＝內對角<span class="pgref">課本 印 124</span>', tex: '\\angle 1=\\angle ADC' },
+        formula: { label: '外角＝內對角<span class="pgref">課本 印 124</span>', tex: '\\angle 1=\\angle A' },
         visual: (h) => {
           const cx = 168, cy = 142, r = 84;
           const deg = [140, 215, 325, 55];
@@ -1576,14 +1580,14 @@ window.DECK = window.DECK || [];
           let s = CIRC(cx, cy, r, { stroke: '#d3dae6' });
           s += SV.poly(V, 'rgba(37,99,235,.05)', BLU, 2.4);
           s += SEG(Cc, E, VIO, 3, '6 4');
-          s += SV.angle(Cc[0], Cc[1], 26, SV.angleOf(Cc[0], Cc[1], E[0], E[1]), SV.angleOf(Cc[0], Cc[1], D[0], D[1]), RED, '∠1', { fs: 14, lr: 14 });
-          s += SV.angle(D[0], D[1], 26, SV.angleOf(D[0], D[1], Cc[0], Cc[1]), SV.angleOf(D[0], D[1], A[0], A[1]), RED, '', { w: 2.4 });
+          s += INANG(Cc, E, D, 24, RED, '∠1', { fs: 14, lr: 16 });
+
+          s += INANG(A, B, D, 24, RED, '', { w: 2.4 });
           s += V.map(p => DOT(p, INK)).join('') + DOT(E, VIO, 4);
-          s += TX(A[0] - 14, A[1], 'A', { fs: 14, c: INK }) + TX(B[0] - 8, B[1] + 18, 'B', { fs: 14, c: INK });
-          s += TX(Cc[0] + 4, Cc[1] + 18, 'C', { fs: 14, c: INK }) + TX(D[0] + 6, D[1] - 2, 'D', { fs: 14, c: INK });
+          s += 'ABCD'.split('').map((n, i) => NAME(cx, cy, r, deg[i], n, n === 'A' ? RED : INK, 17)).join('');
           s += TX(E[0] + 6, E[1] + 4, 'E', { fs: 14, c: VIO });
           s += BOX(60, 232, 320, 44, { r: 12, fill: 'rgba(225,29,72,.06)', stroke: RED, sw: 2.2 });
-          s += TX(220, 261, '∠1 ＝ ∠ADC（兩個紅色的角）', { anchor: 'middle', fs: 18, c: RED });
+          s += TX(220, 261, '∠1 ＝ ∠A（兩個紅色的角）', { anchor: 'middle', fs: 18, c: RED });
           h.innerHTML = svg('0 0 440 288', s);
         },
         caption: '⚠ <b>斜對面</b>那個角才是內對角——找錯就整題錯。'
@@ -2153,10 +2157,10 @@ window.DECK = window.DECK || [];
               d: (k) => RL(O, END, k, INK, 2.2) },
             { t: COMPASS + '以 P 為圓心、隨便張開，在射線上 P 的兩側各畫一小段弧，交出 M、N。',
               d: (k) => CARCAT(Pp, M, 14, k) + CARCAT(Pp, N, 14, k)
-                + (k > 0.95 ? PN(M, 'M', -8, 24, CPA) + PN(N, 'N', 2, 24, CPA) : '') },
+                + (k > 0.95 ? PN(M, 'M', -8, 24, CPA) + PN(N, 'N', 5, 28, CPA) : '') },
             { t: COMPASS + '張開<b>比 PM 大</b>，分別以 M、N 為圓心畫弧，交出「×」Q。',
               d: (k) => CARCAT(M, Q, 13, Math.min(1, k * 2)) + CARCAT(N, Q, 13, Math.max(0, k * 2 - 1))
-                + (k > 0.95 ? XM(Q) + TX(Q[0] - 32, Q[1] + 8, 'Q', { fs: 16, c: CPA }) : '') },
+                + (k > 0.95 ? XM(Q) + TX(Q[0] + 18, Q[1] - 6, 'Q', { fs: 16, c: CPA }) : '') },
             { t: RULER + '連接 P、Q 畫成直線，就是過 P 的切線。',
               d: (k) => RL(T2, T1, k, GRN, 3.2) + (k > 0.9 ? SV.rightAngle(Pp[0], Pp[1], th + 90, th + 180, 12, GRN) : '') }
           ]);
@@ -2308,7 +2312,7 @@ window.DECK = window.DECK || [];
               d: () => SECBG + CIRC(O[0], O[1], R) + PN(O, 'O', -6, 22)
                 + SV.poly([A, B, Cc], 'rgba(124,58,237,.05)', INK, 2.2)
                 + SV.angle(A[0], A[1], 26, 0, ANG(A, B), VIO, '', {}) + TX(A[0] + 50, A[1] - 7, '60°', { anchor: 'middle', fs: 13, c: VIO })
-                + SV.angle(Cc[0], Cc[1], 15, ANG(Cc, B), 180, VIO, '', {}) + TX(Cc[0] - 30, Cc[1] - 6, '30°', { anchor: 'middle', fs: 12.5, c: VIO })
+                + SV.angle(Cc[0], Cc[1], 15, ANG(Cc, B), 180, VIO, '', {}) + TX(Cc[0] - 38.5, Cc[1] - 4, '30°', { anchor: 'middle', fs: 10.5, c: VIO })
                 + PN(A, 'A', -22, 6) + PN(B, 'B', -10, -12) + PN(Cc, 'C', 10, 6) },
             { t: COMPASS + '針尖放 B、筆尖放 C：圓規張開的大小就是 BC。',
               d: (k) => SEG(B, Cc, CPA, 3.6) + CARCAT(B, Cc, 7, k) },
@@ -2336,15 +2340,15 @@ window.DECK = window.DECK || [];
           const A = P(150, 150, R, 180), B = P(150, 150, R, 120), Cc = P(150, 150, R, 0), D = P(150, 150, R, 60), E = P(150, 150, R, 300);
           SV.stepper(h, SECVB, [
             { t: '同一題：A、B、C 在圓 O 上，∠A＝60°、∠C＝30°。',
-              d: () => SECBG + CIRC(O[0], O[1], R) + PN(O, 'O', -6, 22)
+              d: () => SECBG + CIRC(O[0], O[1], R) + PN(O, 'O', -20, 18)
                 + SV.poly([A, B, Cc], 'rgba(124,58,237,.05)', INK, 2.2)
                 + SV.angle(A[0], A[1], 26, 0, ANG(A, B), VIO, '', {}) + TX(A[0] + 50, A[1] - 7, '60°', { anchor: 'middle', fs: 13, c: VIO })
-                + SV.angle(Cc[0], Cc[1], 15, ANG(Cc, B), 180, VIO, '', {}) + TX(Cc[0] - 30, Cc[1] - 6, '30°', { anchor: 'middle', fs: 12.5, c: VIO })
+                + SV.angle(Cc[0], Cc[1], 15, ANG(Cc, B), 180, VIO, '', {}) + TX(Cc[0] - 38.5, Cc[1] - 4, '30°', { anchor: 'middle', fs: 10.5, c: VIO })
                 + PN(A, 'A', -22, 6) + PN(B, 'B', -10, -12) + PN(Cc, 'C', 10, 6) },
             { t: COMPASS + '針尖放 A、筆尖放 B：圓規張開的大小就是 AB。',
               d: (k) => SEG(A, B, CPA, 3.6) + CARCAT(A, B, 9, k) },
             { t: COMPASS + '<b>大小不變</b>，針尖移到 C 畫弧，交圓 O 於 D、E。',
-              d: (k) => CARC(Cc, DIST(A, B), 105, 255, k) + (k > 0.95 ? PN(D, 'D', 8, -8, GRN) + PN(E, 'E', 8, 20, GRN) : '') },
+              d: (k) => CARC(Cc, DIST(A, B), 105, 255, k) + (k > 0.95 ? PN(D, 'D', 2, -16, GRN) + PN(E, 'E', 2, 28, GRN) : '') },
             { t: RULER + '連接 AD、DE、EA：和傑克畫出來的是同一個正三角形。',
               d: (k) => RL(A, D, k, GRN, 3) + RL(D, E, k, GRN, 3) + RL(E, A, k, GRN, 3) }
           ]);

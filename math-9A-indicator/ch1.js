@@ -4062,7 +4062,7 @@ window.DECK = window.DECK || [];
                 + box(240, 44, 170, 62, AMB, 'rgba(217,119,6,.07)')
                 + TX(325, 82, '高比　2 : 3', { anchor: 'middle', fs: 19, c: AMB })
                 + TX(220, 150, '一樣的比，換個名字而已', { anchor: 'middle', fs: 16, c: GREY }) },
-            { t: '面積比要<b>各自平方</b>：\\(2^2:3^2\\)，也就是 <b>4 : 9</b>。',
+            { t: '面積比要<b>各自平方</b>：2² : 3²，也就是 <b>4 : 9</b>。',
               d: () => SECBG + box(30, 44, 170, 62, BLU, 'rgba(37,99,235,.07)')
                 + TX(115, 82, '邊比　2 : 3', { anchor: 'middle', fs: 19, c: BLU })
                 + TX(215, 82, '→', { anchor: 'middle', fs: 22, c: GREY })
@@ -4149,10 +4149,10 @@ window.DECK = window.DECK || [];
                 + SV.seg(20, G, 420, G, '#9aa3b2', 2.6)
                 + SV.poly([[70, G], [140, G], [70, G - 58]], 'rgba(37,99,235,.08)', BLU, 2.2)
                 + SV.poly([[250, G], [420, G], [250, G - 130]], 'rgba(5,150,105,.08)', GRN, 2.2)
-                + SV.angle(140, G, 26, 180, 180 - 40, VIO, '', { w: 2.2 })
-                + SV.angle(420, G, 26, 180, 180 - 40, VIO, '', { w: 2.2 })
+                + SV.angle(140, G, 26, 180 - 40, 180, VIO, '', { w: 2.2 })
+                + SV.angle(420, G, 26, 180 - 40, 180, VIO, '', { w: 2.2 })
                 + TX(220, 252, '兩個三角形的角度一模一樣 → 相似', { anchor: 'middle', fs: 16, c: INK }) },
-            { t: '列式：\\(160:200=?:500\\)。用<b>頭尾相乘＝中間相乘</b>解。',
+            { t: '列式：160 : 200 ＝ ? : 500。用<b>頭尾相乘＝中間相乘</b>解。',
               d: () => EXTRA()
                 + BOX(50, 44, 340, 44, { r: 11, fill: '#fff', stroke: BLU, sw: 2 })
                 + TX(220, 74, '160 : 200 ＝ ? : 500', { anchor: 'middle', fs: 20, c: INK })
@@ -4349,7 +4349,7 @@ window.DECK = window.DECK || [];
                 + TX(150, 212, '1', { anchor: 'middle', fs: 18, c: '#9aa3b2' })
                 + TX(242, 112, '2', { anchor: 'middle', fs: 18, c: BLU })
                 + TX(190, 254, '右半邊就是一個 30-60-90', { anchor: 'middle', fs: 16, c: INK }) },
-            { t: '高還不知道，叫它 \\(h\\)。用<b>畢氏定理</b>：\\(1^2+h^2=2^2\\)。',
+            { t: '高還不知道，叫它 h。用<b>畢氏定理</b>：1² ＋ h² ＝ 2²。',
               d: () => SV.poly([A, M, Cc], 'rgba(5,150,105,.10)', GRN, 2.6)
                 + SV.rightAngle(M[0], M[1], 0, 90, 12, '#7b8699')
                 + TX(232, 212, '1', { anchor: 'middle', fs: 18, c: GRN })
@@ -4357,7 +4357,7 @@ window.DECK = window.DECK || [];
                 + TX(178, 120, 'h', { anchor: 'end', fs: 18, c: AMB })
                 + BOX(60, 236, 320, 40, { r: 11, fill: '#fff', stroke: AMB, sw: 2 })
                 + TX(220, 262, '1² ＋ h² ＝ 2²　→　h² ＝ 3', { anchor: 'middle', fs: 18, c: INK }) },
-            { t: '\\(h^2=3\\)，所以 \\(h=\\) 根號3。三邊就是 <b>1、根號3、2</b>。',
+            { t: 'h² ＝ 3，所以 h ＝ 根號3。三邊就是 <b>1、根號3、2</b>。',
               d: () => SV.poly([A, M, Cc], 'rgba(5,150,105,.10)', GRN, 2.6)
                 + SV.rightAngle(M[0], M[1], 0, 90, 12, '#7b8699')
                 + TX(232, 212, '1', { anchor: 'middle', fs: 18, c: GRN })
