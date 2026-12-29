@@ -102,6 +102,18 @@ window.DECK = window.DECK || [];
     + (notes || []).map((t, i) =>
       TX(220, 224 + i * 26, t, { anchor: 'middle', fs: i ? 14 : 15, c: GREY })).join('');
 
+  window.FIGS_REPLACE = window.FIGS_REPLACE || {};
+  {
+    const up = (((window.SOLUTIONS || {})['3-2'] || {})['課P160 第1題'] || {}).fig;
+    const a = up && up.points && up.points[0];
+    if (a && a.x === -1.94 && a.y === 2.69) {
+      const y = Math.sqrt(3.5 * 3.5 - a.x * a.x);
+      const dir = [[-0.55, -0.83], [-1, 0], [1, 0], [0, 1]];
+      window.FIGS_REPLACE['3-2 課P160 第1題'] = [Object.assign({}, up, {
+        points: up.points.map((p, i) => Object.assign({}, p, { dir: dir[i] }, i === 0 ? { y } : {})) })];
+    }
+  }
+
   const V = {
     add: (p, q) => [p[0] + q[0], p[1] + q[1]],
     sub: (p, q) => [p[0] - q[0], p[1] - q[1]],

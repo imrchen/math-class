@@ -708,9 +708,11 @@ window.FIG = (function () {
       else { dx = q[0] - cxy[0]; dy = q[1] - cxy[1]; }
       let n = Math.hypot(dx, dy);
       if (n < 4) { dx = -1; dy = 1; n = Math.SQRT2; }
-      const d = awayDir(q, incidentOf(i), [dx / n, dy / n]);
+
+      const d = Array.isArray(p.dir) ? p.dir.map(v => v / (Math.hypot(p.dir[0], p.dir[1]) || 1))
+                                     : awayDir(q, incidentOf(i), [dx / n, dy / n]);
       labels.push({ x: q[0], y: q[1], ux: d[0], uy: d[1], text: tx(p.label),
-                    fs: 14, c: p.accent ? ANS : INK, d0: 16 });
+                    fs: 14, c: p.accent ? ANS : INK, d0: p.d0 || 16 });
     });
 
     const isCaption = (t) => /^[（(]/.test(String(t));
