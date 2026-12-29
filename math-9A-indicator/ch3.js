@@ -105,13 +105,9 @@ window.DECK = window.DECK || [];
   window.FIGS_REPLACE = window.FIGS_REPLACE || {};
   {
     const up = (((window.SOLUTIONS || {})['3-2'] || {})['課P160 第1題'] || {}).fig;
-    const a = up && up.points && up.points[0];
-    if (a && a.x === -1.94 && a.y === 2.69) {
-      const y = Math.sqrt(3.5 * 3.5 - a.x * a.x);
-      const dir = [[-0.55, -0.83], [-1, 0], [1, 0], [0, 1]];
-      window.FIGS_REPLACE['3-2 課P160 第1題'] = [Object.assign({}, up, {
-        points: up.points.map((p, i) => Object.assign({}, p, { dir: dir[i] }, i === 0 ? { y } : {})) })];
-    }
+    const dir = { '$A$': [-0.55, -0.83], '$B$': [-1, 0], '$C$': [1, 0], '$O$': [0, 1] };
+    if (up && up.points) window.FIGS_REPLACE['3-2 課P160 第1題'] = [Object.assign({}, up, {
+      points: up.points.map(p => dir[p.label] ? Object.assign({}, p, { dir: dir[p.label] }) : p) })];
   }
 
   const V = {
