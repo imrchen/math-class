@@ -1143,7 +1143,7 @@ window.SOLUTIONS = {
    "src": "習作・暖身題",
    "page": "印 3",
    "title": "暖身題第 2 題 ⑴",
-   "q": "已知 \\(x：y：z=2：3：4\\)，判別下列何者正確？\n(A) \\(4x=3y=2z\\)　(B) \\(\\frac{x}{2}=\\frac{y}{3}=\\frac{z}{4}\\)\n承上，\\(x：y：z=2：3：4\\)。",
+   "q": "已知 \\(x：y：z=2：3：4\\)，判別下列何者正確？\n(A) \\(4x=3y=2z\\)　(B) \\(\\frac{x}{2}=\\frac{y}{3}=\\frac{z}{4}\\)",
    "ref": null,
    "steps": [
     "由⑴⇔⑵：\\(x：y：z=2：3：4\\) 就是 \\(\\frac{x}{2}=\\frac{y}{3}=\\frac{z}{4}\\)"
@@ -1511,7 +1511,7 @@ window.SOLUTIONS = {
    "src": "習作",
    "page": "印 7",
    "title": "精熟題第 2 題",
-   "q": "如圖一，\\(\\overline{OP}\\) 為一條拉直的細線，\\(A\\)、\\(B\\) 兩點在 \\(\\overline{OP}\\) 上，且 \\(\\overline{OA}：\\overline{AP}=1：3\\)，\\(\\overline{OB}：\\overline{BP}=5：7\\)。若先固定 \\(B\\) 點，將 \\(\\overline{OB}\\) 摺向 \\(\\overline{BP}\\)，使得 \\(\\overline{OB}\\) 重疊在 \\(\\overline{BP}\\) 上（圖二），再從圖三的 \\(A\\) 點及與 \\(A\\) 點重疊的 \\(A'\\) 點一起剪開，使細線分成三段，則這三段分別為 \\(\\overline{OA}\\)、\\(\\overline{AA'}\\) 與 \\(\\overline{A'P}\\)，求 \\(\\overline{OA}：\\overline{AA'}：\\overline{A'P}\\)。\n承上，設 \\(\\overline{OB}=5r\\)、\\(\\overline{BP}=7r\\)（\\(r≠0\\)），則 \\(\\overline{OP}=12r\\)。固定 \\(B\\) 點把 \\(\\overline{OB}\\) 摺向 \\(\\overline{BP}\\)：\n承上，\\(\\overline{OP}=12r\\)、\\(\\overline{BP}=7r\\)。\n承上，\\(\\overline{AB}=2r\\)。摺好後 \\(A\\) 與 \\(\\overline{BP}\\) 上的 \\(A'\\) 重疊，從這一點剪開，細線分成三段。",
+   "q": "如圖一，\\(\\overline{OP}\\) 為一條拉直的細線，\\(A\\)、\\(B\\) 兩點在 \\(\\overline{OP}\\) 上，且 \\(\\overline{OA}：\\overline{AP}=1：3\\)，\\(\\overline{OB}：\\overline{BP}=5：7\\)。若先固定 \\(B\\) 點，將 \\(\\overline{OB}\\) 摺向 \\(\\overline{BP}\\)，使得 \\(\\overline{OB}\\) 重疊在 \\(\\overline{BP}\\) 上（圖二），再從圖三的 \\(A\\) 點及與 \\(A\\) 點重疊的 \\(A'\\) 點一起剪開，使細線分成三段，則這三段分別為 \\(\\overline{OA}\\)、\\(\\overline{AA'}\\) 與 \\(\\overline{A'P}\\)，求 \\(\\overline{OA}：\\overline{AA'}：\\overline{A'P}\\)。\n承上，設 \\(\\overline{OB}=5r\\)、\\(\\overline{BP}=7r\\)（\\(r≠0\\)），則 \\(\\overline{OP}=12r\\)。固定 \\(B\\) 點把 \\(\\overline{OB}\\) 摺向 \\(\\overline{BP}\\)：\n承上，\\(\\overline{AB}=2r\\)。摺好後 \\(A\\) 與 \\(\\overline{BP}\\) 上的 \\(A'\\) 重疊，從這一點剪開，細線分成三段。",
    "ref": "圖一、圖二、圖三見習作 p.7",
    "steps": [
     "\\(\\overline{OA}=12r×\\frac{1}{1+3}=3r\\)，\\(\\overline{AP}=12r-3r=9r\\)",
@@ -2407,7 +2407,7 @@ window.SOLUTIONS = {
    "src": "課本・隨堂練習",
    "page": "印 24",
    "title": "隨堂練習 課P24",
-   "q": "如圖，四邊形 \\(ABCD\\) 是平行四邊形，\\(\\overline{AC}\\) 是對角線。\\(E\\) 為 \\(\\overline{CD}\\) 延長線上的一點，且 \\(\\overline{CD}：\\overline{DE}=7：3\\)。\n① 求 \\(\\triangle ACD\\) 的面積：\\(\\triangle ADE\\) 的面積。\n② 若 \\(\\parallelogram ABCD\\) 的面積為 \\(56\\)，求 \\(\\triangle ADE\\) 的面積。\n承上，\\(\\overline{CD}：\\overline{DE}=7：3\\)。",
+   "q": "如圖，四邊形 \\(ABCD\\) 是平行四邊形，\\(\\overline{AC}\\) 是對角線。\\(E\\) 為 \\(\\overline{CD}\\) 延長線上的一點，且 \\(\\overline{CD}：\\overline{DE}=7：3\\)。\n① 求 \\(\\triangle ACD\\) 的面積：\\(\\triangle ADE\\) 的面積。\n② 若 \\(\\parallelogram ABCD\\) 的面積為 \\(56\\)，求 \\(\\triangle ADE\\) 的面積。",
    "ref": "圖見課本 p.24",
    "steps": [
     "① \\(\\because \\triangle ACD\\) 和 \\(\\triangle ADE\\) 同高",
@@ -3538,7 +3538,7 @@ window.SOLUTIONS = {
    "src": "習作",
    "page": "印 9",
    "title": "基礎題第 2 題",
-   "q": "如圖，在 \\(\\triangle ABC\\) 中，\\(P\\)、\\(Q\\) 兩點分別在 \\(\\overline{AB}\\)、\\(\\overline{AC}\\) 上，且 \\(\\overline{PQ} \\parallel \\overline{BC}\\)。若 \\(\\overline{AQ}=4\\)，\\(\\overline{AC}=6\\)，\\(\\overline{AP}=6\\)，\\(\\overline{PQ}=8\\)，求 ① \\(\\overline{AB}\\) 的長　② \\(\\overline{BC}\\) 的長。\n承上，\\(\\overline{PQ} \\parallel \\overline{BC}\\)。",
+   "q": "如圖，在 \\(\\triangle ABC\\) 中，\\(P\\)、\\(Q\\) 兩點分別在 \\(\\overline{AB}\\)、\\(\\overline{AC}\\) 上，且 \\(\\overline{PQ} \\parallel \\overline{BC}\\)。若 \\(\\overline{AQ}=4\\)，\\(\\overline{AC}=6\\)，\\(\\overline{AP}=6\\)，\\(\\overline{PQ}=8\\)，求 ① \\(\\overline{AB}\\) 的長　② \\(\\overline{BC}\\) 的長。",
    "ref": "圖見習作 p.9",
    "steps": [
     "① \\(\\overline{AP}：\\overline{AB}=\\overline{AQ}：\\overline{AC}\\)，\\(6：\\overline{AB}=4：6\\)",
@@ -3629,7 +3629,7 @@ window.SOLUTIONS = {
    "src": "習作",
    "page": "印 10",
    "title": "基礎題第 3 題",
-   "q": "如圖，\\(\\overline{AB}\\) 是一個不等臂的蹺蹺板模型，以 \\(O\\) 為支點，\\(\\overline{OD} \\perp \\overline{BC}\\)。已知 \\(\\overline{OA}=45\\) 公分，\\(\\overline{OB}=30\\) 公分，\\(\\overline{OD}=18\\) 公分，且 \\(\\overline{AC} \\perp \\overline{BC}\\)，則當 \\(B\\) 點接觸地面時，\\(A\\) 點離地面的距離為多少公分？\n承上，\\(\\overline{AC} \\perp \\overline{BC}\\)、\\(\\overline{OD} \\perp \\overline{BC}\\)。",
+   "q": "如圖，\\(\\overline{AB}\\) 是一個不等臂的蹺蹺板模型，以 \\(O\\) 為支點，\\(\\overline{OD} \\perp \\overline{BC}\\)。已知 \\(\\overline{OA}=45\\) 公分，\\(\\overline{OB}=30\\) 公分，\\(\\overline{OD}=18\\) 公分，且 \\(\\overline{AC} \\perp \\overline{BC}\\)，則當 \\(B\\) 點接觸地面時，\\(A\\) 點離地面的距離為多少公分？",
    "ref": "圖見習作 p.10",
    "steps": [
     "\\(\\because \\overline{AC} \\perp \\overline{BC}\\)，\\(\\overline{OD} \\perp \\overline{BC}\\)，\\(\\therefore \\overline{OD} \\parallel \\overline{AC}\\)",
@@ -3877,7 +3877,7 @@ window.SOLUTIONS = {
    "src": "習作",
    "page": "印 11",
    "title": "基礎題第 6 題",
-   "q": "如圖，在 \\(\\triangle ABC\\) 中，\\(D\\)、\\(E\\) 分別為 \\(\\overline{AB}\\)、\\(\\overline{AC}\\) 的中點，\\(F\\)、\\(G\\) 分別為 \\(\\overline{BD}\\)、\\(\\overline{CE}\\) 的中點。若 \\(\\overline{BC}=24\\)，求 \\(\\overline{FG}\\) 的長。\n承上，\\(\\overline{BC}=24\\)。",
+   "q": "如圖，在 \\(\\triangle ABC\\) 中，\\(D\\)、\\(E\\) 分別為 \\(\\overline{AB}\\)、\\(\\overline{AC}\\) 的中點，\\(F\\)、\\(G\\) 分別為 \\(\\overline{BD}\\)、\\(\\overline{CE}\\) 的中點。若 \\(\\overline{BC}=24\\)，求 \\(\\overline{FG}\\) 的長。",
    "ref": "圖見習作 p.11",
    "steps": [
     "在 \\(\\triangle ABC\\) 中，\\(D\\)、\\(E\\) 為中點，\\(\\therefore \\overline{DE}=\\frac{1}{2}\\overline{BC}=\\frac{1}{2}×24=12\\)",
@@ -3973,7 +3973,7 @@ window.SOLUTIONS = {
    "src": "習作",
    "page": "印 12",
    "title": "精熟題第 1 題",
-   "q": "如圖，在菱形 \\(ABCD\\) 中，\\(E\\) 點在 \\(\\overline{AB}\\) 上，\\(H\\) 點在 \\(\\overline{AD}\\) 上，\\(G\\)、\\(F\\) 兩點皆在 \\(\\overline{CD}\\) 上，且 \\(\\overline{EC} \\parallel \\overline{AF} \\parallel \\overline{HG}\\)。若 \\(\\overline{DG}=6\\)，\\(\\overline{GF}=8\\)，\\(\\overline{FC}=14\\)，求 \\(\\overline{BE}\\)、\\(\\overline{AH}\\) 的長。\n承上，\\(\\overline{DG}=6\\)、\\(\\overline{GF}=8\\)、\\(\\overline{FC}=14\\)。",
+   "q": "如圖，在菱形 \\(ABCD\\) 中，\\(E\\) 點在 \\(\\overline{AB}\\) 上，\\(H\\) 點在 \\(\\overline{AD}\\) 上，\\(G\\)、\\(F\\) 兩點皆在 \\(\\overline{CD}\\) 上，且 \\(\\overline{EC} \\parallel \\overline{AF} \\parallel \\overline{HG}\\)。若 \\(\\overline{DG}=6\\)，\\(\\overline{GF}=8\\)，\\(\\overline{FC}=14\\)，求 \\(\\overline{BE}\\)、\\(\\overline{AH}\\) 的長。",
    "ref": "圖見習作 p.12",
    "steps": [
     "菱形四邊等長，\\(\\overline{AB}=\\overline{CD}=6+8+14=28\\)",
@@ -6831,7 +6831,7 @@ window.SOLUTIONS = {
    "src": "習作",
    "page": "印 15",
    "title": "基礎題第 3 題",
-   "q": "如圖，在 \\(\\triangle ABC\\) 中，\\(\\overline{AB}=\\overline{AC}=9\\)，\\(\\overline{BC}=\\overline{BD}=6\\)，求 \\(\\overline{DC}\\) 的長。\n承上，\\(\\overline{AB}=\\overline{AC}=9\\)、\\(\\overline{BC}=\\overline{BD}=6\\)。",
+   "q": "如圖，在 \\(\\triangle ABC\\) 中，\\(\\overline{AB}=\\overline{AC}=9\\)，\\(\\overline{BC}=\\overline{BD}=6\\)，求 \\(\\overline{DC}\\) 的長。",
    "ref": "圖見習作 p.15",
    "steps": [
     "\\(\\triangle ABC\\)、\\(\\triangle BDC\\) 皆為等腰三角形，\\(\\therefore \\angle ABC=\\angle C=\\angle BDC\\)",
@@ -6919,7 +6919,7 @@ window.SOLUTIONS = {
    "src": "習作",
    "page": "印 15",
    "title": "基礎題第 4 題",
-   "q": "如圖，在 \\(\\triangle ABC\\) 中，\\(D\\)、\\(E\\) 為 \\(\\overline{AB}\\)、\\(\\overline{AC}\\) 上兩點。若 \\(\\overline{AB}=6\\)，\\(\\overline{AC}=4\\)，\\(\\overline{AD}=2\\)，\\(\\overline{AE}=3\\)，\\(\\overline{DE}=2.5\\)，求 \\(\\overline{BC}\\) 的長。\n承上，\\(\\overline{AD}=2\\)、\\(\\overline{AE}=3\\)、\\(\\overline{DE}=2.5\\)。",
+   "q": "如圖，在 \\(\\triangle ABC\\) 中，\\(D\\)、\\(E\\) 為 \\(\\overline{AB}\\)、\\(\\overline{AC}\\) 上兩點。若 \\(\\overline{AB}=6\\)，\\(\\overline{AC}=4\\)，\\(\\overline{AD}=2\\)，\\(\\overline{AE}=3\\)，\\(\\overline{DE}=2.5\\)，求 \\(\\overline{BC}\\) 的長。",
    "ref": "圖見習作 p.15",
    "steps": [
     "在 \\(\\triangle ADE\\) 與 \\(\\triangle ACB\\) 中",
@@ -7087,7 +7087,7 @@ window.SOLUTIONS = {
    "src": "習作",
    "page": "印 16",
    "title": "精熟題第 1 題",
-   "q": "圖一為正三角形紙片 \\(ABC\\)。以 \\(\\overline{DE}\\) 為摺線把 \\(A\\) 往下摺後，\\(\\overline{AD}\\)、\\(\\overline{AE}\\) 交 \\(\\overline{BC}\\) 於 \\(F\\)、\\(G\\)（圖二）。已知 \\(\\overline{BD}=5\\)、\\(\\overline{BF}=8\\)、\\(\\overline{DF}=7\\)、\\(\\overline{AF}=4\\)。\n承上，\\(\\overline{BD}=5\\)、\\(\\overline{BF}=8\\)、\\(\\overline{DF}=7\\)、\\(\\overline{AF}=4\\)。\n承上，\\(\\triangle BFD \\sim \\triangle AFG\\)、\\(\\overline{BC}=16\\)。",
+   "q": "圖一為正三角形紙片 \\(ABC\\)。以 \\(\\overline{DE}\\) 為摺線把 \\(A\\) 往下摺後，\\(\\overline{AD}\\)、\\(\\overline{AE}\\) 交 \\(\\overline{BC}\\) 於 \\(F\\)、\\(G\\)（圖二）。已知 \\(\\overline{BD}=5\\)、\\(\\overline{BF}=8\\)、\\(\\overline{DF}=7\\)、\\(\\overline{AF}=4\\)。\n承上，\\(\\triangle BFD \\sim \\triangle AFG\\)、\\(\\overline{BC}=16\\)。",
    "ref": "圖一、圖二見習作 p.16",
    "steps": [
     "\\(\\triangle ABC\\) 為正三角形，\\(\\overline{BC}=\\overline{AB}=4+7+5=16\\)",
@@ -7241,7 +7241,7 @@ window.SOLUTIONS = {
    "src": "習作",
    "page": "印 16",
    "title": "精熟題第 2 題",
-   "q": "如圖，四邊形 \\(ABCD\\) 為平行四邊形，\\(E\\) 為 \\(\\overline{CD}\\) 延長線上的一點，\\(\\overline{BE}\\) 交 \\(\\overline{AD}\\) 於 \\(F\\) 點、交 \\(\\overline{AC}\\) 於 \\(G\\) 點。若 \\(\\overline{BG}=6\\)，\\(\\overline{GF}=3\\)，求 ① \\(\\overline{AG}：\\overline{GC}\\)　② \\(\\overline{EF}\\) 的長。\n承上，\\(\\overline{BG}=6\\)、\\(\\overline{GF}=3\\)。\n承上，\\(\\overline{AG}：\\overline{GC}=1：2\\)。",
+   "q": "如圖，四邊形 \\(ABCD\\) 為平行四邊形，\\(E\\) 為 \\(\\overline{CD}\\) 延長線上的一點，\\(\\overline{BE}\\) 交 \\(\\overline{AD}\\) 於 \\(F\\) 點、交 \\(\\overline{AC}\\) 於 \\(G\\) 點。若 \\(\\overline{BG}=6\\)，\\(\\overline{GF}=3\\)，求 ① \\(\\overline{AG}：\\overline{GC}\\)　② \\(\\overline{EF}\\) 的長。\n承上，\\(\\overline{AG}：\\overline{GC}=1：2\\)。",
    "ref": "圖見習作 p.16",
    "steps": [
     "① 在 \\(\\triangle AGF\\) 與 \\(\\triangle CGB\\) 中，\\(\\angle FAG=\\angle BCG\\)（\\(\\overline{AD} \\parallel \\overline{BC}\\)）",
@@ -8821,7 +8821,7 @@ window.SOLUTIONS = {
    "src": "課本・自我評量",
    "page": "印 81",
    "title": "自我評量第 5 題",
-   "q": "如圖，在 \\(\\triangle ABC\\) 中，\\(\\angle A=60\\degree\\)，\\(\\angle B=30\\degree\\)，\\(\\angle C=90\\degree\\)，求：\n① \\(\\frac{\\text{∠A 的對邊長}}{\\text{斜邊長}}\\)\n② \\(\\frac{\\text{∠A 的鄰邊長}}{\\text{斜邊長}}\\)\n③ \\(\\frac{\\text{∠A 的對邊長}}{\\text{∠A 的鄰邊長}}\\)\n承上，\\(\\angle A=60\\degree\\)，\\(\\angle B=30\\degree\\)，\\(\\angle C=90\\degree\\)。",
+   "q": "如圖，在 \\(\\triangle ABC\\) 中，\\(\\angle A=60\\degree\\)，\\(\\angle B=30\\degree\\)，\\(\\angle C=90\\degree\\)，求：\n① \\(\\frac{\\text{∠A 的對邊長}}{\\text{斜邊長}}\\)\n② \\(\\frac{\\text{∠A 的鄰邊長}}{\\text{斜邊長}}\\)\n③ \\(\\frac{\\text{∠A 的對邊長}}{\\text{∠A 的鄰邊長}}\\)",
    "ref": "圖見課本 p.81",
    "steps": [
     "\\(\\therefore \\overline{AC}：\\overline{BC}：\\overline{AB}=1：\\sqrt{3}：2\\)",
@@ -8989,7 +8989,7 @@ window.SOLUTIONS = {
    "src": "課本・隨堂練習",
    "page": "印 64",
    "title": "隨堂練習 課P64",
-   "q": "如圖，\\(\\triangle ABC \\sim \\triangle A'B'C'\\)，\\(A\\)、\\(B\\)、\\(C\\) 的對應點是 \\(A'\\)、\\(B'\\)、\\(C'\\)，\\(\\overline{AD} \\perp \\overline{BC}\\) 於 \\(D\\)，\\(\\overline{A'D'} \\perp \\overline{B'C'}\\) 於 \\(D'\\)。若 \\(\\overline{BC}=6\\)，\\(\\overline{B'C'}=9\\)，\\(\\overline{AD}=4\\)，求 \\(\\overline{A'D'}\\) 的長。\n承上，\\(\\overline{BC}=6\\)、\\(\\overline{B'C'}=9\\)、\\(\\overline{AD}=4\\)。",
+   "q": "如圖，\\(\\triangle ABC \\sim \\triangle A'B'C'\\)，\\(A\\)、\\(B\\)、\\(C\\) 的對應點是 \\(A'\\)、\\(B'\\)、\\(C'\\)，\\(\\overline{AD} \\perp \\overline{BC}\\) 於 \\(D\\)，\\(\\overline{A'D'} \\perp \\overline{B'C'}\\) 於 \\(D'\\)。若 \\(\\overline{BC}=6\\)，\\(\\overline{B'C'}=9\\)，\\(\\overline{AD}=4\\)，求 \\(\\overline{A'D'}\\) 的長。",
    "ref": "圖見課本 p.64",
    "steps": [
     "\\(\\triangle ABC \\sim \\triangle A'B'C'\\)，\\(\\therefore \\overline{AB}：\\overline{A'B'}=6：9=2：3\\)、\\(\\angle B=\\angle B'\\)",
@@ -9487,7 +9487,7 @@ window.SOLUTIONS = {
    "src": "課本・隨堂練習",
    "page": "印 70",
    "title": "隨堂練習 課P70",
-   "q": "如圖，在等腰直角三角形 \\(ABC\\) 中，\\(\\angle A=\\angle B=45\\degree\\)，\\(\\angle C=90\\degree\\)。若 \\(\\overline{AB}=6\\)，求 \\(\\overline{AC}\\) 的長。\n承上，\\(\\angle A=\\angle B=45\\degree\\)、\\(\\angle C=90\\degree\\)、\\(\\overline{AB}=6\\)。",
+   "q": "如圖，在等腰直角三角形 \\(ABC\\) 中，\\(\\angle A=\\angle B=45\\degree\\)，\\(\\angle C=90\\degree\\)。若 \\(\\overline{AB}=6\\)，求 \\(\\overline{AC}\\) 的長。",
    "ref": "圖見課本 p.70",
    "steps": [
     "\\(45\\degree-45\\degree-90\\degree\\) 的三角形，\\(\\overline{AC}：\\overline{BC}：\\overline{AB}=1：1：\\sqrt{2}\\)",
@@ -9649,7 +9649,7 @@ window.SOLUTIONS = {
    "src": "課本・隨堂練習",
    "page": "印 74",
    "title": "隨堂練習 課P74",
-   "q": "如圖，在 \\(\\triangle ABC\\) 中，\\(\\angle A=\\angle B=45\\degree\\)、\\(\\angle C=90\\degree\\)，求 \\(\\angle A\\) 的三個三角比。\n承上，\\(\\angle A=\\angle B=45\\degree\\)、\\(\\angle C=90\\degree\\)。\n承上，\\(\\overline{BC}：\\overline{AC}：\\overline{AB}=1：1：\\sqrt{2}\\)。",
+   "q": "如圖，在 \\(\\triangle ABC\\) 中，\\(\\angle A=\\angle B=45\\degree\\)、\\(\\angle C=90\\degree\\)，求 \\(\\angle A\\) 的三個三角比。\n承上，\\(\\overline{BC}：\\overline{AC}：\\overline{AB}=1：1：\\sqrt{2}\\)。",
    "ref": "圖見課本 p.74",
    "steps": [
     "\\(\\overline{BC}：\\overline{AC}：\\overline{AB}=1：1：\\sqrt{2}\\)",
@@ -9699,7 +9699,7 @@ window.SOLUTIONS = {
    "src": "課本・隨堂練習",
    "page": "印 76",
    "title": "隨堂練習 課P76",
-   "q": "如圖，直角三角形 \\(ABC\\) 中 \\(\\angle C=90\\degree\\)，\\(\\overline{AC}：\\overline{BC}：\\overline{AB}=5：12：13\\)。將下列比值以 \\(\\sin B\\)、\\(\\cos B\\)、\\(\\tan B\\) 表示。\n① \\(\\frac{5}{13}\\)　② \\(\\frac{5}{12}\\)　③ \\(\\frac{12}{13}\\)\n承上，\\(\\angle C=90\\degree\\)，\\(\\overline{AC}：\\overline{BC}：\\overline{AB}=5：12：13\\)。",
+   "q": "如圖，直角三角形 \\(ABC\\) 中 \\(\\angle C=90\\degree\\)，\\(\\overline{AC}：\\overline{BC}：\\overline{AB}=5：12：13\\)。將下列比值以 \\(\\sin B\\)、\\(\\cos B\\)、\\(\\tan B\\) 表示。\n① \\(\\frac{5}{13}\\)　② \\(\\frac{5}{12}\\)　③ \\(\\frac{12}{13}\\)",
    "ref": "圖見課本 p.76",
    "steps": [
     "\\(\\angle B\\) 的對邊 \\(\\overline{AC}\\)、鄰邊 \\(\\overline{BC}\\)、斜邊 \\(\\overline{AB}\\)",
@@ -11797,7 +11797,7 @@ window.SOLUTIONS = {
    "src": "習作",
    "page": "印 19",
    "title": "基礎題第 3 題",
-   "q": "如圖，颱風來襲，有棵樹被強風吹斷，折斷的樹恰與地面形成一個直角三角形。安琪在樹根與頂端之間立了一根木棍 \\(\\overline{MN}\\)，\\(B\\)、\\(M\\)、\\(A\\) 成一直線。若 \\(\\overline{MN}=1.5\\) 公尺，\\(\\overline{BN}=2\\) 公尺，\\(\\overline{NC}=6\\) 公尺，求原來的樹高。\n承上，\\(\\overline{MN}=1.5\\)、\\(\\overline{BN}=2\\)、\\(\\overline{NC}=6\\)。",
+   "q": "如圖，颱風來襲，有棵樹被強風吹斷，折斷的樹恰與地面形成一個直角三角形。安琪在樹根與頂端之間立了一根木棍 \\(\\overline{MN}\\)，\\(B\\)、\\(M\\)、\\(A\\) 成一直線。若 \\(\\overline{MN}=1.5\\) 公尺，\\(\\overline{BN}=2\\) 公尺，\\(\\overline{NC}=6\\) 公尺，求原來的樹高。",
    "ref": "原書為樹木情境插畫，此處簡化為示意幾何圖；圖見習作 p.19",
    "steps": [
     "\\(\\because \\overline{MN} \\perp \\overline{BC}\\)、\\(\\overline{AC} \\perp \\overline{BC}\\)，\\(\\therefore \\overline{MN} \\parallel \\overline{AC}\\)",
@@ -12022,7 +12022,7 @@ window.SOLUTIONS = {
    "src": "習作",
    "page": "印 20",
    "title": "基礎題第 5 題",
-   "q": "如圖，\\(\\angle CAB=\\angle ABD=90\\degree\\)，\\(\\angle C=60\\degree\\)，\\(\\angle D=45\\degree\\)。若 \\(\\overline{AC}=6\\)，求 \\(\\overline{AD}\\) 的長。\n承上，\\(\\angle C=60\\degree\\)、\\(\\angle D=45\\degree\\)、\\(\\overline{AC}=6\\)。\n承上，\\(\\overline{AB}=6\\sqrt{3}\\)、\\(\\angle ABD=90\\degree\\)、\\(\\angle D=45\\degree\\)。",
+   "q": "如圖，\\(\\angle CAB=\\angle ABD=90\\degree\\)，\\(\\angle C=60\\degree\\)，\\(\\angle D=45\\degree\\)。若 \\(\\overline{AC}=6\\)，求 \\(\\overline{AD}\\) 的長。\n承上，\\(\\overline{AB}=6\\sqrt{3}\\)、\\(\\angle ABD=90\\degree\\)、\\(\\angle D=45\\degree\\)。",
    "ref": "圖見習作 p.20",
    "steps": [
     "在 \\(\\triangle ABC\\) 中，\\(\\angle CAB=90\\degree\\)、\\(\\angle C=60\\degree\\)，得 \\(\\angle CBA=30\\degree\\)",
@@ -12290,7 +12290,7 @@ window.SOLUTIONS = {
    "src": "習作",
    "page": "印 21",
    "title": "精熟題第 2 題",
-   "q": "如圖，在 \\(\\triangle ABC\\)、\\(\\triangle FGH\\) 中，\\(D\\)、\\(E\\) 兩點分別在 \\(\\overline{AB}\\)、\\(\\overline{AC}\\) 上，\\(F\\) 點在 \\(\\overline{DE}\\) 上，\\(G\\)、\\(H\\) 兩點在 \\(\\overline{BC}\\) 上，且 \\(\\overline{DE} \\parallel \\overline{BC}\\)、\\(\\overline{FG} \\parallel \\overline{AB}\\)、\\(\\overline{FH} \\parallel \\overline{AC}\\)。若 \\(\\overline{BG}：\\overline{GH}：\\overline{HC}=5：6：7\\)，求 \\(\\triangle ADE\\) 與 \\(\\triangle FGH\\) 的面積比。\n承上，\\(\\overline{BG}：\\overline{GH}：\\overline{HC}=5：6：7\\)。\n承上，\\(\\overline{DE}：\\overline{GH}=2：1\\)。",
+   "q": "如圖，在 \\(\\triangle ABC\\)、\\(\\triangle FGH\\) 中，\\(D\\)、\\(E\\) 兩點分別在 \\(\\overline{AB}\\)、\\(\\overline{AC}\\) 上，\\(F\\) 點在 \\(\\overline{DE}\\) 上，\\(G\\)、\\(H\\) 兩點在 \\(\\overline{BC}\\) 上，且 \\(\\overline{DE} \\parallel \\overline{BC}\\)、\\(\\overline{FG} \\parallel \\overline{AB}\\)、\\(\\overline{FH} \\parallel \\overline{AC}\\)。若 \\(\\overline{BG}：\\overline{GH}：\\overline{HC}=5：6：7\\)，求 \\(\\triangle ADE\\) 與 \\(\\triangle FGH\\) 的面積比。\n承上，\\(\\overline{DE}：\\overline{GH}=2：1\\)。",
    "ref": "圖見習作 p.21",
    "steps": [
     "設 \\(\\overline{BG}=5r\\)、\\(\\overline{GH}=6r\\)、\\(\\overline{HC}=7r\\)（\\(r≠0\\)）",
@@ -16130,7 +16130,7 @@ window.SOLUTIONS = {
    "src": "課本・隨堂練習",
    "page": "印 103",
    "title": "隨堂練習 課P103",
-   "q": "如圖，\\(\\triangle ABC\\) 三邊分別與圓 \\(O\\) 相切於 \\(D\\)、\\(E\\)、\\(F\\) 三點，已知 \\(\\overline{AB}=\\overline{AC}=13\\)，\\(\\overline{BC}=10\\)，求 \\(\\overline{AF}\\) 的長。\n承上，\\(\\overline{AB}=\\overline{AC}=13\\)、\\(\\overline{BC}=10\\)。",
+   "q": "如圖，\\(\\triangle ABC\\) 三邊分別與圓 \\(O\\) 相切於 \\(D\\)、\\(E\\)、\\(F\\) 三點，已知 \\(\\overline{AB}=\\overline{AC}=13\\)，\\(\\overline{BC}=10\\)，求 \\(\\overline{AF}\\) 的長。",
    "ref": "圖見課本 p.103",
    "steps": [
     "圓外一點到此圓的兩切線段長相等，可設 \\(\\overline{AF}=\\overline{AE}=x\\)",
@@ -17692,7 +17692,7 @@ window.SOLUTIONS = {
    "src": "習作",
    "page": "印 29",
    "title": "基礎題第 3 題",
-   "q": "如圖，\\(\\overrightarrow{PA}\\) 切圓 \\(O\\) 於 \\(A\\) 點，\\(\\overline{PO}\\) 交圓 \\(O\\) 於 \\(B\\) 點。若 \\(\\overline{PA}=30\\) 公分，\\(\\overline{PB}=18\\) 公分，則圓 \\(O\\) 的半徑為多少公分？\n承上，\\(\\overline{PA}=30\\)、\\(\\overline{PB}=18\\)。",
+   "q": "如圖，\\(\\overrightarrow{PA}\\) 切圓 \\(O\\) 於 \\(A\\) 點，\\(\\overline{PO}\\) 交圓 \\(O\\) 於 \\(B\\) 點。若 \\(\\overline{PA}=30\\) 公分，\\(\\overline{PB}=18\\) 公分，則圓 \\(O\\) 的半徑為多少公分？",
    "ref": "圖見習作 p.29",
    "steps": [
     "\\(\\because \\overrightarrow{PA}\\) 切圓 \\(O\\) 於 \\(A\\)，\\(\\therefore \\overline{OA} \\perp \\overrightarrow{PA}\\)",
@@ -17788,7 +17788,7 @@ window.SOLUTIONS = {
    "src": "習作",
    "page": "印 30",
    "title": "基礎題第 4 題",
-   "q": "如圖，\\(\\overrightarrow{PA}\\)、\\(\\overrightarrow{PB}\\) 為圓 \\(O\\) 的切線，且 \\(A\\)、\\(B\\) 為切點，\\(\\angle APB=50\\degree\\)，求 \\(\\angle POB\\) 的度數。\n承上，\\(\\angle APB=50\\degree\\)。",
+   "q": "如圖，\\(\\overrightarrow{PA}\\)、\\(\\overrightarrow{PB}\\) 為圓 \\(O\\) 的切線，且 \\(A\\)、\\(B\\) 為切點，\\(\\angle APB=50\\degree\\)，求 \\(\\angle POB\\) 的度數。",
    "ref": "圖見習作 p.30",
    "steps": [
     "連接 \\(\\overline{OA}\\)、\\(\\overline{OB}\\)",
@@ -17963,7 +17963,7 @@ window.SOLUTIONS = {
    "src": "習作",
    "page": "印 30",
    "title": "基礎題第 6 題",
-   "q": "如圖，等腰三角形 \\(ABC\\) 分別與圓 \\(O\\) 相切於 \\(P\\)、\\(Q\\)、\\(R\\) 三點，其中 \\(\\overline{AB}=\\overline{AC}\\)。若 \\(\\overline{AR}=2\\)，\\(\\overline{CP}=4\\)，求 \\(\\overline{AB}\\) 的長。\n承上，\\(\\overline{AR}=2\\)、\\(\\overline{CP}=4\\)。",
+   "q": "如圖，等腰三角形 \\(ABC\\) 分別與圓 \\(O\\) 相切於 \\(P\\)、\\(Q\\)、\\(R\\) 三點，其中 \\(\\overline{AB}=\\overline{AC}\\)。若 \\(\\overline{AR}=2\\)，\\(\\overline{CP}=4\\)，求 \\(\\overline{AB}\\) 的長。",
    "ref": "圖見習作 p.30",
    "steps": [
     "圓外一點到此圓的兩切線段長相等",
@@ -18147,7 +18147,7 @@ window.SOLUTIONS = {
    "src": "習作",
    "page": "印 31",
    "title": "基礎題第 8 題",
-   "q": "如圖，\\(\\overline{AB}\\)、\\(\\overline{CD}\\) 為圓 \\(O\\) 的兩弦，\\(\\overline{OM}\\)、\\(\\overline{ON}\\) 分別為其弦心距。若 \\(\\overline{CD}=16\\)，\\(\\overline{ON}=6\\)，\\(\\overline{OM}=5\\)，回答下列問題：\n① 求 \\(\\overline{AB}\\) 的長。\n② 已知圓 \\(O\\) 上有另一弦 \\(\\overline{EF}\\)，且 \\(\\overline{OM}\\lt \\overline{EF}\\) 的弦心距長度 \\(\\lt \\overline{ON}\\)。若 \\(\\overline{EF}\\) 的長度為整數值，求 \\(\\overline{EF}\\) 的長。\n承上，\\(\\overline{CD}=16\\)、\\(\\overline{ON}=6\\)、\\(\\overline{OM}=5\\)。\n② 承上，\\(\\overline{OM}\\lt \\overline{EF}\\) 的弦心距 \\(\\lt \\overline{ON}\\)，且 \\(\\overline{EF}\\) 為整數。",
+   "q": "如圖，\\(\\overline{AB}\\)、\\(\\overline{CD}\\) 為圓 \\(O\\) 的兩弦，\\(\\overline{OM}\\)、\\(\\overline{ON}\\) 分別為其弦心距。若 \\(\\overline{CD}=16\\)，\\(\\overline{ON}=6\\)，\\(\\overline{OM}=5\\)，回答下列問題：\n① 求 \\(\\overline{AB}\\) 的長。\n② 已知圓 \\(O\\) 上有另一弦 \\(\\overline{EF}\\)，且 \\(\\overline{OM}\\lt \\overline{EF}\\) 的弦心距長度 \\(\\lt \\overline{ON}\\)。若 \\(\\overline{EF}\\) 的長度為整數值，求 \\(\\overline{EF}\\) 的長。\n② 承上，\\(\\overline{OM}\\lt \\overline{EF}\\) 的弦心距 \\(\\lt \\overline{ON}\\)，且 \\(\\overline{EF}\\) 為整數。",
    "ref": "圖見習作 p.31",
    "steps": [
     "① 連接 \\(\\overline{OA}\\)、\\(\\overline{OC}\\)，\\(\\overline{CN}=\\frac{1}{2}\\overline{CD}=8\\)",
@@ -18424,7 +18424,7 @@ window.SOLUTIONS = {
    "src": "習作",
    "page": "印 32",
    "title": "精熟題第 2 題",
-   "q": "如圖，圓 \\(O\\) 分別與 \\(\\overrightarrow{AB}\\)、\\(\\overrightarrow{BC}\\) 和 \\(\\overrightarrow{CA}\\) 切於 \\(D\\)、\\(E\\)、\\(F\\) 三點。若 \\(\\overline{AD}=10\\)，求 \\(\\triangle ABC\\) 的周長。\n承上，\\(\\overline{AD}=10\\)。",
+   "q": "如圖，圓 \\(O\\) 分別與 \\(\\overrightarrow{AB}\\)、\\(\\overrightarrow{BC}\\) 和 \\(\\overrightarrow{CA}\\) 切於 \\(D\\)、\\(E\\)、\\(F\\) 三點。若 \\(\\overline{AD}=10\\)，求 \\(\\triangle ABC\\) 的周長。",
    "ref": "圖見習作 p.32",
    "steps": [
     "由「圓外一點到圓的兩切線段等長」：\\(\\overline{BD}=\\overline{BE}\\)、\\(\\overline{CE}=\\overline{CF}\\)、\\(\\overline{AD}=\\overline{AF}\\)",
@@ -21091,7 +21091,7 @@ window.SOLUTIONS = {
    "src": "課本・隨堂練習",
    "page": "印 118",
    "title": "隨堂練習 課P118 第 2 題",
-   "q": "如圖，\\(A\\)、\\(B\\)、\\(C\\)、\\(D\\)、\\(E\\)、\\(F\\) 為圓上六個點，已知 \\(\\overarc{AF}=60\\degree\\)，\\(\\overarc{CD}=130\\degree\\)，求 \\(\\angle B+\\angle E\\) 的度數。\n承上，\\(\\overarc{AF}=60\\degree\\)、\\(\\overarc{CD}=130\\degree\\)。",
+   "q": "如圖，\\(A\\)、\\(B\\)、\\(C\\)、\\(D\\)、\\(E\\)、\\(F\\) 為圓上六個點，已知 \\(\\overarc{AF}=60\\degree\\)，\\(\\overarc{CD}=130\\degree\\)，求 \\(\\angle B+\\angle E\\) 的度數。",
    "ref": "圖見課本 p.118 第 2 題",
    "steps": [
     "\\(\\angle B=\\frac{1}{2}（\\overarc{FE}+\\overarc{ED}）\\)，\\(\\angle E=\\frac{1}{2}（\\overarc{AB}+\\overarc{BC}）\\)",
@@ -23587,7 +23587,7 @@ window.SOLUTIONS = {
    "src": "習作",
    "page": "印 35",
    "title": "基礎題第 4 題",
-   "q": "如圖，\\(\\overline{AB}\\) 為圓 \\(O\\) 的直徑，且圓上有 \\(C\\)、\\(D\\) 兩點。若 \\(\\overline{AC}=12\\)，\\(\\overline{AD}=16\\)，\\(\\overline{AB}=20\\)，求 \\(\\overarc{AC}+\\overarc{AD}\\) 的度數。\n承上，\\(\\overline{AC}=12\\)、\\(\\overline{AD}=16\\)、\\(\\overline{AB}=20\\)。",
+   "q": "如圖，\\(\\overline{AB}\\) 為圓 \\(O\\) 的直徑，且圓上有 \\(C\\)、\\(D\\) 兩點。若 \\(\\overline{AC}=12\\)，\\(\\overline{AD}=16\\)，\\(\\overline{AB}=20\\)，求 \\(\\overarc{AC}+\\overarc{AD}\\) 的度數。",
    "ref": "圖見習作 p.35（$111$ 會考第 $21$ 題）",
    "steps": [
     "\\(\\because\\) 半圓所對的圓周角是直角，\\(\\therefore \\angle ACB=90\\degree\\)",
@@ -23677,7 +23677,7 @@ window.SOLUTIONS = {
    "src": "習作",
    "page": "印 35",
    "title": "基礎題第 5 題",
-   "q": "如圖，四邊形 \\(ABCD\\) 為圓內接四邊形，\\(\\overleftrightarrow{AB}\\)、\\(\\overleftrightarrow{CD}\\) 交於 \\(P\\) 點，若 \\(\\angle P=40\\degree\\)，\\(\\angle ABC=100\\degree\\)，求 \\(\\angle A\\) 的度數。\n承上，\\(\\angle P=40\\degree\\)、\\(\\angle ABC=100\\degree\\)。",
+   "q": "如圖，四邊形 \\(ABCD\\) 為圓內接四邊形，\\(\\overleftrightarrow{AB}\\)、\\(\\overleftrightarrow{CD}\\) 交於 \\(P\\) 點，若 \\(\\angle P=40\\degree\\)，\\(\\angle ABC=100\\degree\\)，求 \\(\\angle A\\) 的度數。",
    "ref": "圖見習作 p.35",
    "steps": [
     "\\(\\because\\) 四邊形 \\(ABCD\\) 為圓內接四邊形（對角互補）",
@@ -23758,7 +23758,7 @@ window.SOLUTIONS = {
    "src": "習作",
    "page": "印 35",
    "title": "基礎題第 6 題",
-   "q": "如圖，\\(\\overleftrightarrow{PA}\\)、\\(\\overleftrightarrow{PB}\\) 切圓 \\(O\\) 於 \\(A\\)、\\(B\\) 兩點，若 \\(\\angle P=70\\degree\\)，求 \\(\\overarc{AB}\\) 的度數。\n承上，\\(\\angle P=70\\degree\\)。",
+   "q": "如圖，\\(\\overleftrightarrow{PA}\\)、\\(\\overleftrightarrow{PB}\\) 切圓 \\(O\\) 於 \\(A\\)、\\(B\\) 兩點，若 \\(\\angle P=70\\degree\\)，求 \\(\\overarc{AB}\\) 的度數。",
    "ref": "圖見習作 p.35",
    "steps": [
     "\\(\\because \\overleftrightarrow{PA}\\)、\\(\\overleftrightarrow{PB}\\) 切圓 \\(O\\) 於 \\(A\\)、\\(B\\)",
@@ -23859,7 +23859,7 @@ window.SOLUTIONS = {
    "src": "習作",
    "page": "印 36",
    "title": "精熟題第 1 題",
-   "q": "如圖，\\(A\\)、\\(B\\)、\\(C\\) 皆在圓 \\(O\\) 上，\\(\\angle A=60\\degree\\)、\\(\\angle C=30\\degree\\)。傑克與安琪想作圓內接正三角形 \\(ADE\\)：\n傑克：以 \\(A\\) 為圓心、\\(\\overline{BC}\\) 為半徑畫弧，交圓 \\(O\\) 於 \\(D\\)、\\(E\\)。\n安琪：以 \\(C\\) 為圓心、\\(\\overline{AB}\\) 為半徑畫弧，交圓 \\(O\\) 於 \\(D\\)、\\(E\\)。\n兩人都把 \\(D\\)、\\(E\\) 連成 \\(\\triangle ADE\\)。關於兩人的作圖方法，下列敘述何者正確？\n（A）兩人皆正確　（B）兩人皆錯誤　（C）僅傑克正確　（D）僅安琪正確\n承上，\\(\\angle A=60\\degree\\)、\\(\\angle C=30\\degree\\)。",
+   "q": "如圖，\\(A\\)、\\(B\\)、\\(C\\) 皆在圓 \\(O\\) 上，\\(\\angle A=60\\degree\\)、\\(\\angle C=30\\degree\\)。傑克與安琪想作圓內接正三角形 \\(ADE\\)：\n傑克：以 \\(A\\) 為圓心、\\(\\overline{BC}\\) 為半徑畫弧，交圓 \\(O\\) 於 \\(D\\)、\\(E\\)。\n安琪：以 \\(C\\) 為圓心、\\(\\overline{AB}\\) 為半徑畫弧，交圓 \\(O\\) 於 \\(D\\)、\\(E\\)。\n兩人都把 \\(D\\)、\\(E\\) 連成 \\(\\triangle ADE\\)。關於兩人的作圖方法，下列敘述何者正確？\n（A）兩人皆正確　（B）兩人皆錯誤　（C）僅傑克正確　（D）僅安琪正確",
    "ref": "圖見習作 p.36",
    "steps": [
     "傑克：\\(\\because \\angle BAC=60\\degree\\)，\\(\\therefore \\overarc{BC}=120\\degree\\)",
@@ -24002,7 +24002,7 @@ window.SOLUTIONS = {
    "src": "習作",
    "page": "印 36",
    "title": "精熟題第 2 題",
-   "q": "如圖，有一個圓通過 \\(\\triangle ABC\\) 的三個頂點，且 \\(\\overline{BC}\\) 的中垂線與 \\(\\overarc{AC}\\) 相交於 \\(D\\) 點。若 \\(\\angle B=78\\degree\\)，\\(\\angle C=42\\degree\\)，求 \\(\\overarc{AD}\\) 的度數。\n承上，\\(\\angle B=78\\degree\\)、\\(\\angle C=42\\degree\\)。",
+   "q": "如圖，有一個圓通過 \\(\\triangle ABC\\) 的三個頂點，且 \\(\\overline{BC}\\) 的中垂線與 \\(\\overarc{AC}\\) 相交於 \\(D\\) 點。若 \\(\\angle B=78\\degree\\)，\\(\\angle C=42\\degree\\)，求 \\(\\overarc{AD}\\) 的度數。",
    "ref": "圖見習作 p.36（$103$ 會考第 $10$ 題）。$E$ 為中垂線與 $\\overarc{BC}$ 的另一個交點，$M$ 為 $\\overline{BC}$ 的中點",
    "steps": [
     "\\(\\angle A=180\\degree-（78\\degree+42\\degree）=60\\degree\\)，\\(\\therefore \\overarc{BC}=120\\degree\\)",
@@ -27521,7 +27521,7 @@ window.SOLUTIONS = {
    "src": "課本・隨堂練習",
    "page": "印 160",
    "title": "隨堂練習 課P160 第 1 題",
-   "q": "如圖，在直角三角形 \\(ABC\\) 中，\\(\\angle A=90\\degree\\)，\\(O\\) 點為外心，\\(\\overline{AB}=7\\)，\\(\\overline{AC}=24\\)，求 \\(\\overline{OA}\\) 的長。\n承上，\\(\\overline{AB}=7\\)、\\(\\overline{AC}=24\\)。",
+   "q": "如圖，在直角三角形 \\(ABC\\) 中，\\(\\angle A=90\\degree\\)，\\(O\\) 點為外心，\\(\\overline{AB}=7\\)，\\(\\overline{AC}=24\\)，求 \\(\\overline{OA}\\) 的長。",
    "ref": "圖見課本 p.160 第 1 題",
    "steps": [
     "斜邊 \\(\\overline{BC}=\\sqrt{7^2+24^2}=25\\)",
@@ -27608,7 +27608,7 @@ window.SOLUTIONS = {
    "src": "課本・隨堂練習",
    "page": "印 160",
    "title": "隨堂練習 課P160 第 2 題",
-   "q": "如圖，在直角三角形 \\(ABC\\) 中，\\(\\angle B=90\\degree\\)，\\(D\\) 為 \\(\\overline{AC}\\) 中點，\\(\\overline{BD}=\\overline{BC}=4\\)，求直角三角形 \\(ABC\\) 的面積。\n承上，\\(\\overline{BD}=\\overline{BC}=4\\)。",
+   "q": "如圖，在直角三角形 \\(ABC\\) 中，\\(\\angle B=90\\degree\\)，\\(D\\) 為 \\(\\overline{AC}\\) 中點，\\(\\overline{BD}=\\overline{BC}=4\\)，求直角三角形 \\(ABC\\) 的面積。",
    "ref": "圖見課本 p.160 第 2 題",
    "steps": [
     "\\(\\because \\triangle ABC\\) 為直角三角形，又 \\(D\\) 為斜邊 \\(\\overline{AC}\\) 中點",
@@ -27774,7 +27774,7 @@ window.SOLUTIONS = {
    "src": "課本・隨堂練習",
    "page": "印 162",
    "title": "隨堂練習 課P162 第 1 題",
-   "q": "如圖，\\(O\\) 點為銳角三角形 \\(ABC\\) 的外心，\\(\\angle BAC=46\\degree\\)，\\(\\angle ABC=79\\degree\\)，求 \\(\\angle AOB\\) 的度數。\n承上，\\(\\angle BAC=46\\degree\\)、\\(\\angle ABC=79\\degree\\)。",
+   "q": "如圖，\\(O\\) 點為銳角三角形 \\(ABC\\) 的外心，\\(\\angle BAC=46\\degree\\)，\\(\\angle ABC=79\\degree\\)，求 \\(\\angle AOB\\) 的度數。",
    "ref": "圖見課本 p.162 第 1 題。虛線是三條半徑",
    "steps": [
     "\\(\\angle ACB=180\\degree-46\\degree-79\\degree=55\\degree\\)",
@@ -27850,7 +27850,7 @@ window.SOLUTIONS = {
    "src": "課本・隨堂練習",
    "page": "印 162",
    "title": "隨堂練習 課P162 第 2 題",
-   "q": "如圖，\\(O\\) 點為鈍角三角形 \\(ABC\\) 的外心，\\(\\angle ABC=28\\degree\\)，\\(\\angle BAC=106\\degree\\)，求 \\(\\angle AOB\\) 及 \\(\\angle BOC\\) 的度數。\n承上，\\(\\angle ABC=28\\degree\\)、\\(\\angle BAC=106\\degree\\)。",
+   "q": "如圖，\\(O\\) 點為鈍角三角形 \\(ABC\\) 的外心，\\(\\angle ABC=28\\degree\\)，\\(\\angle BAC=106\\degree\\)，求 \\(\\angle AOB\\) 及 \\(\\angle BOC\\) 的度數。",
    "ref": "圖見課本 p.162 第 2 題。$D$ 是圓上另一點，用來說明 $\\overarc{BDC}$",
    "steps": [
     "\\(\\angle ACB=180\\degree-28\\degree-106\\degree=46\\degree\\)",
@@ -27936,7 +27936,7 @@ window.SOLUTIONS = {
    "src": "課本・隨堂練習",
    "page": "印 163",
    "title": "隨堂練習 課P163",
-   "q": "在梯形 \\(ABCD\\) 中，\\(\\overline{AD} \\parallel \\overline{BC}\\)，\\(O\\) 點為 \\(\\triangle ABC\\) 與 \\(\\triangle ACD\\) 的外心，若 \\(\\angle BOC=140\\degree\\)，\\(\\angle D=110\\degree\\)，求 \\(\\angle ACB\\) 的度數。\n承上，\\(\\angle BOC=140\\degree\\)、\\(\\angle D=110\\degree\\)。",
+   "q": "在梯形 \\(ABCD\\) 中，\\(\\overline{AD} \\parallel \\overline{BC}\\)，\\(O\\) 點為 \\(\\triangle ABC\\) 與 \\(\\triangle ACD\\) 的外心，若 \\(\\angle BOC=140\\degree\\)，\\(\\angle D=110\\degree\\)，求 \\(\\angle ACB\\) 的度數。",
    "ref": "圖見課本 p.163。$O$ 同時是兩個三角形的外心，所以 $A$、$B$、$C$、$D$ 共圓",
    "steps": [
     "\\(\\angle BAC=\\frac{1}{2}\\overarc{BC}=\\frac{1}{2}\\angle BOC=\\frac{1}{2}×140\\degree=70\\degree\\)",
@@ -28403,7 +28403,7 @@ window.SOLUTIONS = {
    "src": "課本・隨堂練習",
    "page": "印 168",
    "title": "隨堂練習 課P168 第 1 題",
-   "q": "如圖，\\(I\\) 點為 \\(\\triangle DEF\\) 的內心，\\(\\angle EFD=40\\degree\\)，\\(\\angle E=80\\degree\\)，求 \\(\\angle DIF\\) 的度數。\n承上，\\(\\angle EFD=40\\degree\\)、\\(\\angle E=80\\degree\\)。",
+   "q": "如圖，\\(I\\) 點為 \\(\\triangle DEF\\) 的內心，\\(\\angle EFD=40\\degree\\)，\\(\\angle E=80\\degree\\)，求 \\(\\angle DIF\\) 的度數。",
    "ref": "圖見課本 p.168 第 1 題",
    "steps": [
     "\\(\\angle EDF=180\\degree-40\\degree-80\\degree=60\\degree\\)",
@@ -28479,7 +28479,7 @@ window.SOLUTIONS = {
    "src": "課本・隨堂練習",
    "page": "印 168",
    "title": "隨堂練習 課P168 第 2 題",
-   "q": "如圖，\\(I\\) 點為 \\(\\triangle PQR\\) 的內心，\\(\\angle QIR=135\\degree\\)，求 \\(\\angle P\\) 的度數。\n承上，\\(\\angle QIR=135\\degree\\)。",
+   "q": "如圖，\\(I\\) 點為 \\(\\triangle PQR\\) 的內心，\\(\\angle QIR=135\\degree\\)，求 \\(\\angle P\\) 的度數。",
    "ref": "圖見課本 p.168 第 2 題",
    "steps": [
     "\\(\\angle IQR+\\angle IRQ=180\\degree-135\\degree=45\\degree\\)",
@@ -28991,7 +28991,7 @@ window.SOLUTIONS = {
    "src": "課本・隨堂練習",
    "page": "印 177",
    "title": "隨堂練習 課P177 第 1 題",
-   "q": "如圖，在 \\(\\triangle PQR\\) 中，\\(M\\)、\\(N\\) 分別為 \\(\\overline{PQ}\\)、\\(\\overline{QR}\\) 的中點，\\(\\overline{PN}\\)、\\(\\overline{RM}\\) 交於 \\(G\\) 點，若 \\(\\overline{GM}+\\overline{GN}=5\\)，求 \\(\\overline{PN}+\\overline{RM}\\) 的長。\n承上，\\(\\overline{GM}+\\overline{GN}=5\\)。",
+   "q": "如圖，在 \\(\\triangle PQR\\) 中，\\(M\\)、\\(N\\) 分別為 \\(\\overline{PQ}\\)、\\(\\overline{QR}\\) 的中點，\\(\\overline{PN}\\)、\\(\\overline{RM}\\) 交於 \\(G\\) 點，若 \\(\\overline{GM}+\\overline{GN}=5\\)，求 \\(\\overline{PN}+\\overline{RM}\\) 的長。",
    "ref": "圖見課本 p.177 第 1 題",
    "steps": [
     "\\(\\because G\\) 點為 \\(\\triangle PQR\\) 的重心（兩條中線的交點）",
@@ -29085,7 +29085,7 @@ window.SOLUTIONS = {
    "src": "課本・隨堂練習",
    "page": "印 177",
    "title": "隨堂練習 課P177 第 2 題",
-   "q": "如圖，\\(G\\) 為 \\(\\triangle ABC\\) 的重心，\\(J\\) 為 \\(\\triangle GBC\\) 的重心，若 \\(\\overline{AG}=24\\)，求 \\(\\overline{GJ}\\) 的長。\n承上，\\(\\overline{AG}=24\\)。",
+   "q": "如圖，\\(G\\) 為 \\(\\triangle ABC\\) 的重心，\\(J\\) 為 \\(\\triangle GBC\\) 的重心，若 \\(\\overline{AG}=24\\)，求 \\(\\overline{GJ}\\) 的長。",
    "ref": "圖見課本 p.177 第 2 題。$J$ 在 $\\overline{GD}$ 上",
    "steps": [
     "\\(\\because G\\) 點為 \\(\\triangle ABC\\) 的重心，\\(\\therefore \\overline{AG}：\\overline{GD}=2：1\\)",
@@ -29869,7 +29869,7 @@ window.SOLUTIONS = {
    "src": "習作",
    "page": "印 48",
    "title": "基礎題第 2 題",
-   "q": "如圖，\\(O\\) 點為 \\(\\triangle ABC\\) 的外心，\\(\\overline{AB}=\\overline{AC}\\)，\\(\\overline{BC}=16\\)，\\(\\overline{OA}=10\\)，求 \\(\\overline{AD}\\) 的長。\n承上，\\(\\overline{BC}=16\\)、\\(\\overline{OA}=10\\)。",
+   "q": "如圖，\\(O\\) 點為 \\(\\triangle ABC\\) 的外心，\\(\\overline{AB}=\\overline{AC}\\)，\\(\\overline{BC}=16\\)，\\(\\overline{OA}=10\\)，求 \\(\\overline{AD}\\) 的長。",
    "ref": "圖見習作 p.48 第 2 題。虛線 $\\overline{BO}$ 是解題的輔助線；$\\overline{AB}=\\overline{AC}$ 用等長記號重現",
    "steps": [
     "\\(\\because \\overline{AB}=\\overline{AC}\\) 且 \\(\\overline{AD} \\perp \\overline{BC}\\)，\\(\\therefore \\overline{BD}=\\overline{DC}=8\\)",
@@ -29974,7 +29974,7 @@ window.SOLUTIONS = {
    "src": "習作",
    "page": "印 48",
    "title": "基礎題第 3 題",
-   "q": "如圖，在 \\(\\triangle ABC\\) 中，\\(O\\) 點為外心，若 \\(\\angle A=80\\degree\\)，求 \\(\\angle BOC\\) 的度數。\n承上，\\(\\angle A=80\\degree\\)。",
+   "q": "如圖，在 \\(\\triangle ABC\\) 中，\\(O\\) 點為外心，若 \\(\\angle A=80\\degree\\)，求 \\(\\angle BOC\\) 的度數。",
    "ref": "圖見習作 p.48 第 3 題，原書圖上標了 $80\\degree$",
    "steps": [
     "\\(\\because O\\) 點為 \\(\\triangle ABC\\) 的外心，可畫出外接圓",
@@ -30062,7 +30062,7 @@ window.SOLUTIONS = {
    "src": "習作",
    "page": "印 49",
    "title": "基礎題第 4 題",
-   "q": "如圖，在 \\(\\triangle DEF\\) 中，\\(I\\) 點為內心，若 \\(\\angle EIF=126\\degree\\)，求 \\(\\angle D\\) 的度數。\n承上，\\(\\angle EIF=126\\degree\\)。",
+   "q": "如圖，在 \\(\\triangle DEF\\) 中，\\(I\\) 點為內心，若 \\(\\angle EIF=126\\degree\\)，求 \\(\\angle D\\) 的度數。",
    "ref": "圖見習作 p.49 第 4 題，原書圖上標了 $\\angle 1$、$\\angle 2$",
    "steps": [
     "\\(\\angle 1+\\angle 2=180\\degree-\\angle EIF=180\\degree-126\\degree=54\\degree\\)",
@@ -30338,7 +30338,7 @@ window.SOLUTIONS = {
    "src": "習作",
    "page": "印 50",
    "title": "基礎題第 6 題",
-   "q": "如圖，在 \\(\\triangle ABC\\) 中，\\(\\angle A=90\\degree\\)，已知 \\(\\overline{BC}=17\\)，\\(\\overline{AC}=15\\)，求 \\(\\triangle ABC\\) 的內切圓半徑。\n承上，\\(\\overline{BC}=17\\)、\\(\\overline{AC}=15\\)、\\(\\angle A=90\\degree\\)。",
+   "q": "如圖，在 \\(\\triangle ABC\\) 中，\\(\\angle A=90\\degree\\)，已知 \\(\\overline{BC}=17\\)，\\(\\overline{AC}=15\\)，求 \\(\\triangle ABC\\) 的內切圓半徑。",
    "ref": "圖見習作 p.50 第 6 題",
    "steps": [
     "\\(\\overline{AB}=\\sqrt{17^2-15^2}=8\\)",
