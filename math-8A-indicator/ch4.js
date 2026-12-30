@@ -220,6 +220,46 @@ window.DECK = window.DECK || [];
     })));
   };
 
+  const CTR = (y, s, fs, c, k) => TX(220, y, s, { anchor: 'middle', fs, c: c || INK, op: k });
+
+  const radStep = (h) => {
+    radBars(h);
+    const sl = h.querySelector('.steps-r');
+    if (sl) sl.addEventListener('input', () => radBars(h));
+  };
+
+  const bigStep = (h, vb, steps, opt) => {
+    SV.stepper(h, vb, steps.map(st => ({ ...st, t: `<span style="font-size:20px">${st.t}</span>` })), opt);
+    const x = h.querySelector('.step-txt');
+    if (x && x.style) { x.style.flex = '1 0 100%'; x.style.maxWidth = 'none'; x.style.textAlign = 'center'; }
+  };
+
+  const fillSteps = (h, vb, t0, rows, fs) => {
+    const paint = (n, k) => rows.map((r, j) => {
+      const on = j < n, op = j === n - 1 ? k : 1;
+      const B = (a) => on ? `<tspan fill="${GRN}" fill-opacity="${op}">${a}</tspan>` : `<tspan fill="${AMB}">□</tspan>`;
+      return TX(r.x === undefined ? 24 : r.x, r.y, r.f(B), { fs, c: INK });
+    }).join('');
+    bigStep(h, vb, [{ t: t0, d: () => paint(0, 1) }, ...rows.map((r, j) => ({ t: r.t, d: k => paint(j + 1, k) }))], { acc: false });
+  };
+
+  const discPage = (h, o) => bigStep(h, '0 0 440 350', [
+    { t: '先自己寫：a、b、c 是多少？', d: () => CTR(42, o.e, 34) },
+    {
+      t: '抄 a、b、c，負號一起抄', d: k => ['a', 'b', 'c'].map((nm, j) => {
+        const col = [VIO, BLU, AMB][j], x = 14 + j * 140;
+        return BOX(x, 66, 132, 58, { r: 12, stroke: col, sw: 2.4, op: k }) +
+          TX(x + 66, 105, `${nm} ＝ ${N(o.abc[j])}`, { anchor: 'middle', fs: 28, c: col, op: k });
+      }).join('')
+    },
+    { t: '代進 b² − 4ac', d: k => CTR(174, o.sub, 32, INK, k) },
+    { t: '算出來', d: k => CTR(226, o.calc, 32, BLU, k) },
+    {
+      t: '看正負，寫有幾個解', d: k =>
+        BOX(30, 256, 380, 76, { r: 16, fill: '#fff', stroke: o.col, sw: 3, op: k }) + CTR(306, o.n, 34, o.col, k)
+    }
+  ]);
+
   window.DECK.push({
     ch: 4,
     title: '一元二次方程式',
@@ -2203,6 +2243,436 @@ window.DECK = window.DECK || [];
           q: '下課前一分鐘：\\(x^2-3x-4=0\\) 的 \\(-b\\)？',
           steps: ['\\(b=-3\\)'],
           ans: '\\(-b=3\\)'
+        }
+      },
+
+      {
+        sec: '4-2', secName: '配方法與一元二次方程式的公式解',
+        title: '重點回顧｜平方根有兩個',
+        points: [
+          '\\(b^2=a\\)，\\(b\\) 就是 \\(a\\) 的<b>平方根</b>。',
+          '正數的平方根有<b>兩個</b>，一正一負。'
+        ],
+        formula: { label: '正數的平方根<span class="pgref">講義 1</span>', tex: 'b=\\pm\\sqrt a' },
+        visual: (h) => {
+          bigStep(h, '0 0 440 330', [
+            { t: '哪些數的平方是 9？', d: () => CTR(52, '□² ＝ 9', 42) },
+            { t: '3 的平方是 9', d: k => CTR(124, '3² ＝ 9', 38, BLU, k) },
+            { t: '−3 的平方也是 9', d: k => CTR(188, '(−3)² ＝ 9', 38, BLU, k) },
+            {
+              t: '兩個合起來寫', d: k =>
+                BOX(24, 222, 392, 86, { r: 16, fill: '#fff', stroke: GRN, sw: 3, op: k }) +
+                CTR(278, '9 的平方根是 ±3', 38, GRN, k)
+            }
+          ]);
+        }
+      },
+      {
+        sec: '4-2', secName: '配方法與一元二次方程式的公式解',
+        title: '重點回顧｜正數，寫 ±',
+        points: [
+          '右邊是<b>正數</b>：答案有兩個，寫 ±。',
+          '開不盡，就<b>留著根號</b>。'
+        ],
+        formula: { label: '正數開回去<span class="pgref">講義 1 (1)～(3)</span>', tex: 'x^2=a\\;\\Rightarrow\\;x=\\pm\\sqrt a' },
+        visual: (h) => {
+          bigStep(h, '0 0 440 330', [
+            {
+              t: '先自己寫', d: () => TX(20, 48, '(1) 25 的平方根是', { fs: 32 }) +
+                TX(20, 158, '(2) x² ＝ 16', { fs: 32 }) + TX(20, 268, '(3) x² ＝ 5', { fs: 32 })
+            },
+            { t: '第 (1) 題：5² 和 (−5)² 都是 25', d: k => TX(330, 50, '±5', { fs: 40, c: GRN, op: k }) },
+            { t: '第 (2) 題：4² 和 (−4)² 都是 16', d: k => TX(250, 160, 'x ＝ ±4', { fs: 36, c: GRN, op: k }) },
+            { t: '第 (3) 題：開不盡，留著根號', d: k => TX(250, 270, `x ＝ ±${RT(5)}`, { fs: 36, c: GRN, op: k }) }
+          ]);
+          radStep(h);
+        }
+      },
+      {
+        sec: '4-2', secName: '配方法與一元二次方程式的公式解',
+        title: '重點回顧｜0 和負數',
+        points: [
+          '\\(x^2=0\\)：只有 \\(0\\) 的平方是 \\(0\\)。',
+          '\\(x^2=-4\\)：平方<b>不會是負的</b>。'
+        ],
+        formula: { label: '先看右邊<span class="pgref">講義 1 (4)、(5)</span>', tex: 'x^2=0\\qquad x^2=-4' },
+        visual: (h) => {
+          bigStep(h, '0 0 440 330', [
+            { t: '先自己寫', d: () => TX(20, 60, '(4) x² ＝ 0', { fs: 36 }) + TX(20, 220, '(5) x² ＝ −4', { fs: 36 }) },
+            { t: '第 (4) 題：右邊是 0', d: k => TX(90, 122, 'x ＝ 0', { fs: 42, c: GRN, op: k }) },
+            { t: '第 (5) 題：平方不會是負的', d: k => TX(90, 286, '無解', { fs: 42, c: RED, op: k }) }
+          ]);
+        }
+      },
+      {
+        sec: '4-2', secName: '配方法與一元二次方程式的公式解',
+        title: '重點回顧｜括號看成一塊',
+        points: [
+          '把 \\(x+2\\) 看成<b>一塊</b>。',
+          '右邊是正數，開回去<b>寫 ±</b>。'
+        ],
+        formula: { label: '一塊的平方<span class="pgref">講義 1 (6)</span>', tex: '(x+2)^2=9' },
+        visual: (h) => {
+          bigStep(h, '0 0 440 330', [
+            { t: '題目', d: () => CTR(72, '(x ＋ 2)² ＝ 9', 46) },
+            {
+              t: 'x ＋ 2 看成一塊', d: k =>
+                SV.seg(106, 92, 106 + 122 * k, 92, AMB, 6) +
+                CTR(166, '一塊² ＝ 9', 40, AMB, k)
+            },
+            {
+              t: '正數開回去，寫 ±', d: k =>
+                BOX(50, 214, 340, 90, { r: 16, fill: '#fff', stroke: GRN, sw: 3, op: k }) + CTR(274, 'x ＋ 2 ＝ ±3', 44, GRN, k)
+            }
+          ]);
+        },
+        caption: '<span style="font-size:1.3em">配方法最後就是用這一步。</span>'
+      },
+      {
+        sec: '4-2', secName: '配方法與一元二次方程式的公式解',
+        title: '重點回顧｜砍一半，再平方',
+        points: [
+          '先把 4 <b>砍一半</b>，填右邊。',
+          '再<b>平方</b>，填左邊。'
+        ],
+        formula: { label: '口訣：中間砍一半，再平方<span class="pgref">講義 2</span>', tex: 'x^2+4x+\\square=(x+\\square)^2' },
+        visual: (h) => {
+          const eq = (l, r) => CTR(58, `x² ＋ <tspan fill="${BLU}">4</tspan>x ＋ ${l} ＝ (x ＋ ${r})²`, 34);
+          const Q = `<tspan fill="${AMB}">□</tspan>`, A = (v) => `<tspan fill="${GRN}">${v}</tspan>`;
+          const half = (k) => CTR(158, '4 的一半是 2', 38, BLU, k) + CTR(200, '填右邊', 24, GREY, k);
+          bigStep(h, '0 0 440 330', [
+            { t: '中間是 4', d: () => eq(Q, Q) },
+            { t: '砍一半，填右邊', d: k => eq(Q, A(2)) + half(k) },
+            { t: '再平方，填左邊', d: k => eq(A(4), A(2)) + half(1) + CTR(268, '2² ＝ 4', 38, BLU, k) + CTR(310, '填左邊', 24, GREY, k) }
+          ], { acc: false });
+        }
+      },
+      {
+        sec: '4-2', secName: '配方法與一元二次方程式的公式解',
+        title: '重點回顧｜配方練四題',
+        points: [
+          '先填右邊：<b>砍一半</b>。',
+          '再填左邊：<b>平方</b>。',
+          '中間是減的，右邊括號裡也是減。'
+        ],
+        formula: { label: '照這一題做<span class="pgref">講義 2 (1)～(4)</span>', tex: 'x^2+4x+4=(x+2)^2' },
+        visual: (h) => {
+          fillSteps(h, '0 0 440 330', '先自己填', [
+            { t: '第 (1) 題：2 的一半是 1，1² ＝ 1', y: 50, f: B => `(1) x² ＋ 2x ＋ ${B(1)} ＝ (x ＋ ${B(1)})²` },
+            { t: '第 (2) 題：6 的一半是 3，3² ＝ 9', y: 130, f: B => `(2) x² ＋ 6x ＋ ${B(9)} ＝ (x ＋ ${B(3)})²` },
+            { t: '第 (3) 題：10 的一半是 5，5² ＝ 25', y: 210, f: B => `(3) x² ＋ 10x ＋ ${B(25)} ＝ (x ＋ ${B(5)})²` },
+            { t: '第 (4) 題：8 的一半是 4，4² ＝ 16', y: 290, f: B => `(4) x² − 8x ＋ ${B(16)} ＝ (x − ${B(4)})²` }
+          ].map(r => ({ x: 8, ...r })), 29);
+        }
+      },
+      {
+        sec: '4-2', secName: '配方法與一元二次方程式的公式解',
+        title: '重點回顧｜兩邊一起加',
+        points: [
+          '等號像天平，左右要<b>一樣重</b>。',
+          '只加一邊，天平就歪了。'
+        ],
+        formula: { label: '左邊加多少，右邊也加多少<span class="pgref">講義 2</span>', tex: '\\text{左邊}+4\\;=\\;\\text{右邊}+4' },
+        visual: (h) => {
+
+          const scale = (deg, l, r, msg, col, k) => {
+            const cx = 220, cy = 44, R = 128, a = deg * Math.PI / 180;
+            const pan = (sgn, name, plus) => {
+              const x = cx + sgn * R * Math.cos(a), y = cy - sgn * R * Math.sin(a);
+              return SV.seg(x, y, x - 62, y + 104, INK, 3) + SV.seg(x, y, x + 62, y + 104, INK, 3) +
+                `<path d="M${x - 72} ${y + 104} Q${x} ${y + 140} ${x + 72} ${y + 104} Z" fill="${LINE}" stroke="${INK}" stroke-width="3"/>` +
+                (plus ? BOX(x - 32, y + 54, 64, 48, { r: 8, fill: '#fff', stroke: AMB, sw: 3, op: plus }) +
+                  TX(x, y + 88, '＋4', { anchor: 'middle', fs: 28, c: AMB, op: plus }) : '') +
+                TX(x, y + 158, name, { anchor: 'middle', fs: 26, c: INK });
+            };
+            return SV.seg(cx, cy, cx, 250, INK, 4) + SV.seg(cx - 44, 250, cx + 44, 250, INK, 5) +
+              SV.seg(cx - R * Math.cos(a), cy + R * Math.sin(a), cx + R * Math.cos(a), cy - R * Math.sin(a), INK, 5) +
+              `<circle cx="${cx}" cy="${cy}" r="8" fill="${INK}"/>` + pan(-1, '左邊', l) + pan(1, '右邊', r) +
+              CTR(306, msg, 32, col, k);
+          };
+          bigStep(h, '0 0 440 330', [
+            { t: '等號的左右兩邊一樣重', d: () => scale(0, 0, 0, '一樣重', INK, 1) },
+            { t: '只有左邊加 4', d: k => scale(12 * k, k, 0, '歪了！', RED, k) },
+            { t: '右邊也加 4', d: k => scale(12 * (1 - k), 1, k, '又平衡了', GRN, k) }
+          ], { acc: false });
+        }
+      },
+      {
+        sec: '4-2', secName: '配方法與一元二次方程式的公式解',
+        title: '重點回顧｜配方法例題',
+        points: [
+          '數字搬到<b>右邊</b>。',
+          '中間砍一半、再平方，<b>兩邊都加</b>。',
+          '開回去，<b>寫 ±</b>，拆成兩個答案。'
+        ],
+        formula: { label: '例題<span class="pgref">講義 3</span>', tex: 'x^2+2x-1599=0' },
+        visual: (h) => {
+          const row = (y, s, col) => k => TX(36, y, s, { fs: 32, c: col || INK, op: k });
+          const one = `<tspan fill="${AMB}">1</tspan>`;
+          bigStep(h, '0 0 440 400', [
+            { t: '題目', d: row(36, 'x² ＋ 2x − 1599 ＝ 0') },
+            { t: '數字搬到右邊', d: row(92, 'x² ＋ 2x ＝ 1599') },
+            { t: '2 砍一半是 1，再平方是 1，兩邊都加 1', d: row(148, `x² ＋ 2x ＋ ${one} ＝ 1599 ＋ ${one}`) },
+            { t: '左邊寫成括號的平方', d: row(204, '(x ＋ 1)² ＝ 1600') },
+            { t: '平方根有兩個', d: row(260, 'x ＋ 1 ＝ ±40') },
+            { t: '第一個：x ＋ 1 ＝ 40', d: row(322, 'x ＋ 1 ＝ 40，x ＝ 39', GRN) },
+            { t: '第二個：x ＋ 1 ＝ −40', d: row(380, 'x ＋ 1 ＝ −40，x ＝ −41', GRN) }
+          ]);
+        }
+      },
+      {
+        sec: '4-2', secName: '配方法與一元二次方程式的公式解',
+        title: '重點回顧｜配方法練習 1',
+        points: [
+          '4 砍一半，再平方。',
+          '左邊加多少，<b>右邊也加多少</b>。'
+        ],
+        formula: { label: '練習 1<span class="pgref">講義 3</span>', tex: 'x^2+4x-5=0' },
+        visual: (h) => {
+          fillSteps(h, '0 0 440 350', '先自己填：x² ＋ 4x − 5 ＝ 0', [
+            { t: '數字搬到右邊', y: 44, f: B => `x² ＋ 4x ＝ ${B(5)}` },
+            { t: '4 砍一半是 2，再平方是 4，兩邊都加 4', y: 114, f: B => `x² ＋ 4x ＋ ${B(4)} ＝ 5 ＋ ${B(4)}` },
+            { t: '左邊寫成括號的平方', y: 184, f: B => `(x ＋ ${B(2)})² ＝ ${B(9)}` },
+            { t: '開回去，寫 ±', y: 254, f: B => `x ＋ ${B(2)} ＝ ±${B(3)}` },
+            { t: '−2 ＋ 3 ＝ 1，−2 − 3 ＝ −5', y: 324, f: B => `x ＝ ${B(1)} 或 x ＝ ${B('−5')}` }
+          ], 35);
+        }
+      },
+      {
+        sec: '4-2', secName: '配方法與一元二次方程式的公式解',
+        title: '重點回顧｜配方法練習 2',
+        points: [
+          '每一步都自己寫。',
+          '中間是 \\(-6x\\)，括號裡也是<b>減</b>。'
+        ],
+        formula: { label: '練習 2<span class="pgref">講義 3</span>', tex: 'x^2-6x-16=0' },
+        visual: (h) => {
+          const row = (y, s, col) => k => TX(30, y, s, { fs: 34, c: col || INK, op: k });
+          bigStep(h, '0 0 440 380', [
+            { t: '先自己寫每一步', d: row(40, 'x² − 6x − 16 ＝ 0') },
+            { t: '數字搬到右邊', d: row(104, 'x² − 6x ＝ 16') },
+            { t: '6 砍一半是 3，再平方是 9，兩邊都加 9', d: row(168, `x² − 6x ＋ <tspan fill="${AMB}">9</tspan> ＝ 16 ＋ <tspan fill="${AMB}">9</tspan>`) },
+            { t: '左邊寫成括號的平方', d: row(232, '(x − 3)² ＝ 25') },
+            { t: '開回去，寫 ±', d: row(296, 'x − 3 ＝ ±5') },
+            { t: '3 ＋ 5 ＝ 8，3 − 5 ＝ −2', d: row(360, 'x ＝ 8 或 x ＝ −2', GRN) }
+          ]);
+        }
+      },
+      {
+        sec: '4-2', secName: '配方法與一元二次方程式的公式解',
+        title: '重點回顧｜找出 a、b、c',
+        points: [
+          '\\(a\\) 跟著 \\(x^2\\)，\\(b\\) 跟著 \\(x\\)，\\(c\\) 是後面的數字。',
+          '前面的<b>負號一起抄</b>。',
+          '\\(x^2\\) 前面沒寫數字，就是 <b>1</b>。'
+        ],
+        formula: { label: '先排成這樣<span class="pgref">講義 4</span>', tex: 'ax^2+bx+c=0' },
+        visual: (h) => {
+          const T = (t, c) => `<tspan fill="${c}">${t}</tspan>`;
+          const cell = (j, nm, v, col, k) => {
+            const x = 14 + j * 140;
+            return BOX(x, 190, 132, 120, { r: 16, stroke: col, sw: 3, op: k }) +
+              TX(x + 66, 230, `${nm} ＝`, { anchor: 'middle', fs: 28, c: col, op: k }) +
+              TX(x + 66, 288, v, { anchor: 'middle', fs: 48, c: col, op: k });
+          };
+          bigStep(h, '0 0 440 330', [
+            {
+              t: '上下對著看', d: () =>
+                CTR(50, `${T('a', VIO)}x² ＋ ${T('b', BLU)}x ＋ ${T('c', AMB)} ＝ 0`, 38) +
+                CTR(136, `x² ${T('− 5', BLU)}x ＋ ${T('6', AMB)} ＝ 0`, 42)
+            },
+            { t: 'x² 前面沒寫數字，就是 1', d: k => cell(0, 'a', '1', VIO, k) },
+            { t: 'x 前面是 −5，負號一起抄', d: k => cell(1, 'b', '−5', BLU, k) },
+            { t: '後面的數字是 6', d: k => cell(2, 'c', '6', AMB, k) }
+          ]);
+        },
+        caption: '<span style="font-size:1.3em">這裡的 \\(a\\)、\\(b\\) 是方程式的係數，和平方根的 \\(a\\)、\\(b\\) 沒有關係。</span>'
+      },
+
+      {
+        sec: '4-2', secName: '配方法與一元二次方程式的公式解',
+        title: '重點回顧｜背判別式',
+        points: [
+          '先唸三次。',
+          '蓋住，默寫 <b>2 次</b>。'
+        ],
+        visual: (h) => {
+          const show = (col) => k => BOX(30, 60, 380, 170, { r: 22, fill: '#fff', stroke: col, sw: 4, op: k }) + CTR(170, 'b² − 4ac', 72, col, k);
+          const hide = (n) => () => BOX(30, 60, 380, 170, { r: 22, fill: '#fff', stroke: AMB, sw: 4, dash: '12 9' }) + CTR(160, `默寫第 ${n} 次`, 44, AMB);
+          bigStep(h, '0 0 440 290', [
+            { t: '唸三次：b 平方，減 4ac', d: show(BLU) },
+            { t: '蓋住，寫在講義上', d: hide(1) },
+            { t: '對答案', d: show(GRN) },
+            { t: '再蓋住，再寫一次', d: hide(2) },
+            { t: '對答案', d: show(GRN) }
+          ], { acc: false });
+        }
+      },
+      {
+        sec: '4-2', secName: '配方法與一元二次方程式的公式解',
+        title: '重點回顧｜看正負',
+        points: [
+          '判別式是<b>正的</b>、<b>0</b>、還是<b>負的</b>？',
+          '三種情形，三個答案。'
+        ],
+        formula: { label: '判別式<span class="pgref">講義 5</span>', tex: 'b^2-4ac' },
+        visual: (h) => {
+          const R3 = [['＞ 0', '兩個不一樣的解', GRN], ['＝ 0', '兩個解一樣（重根）', AMB], ['＜ 0', '無解', RED]];
+          bigStep(h, '0 0 440 372', [
+            {
+              t: '先自己填', d: () => R3.map(([s, , col], i) =>
+                BOX(10, 6 + i * 122, 420, 112, { r: 16, stroke: col, sw: 3 }) +
+                TX(30, 48 + i * 122, `b² − 4ac ${s.replace('<', '&lt;')}`, { fs: 32, c: INK })).join('')
+            },
+            ...R3.map(([, n, col], i) => ({
+              t: ['是正的：開根號有 ＋、− 兩個', '是 0：＋0 和 −0 一樣', '是負的：開不出來'][i],
+              d: k => TX(30, 100 + i * 122, `→ ${n}`, { fs: 36, c: col, op: k })
+            }))
+          ]);
+        }
+      },
+      {
+        sec: '4-2', secName: '配方法與一元二次方程式的公式解',
+        title: '重點回顧｜有幾個解？①',
+        points: [
+          '\\(b\\) 是負的，代進去要<b>加括號</b>。',
+          '\\((-5)^2=25\\)，不是 \\(-25\\)。'
+        ],
+        formula: { label: '算判別式<span class="pgref">講義 5 表格</span>', tex: 'x^2-5x+6=0' },
+        visual: (h) => {
+          discPage(h, { e: 'x² − 5x ＋ 6 ＝ 0', abc: [1, -5, 6], sub: '(−5)² − 4 × 1 × 6', calc: '＝ 25 − 24 ＝ 1', n: '兩個不一樣的解', col: GRN });
+        },
+        caption: '<span style="font-size:1.3em">算出來的數字不是 \\(x\\)，它只告訴你有幾個解。</span>'
+      },
+      {
+        sec: '4-2', secName: '配方法與一元二次方程式的公式解',
+        title: '重點回顧｜有幾個解？②',
+        points: [
+          '照順序：抄、代、算、看。',
+          '算完要寫出<b>有幾個解</b>。'
+        ],
+        formula: { label: '算判別式<span class="pgref">講義 5 表格</span>', tex: 'x^2+6x+9=0' },
+        visual: (h) => {
+          discPage(h, { e: 'x² ＋ 6x ＋ 9 ＝ 0', abc: [1, 6, 9], sub: '6² − 4 × 1 × 9', calc: '＝ 36 − 36 ＝ 0', n: '兩個解一樣（重根）', col: AMB });
+        },
+        caption: '<span style="font-size:1.3em">算出來的數字不是 \\(x\\)，它只告訴你有幾個解。</span>'
+      },
+      {
+        sec: '4-2', secName: '配方法與一元二次方程式的公式解',
+        title: '重點回顧｜有幾個解？③',
+        points: [
+          '\\(x^2\\) 和 \\(x\\) 前面都沒寫數字，都是 <b>1</b>。',
+          '沒寫數字，<b>不是 0</b>。'
+        ],
+        formula: { label: '算判別式<span class="pgref">講義 5 表格</span>', tex: 'x^2+x+3=0' },
+        visual: (h) => {
+          discPage(h, { e: 'x² ＋ x ＋ 3 ＝ 0', abc: [1, 1, 3], sub: '1² − 4 × 1 × 3', calc: '＝ 1 − 12 ＝ −11', n: '無解', col: RED });
+        },
+        caption: '<span style="font-size:1.3em">算出來的數字不是 \\(x\\)，它只告訴你有幾個解。</span>'
+      },
+      {
+        sec: '4-2', secName: '配方法與一元二次方程式的公式解',
+        title: '重點回顧｜有幾個解？④',
+        points: [
+          '這一題 \\(a=2\\)，不是 1。',
+          '\\(4ac\\) 是<b>三個數</b>乘起來。'
+        ],
+        formula: { label: '算判別式<span class="pgref">講義 5 表格</span>', tex: '2x^2-7x+3=0' },
+        visual: (h) => {
+          discPage(h, { e: '2x² − 7x ＋ 3 ＝ 0', abc: [2, -7, 3], sub: '(−7)² − 4 × 2 × 3', calc: '＝ 49 − 24 ＝ 25', n: '兩個不一樣的解', col: GRN });
+        },
+        caption: '<span style="font-size:1.3em">算出來的數字不是 \\(x\\)，它只告訴你有幾個解。</span>'
+      },
+      {
+        sec: '4-2', secName: '配方法與一元二次方程式的公式解',
+        title: '重點回顧｜公式解的頭尾',
+        points: [
+          '「分子是<b>負 b</b>，加減根號<b>判別式</b>，分母是 <b>2a</b>」',
+          '判別式是負的就停，寫「<b>無解</b>」。'
+        ],
+        formula: { label: '公式解<span class="pgref">講義 6</span>', tex: 'x=\\dfrac{-b\\pm\\sqrt{b^2-4ac}}{2a}' },
+        visual: (h) => {
+          bigStep(h, '0 0 440 330', [
+            {
+              t: '根號裡面就是判別式，你已經會了', d: () =>
+                TX(12, 134, 'x ＝', { fs: 40 }) + SV.seg(96, 122, 430, 122, INK, 4) +
+                TX(218, 98, RT('b² − 4ac'), { fs: 42, c: BLU })
+            },
+            { t: '頭：分子是負 b，加減', d: k => TX(98, 98, '−b ±', { fs: 42, c: VIO, op: k }) },
+            { t: '尾：分母是 2a', d: k => TX(263, 176, '2a', { anchor: 'middle', fs: 42, c: AMB, op: k }) },
+            {
+              t: '判別式是負的，就不用往下算', d: k =>
+                BOX(20, 226, 400, 84, { r: 16, fill: '#fff', stroke: RED, sw: 3, op: k }) + CTR(279, '判別式是負的 → 無解', 34, RED, k)
+            }
+          ]);
+          radStep(h);
+        }
+      },
+      {
+        sec: '4-2', secName: '配方法與一元二次方程式的公式解',
+        title: '重點回顧｜公式解：一起做',
+        points: [
+          '\\(-b\\) 是 \\(-(-5)=5\\)。',
+          '判別式前面算過了，是 <b>1</b>。'
+        ],
+        formula: { label: '一起做<span class="pgref">講義 6</span>', tex: 'x^2-5x+6=0' },
+        visual: (h) => {
+          bigStep(h, '0 0 440 390', [
+            { t: '題目：a ＝ 1，b ＝ −5，c ＝ 6', d: () => CTR(40, 'x² − 5x ＋ 6 ＝ 0', 34) },
+            {
+              t: '代進公式，判別式是 1', d: k => TX(30, 122, 'x ＝', { fs: 34, op: k }) +
+                FR(230, 112, `−(−5) ± ${RT(1)}`, '2 × 1', { fs: 34, w: 230, op: k })
+            },
+            { t: '−(−5) ＝ 5，根號 1 是 1', d: k => TX(30, 232, 'x ＝', { fs: 34, op: k }) + FR(180, 222, '5 ± 1', '2', { fs: 34, w: 130, op: k }) },
+            {
+              t: '6 ÷ 2 ＝ 3，4 ÷ 2 ＝ 2', d: k =>
+                BOX(30, 296, 380, 78, { r: 16, fill: '#fff', stroke: GRN, sw: 3, op: k }) + CTR(347, 'x ＝ 3 或 x ＝ 2', 38, GRN, k)
+            }
+          ]);
+          radStep(h);
+        }
+      },
+      {
+        sec: '4-2', secName: '配方法與一元二次方程式的公式解',
+        title: '重點回顧｜公式解：練習 1',
+        points: [
+          '分母是 \\(2a=2\\times2=4\\)。',
+          '兩個答案，一個可能是<b>分數</b>。'
+        ],
+        formula: { label: '練習 1<span class="pgref">講義 6</span>', tex: '2x^2-7x+3=0' },
+        visual: (h) => {
+          bigStep(h, '0 0 440 400', [
+            { t: '先自己算：判別式前面算過了，是 25', d: () => CTR(40, '2x² − 7x ＋ 3 ＝ 0', 34) },
+            { t: '代進公式', d: k => TX(30, 122, 'x ＝', { fs: 34, op: k }) + FR(200, 112, `7 ± ${RT(25)}`, '4', { fs: 34, w: 170, op: k }) },
+            { t: '根號 25 是 5', d: k => TX(30, 232, 'x ＝', { fs: 34, op: k }) + FR(180, 222, '7 ± 5', '4', { fs: 34, w: 130, op: k }) },
+            {
+              t: '12 ÷ 4 ＝ 3，2 ÷ 4 ＝ 1/2', d: k =>
+                BOX(30, 288, 380, 104, { r: 16, fill: '#fff', stroke: GRN, sw: 3, op: k }) +
+                TX(76, 352, 'x ＝ 3 或 x ＝', { fs: 36, c: GRN, op: k }) + FR(334, 340, '1', '2', { fs: 34, c: GRN, w: 34, op: k })
+            }
+          ]);
+          radStep(h);
+        }
+      },
+      {
+        sec: '4-2', secName: '配方法與一元二次方程式的公式解',
+        title: '重點回顧｜公式解：練習 2',
+        points: [
+          '開不盡，根號要<b>化到最簡</b>。',
+          '上下同除以 2，<b>兩項都要除</b>。'
+        ],
+        formula: { label: '練習 2<span class="pgref">講義 6</span>', tex: 'x^2+4x+1=0' },
+        visual: (h) => {
+          bigStep(h, '0 0 440 400', [
+            { t: '先自己算：a ＝ 1，b ＝ 4，c ＝ 1', d: () => CTR(40, 'x² ＋ 4x ＋ 1 ＝ 0', 34) },
+            { t: '判別式：16 − 4 ＝ 12，代進公式', d: k => TX(30, 122, 'x ＝', { fs: 34, op: k }) + FR(210, 112, `−4 ± ${RT(12)}`, '2', { fs: 34, w: 190, op: k }) },
+            { t: '根號 12 ＝ 2 倍根號 3', d: k => TX(30, 232, 'x ＝', { fs: 34, op: k }) + FR(210, 222, `−4 ± 2${RT(3)}`, '2', { fs: 34, w: 190, op: k }) },
+            {
+              t: '−4 ÷ 2 ＝ −2，2 ÷ 2 ＝ 1', d: k =>
+                BOX(60, 300, 320, 84, { r: 16, fill: '#fff', stroke: GRN, sw: 3, op: k }) + CTR(355, `x ＝ −2 ± ${RT(3)}`, 40, GRN, k)
+            }
+          ]);
+          radStep(h);
         }
       },
 
