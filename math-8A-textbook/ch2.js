@@ -166,7 +166,7 @@ window.DECK = window.DECK || [];
         const fs = parseFloat(cs.fontSize) || 16;
         const baseY = parseFloat(t.parentNode.getAttribute('y')) || (b.y + b.height * 0.8);
         sign.setAttribute('fill', 'transparent');
-        const top = baseY - fs * 0.80;
+        const top = baseY - fs * (/²/.test(t.textContent) ? 1.0 : 0.80);
         const x0 = sb.x + sb.width * 0.10;
         const x1 = sb.x + sb.width * 0.42;
         const x2 = sb.x + sb.width * 0.86;
