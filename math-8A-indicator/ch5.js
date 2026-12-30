@@ -166,6 +166,71 @@ window.DECK = window.DECK || [];
     draw();
   };
 
+  const CTR = (y, s, fs, c, k) => TX(220, y, s, { anchor: 'middle', fs, c: c || INK, op: k });
+  const bigStep = (h, vb, steps, opt) => {
+    SV.stepper(h, vb, steps.map(st => ({ ...st, t: `<span style="font-size:20px">${st.t}</span>` })), opt);
+    const x = h.querySelector('.step-txt');
+    if (x && x.style) { x.style.flex = '1 0 100%'; x.style.maxWidth = 'none'; x.style.textAlign = 'center'; }
+  };
+  const askSteps = (h, t0, rows) => bigStep(h, `0 0 440 ${rows.length * 98 + 4}`, [
+    { t: t0, d: () => rows.map(([q], i) => BOX(6, 6 + i * 98, 428, 90, { r: 16, sw: 3 }) + TX(20, 42 + i * 98, q, { fs: 30 })).join('') },
+    ...rows.map(([q, a, col, t], i) => ({ t: t || q, d: k => TX(54, 84 + i * 98, `→ ${a}`, { fs: 32, c: col, op: k }) }))
+  ]);
+
+  const QUIZ = { lo: [50, 60, 70, 80, 90], f: [2, 5, 6, 4, 3], r: [10, 25, 30, 20, 15], cf: [2, 7, 13, 17, 20], cr: [10, 35, 65, 85, 100] };
+
+  const bigTab = (y0, rows) => {
+    const lw = 110, cw = 65, rh = 64, cell = (x, y, w, f, a, fs, c, op) => BOX(x, y, w, rh, { r: 0, fill: f, stroke: INK, sw: 1.8 }) +
+      a.map((t, i) => TX(x + w / 2, y + (a.length > 1 ? 28 + i * 26 : 43), t, { anchor: 'middle', fs, c, op })).join('');
+    return cell(2, y0, lw, '#eef1f6', ['成績（分）'], 21, INK) + QUIZ.lo.map((a, i) => cell(2 + lw + i * cw, y0, cw, '#eef1f6', [`${a}～`, String(a + 10)], 25, INK)).join('') +
+      rows.map((r, j) => {
+        const y = y0 + (j + 1) * rh, n = r.n === undefined ? 5 : r.n;
+        return cell(2, y, lw, '#eef1f6', r.lab, 25, INK) + r.v.map((v, i) => cell(2 + lw + i * cw, y, cw, r.hl && r.hl.includes(i) ? '#fde9b8' : '#fff', i < n ? [String(v)] : [], 32, r.n === undefined ? INK : GRN, i === n - 1 ? r.k : 1)).join('');
+      }).join('');
+  };
+
+  const tabFill = (h, base, fill, calc, end) => {
+    const p = (n, k, msg) => bigTab(4, [base, { ...fill, n, k }]) + (msg ? BOX(10, 218, 420, 76, { r: 16, stroke: GRN, sw: 3, op: k }) + CTR(268, msg, 34, GRN, k) : '');
+    bigStep(h, '0 0 440 304', [{ t: '先自己填', d: () => p(0, 1) }, ...QUIZ.lo.map((a, i) => ({ t: `${a}～${a + 10} 這一組`, d: k => p(i + 1, k, calc(i)) })), { t: '檢查', d: k => p(5, k, end) }], { acc: false });
+  };
+
+  const askTab = (h, [[t, hl, a, b]]) => {
+    const p = (m, k) => bigTab(4, [{ lab: ['累積', '次數'], v: QUIZ.cf, hl: m ? hl : [] }, { lab: ['累積相對', '次數 %'], v: QUIZ.cr, hl: m ? hl : [] }]) +
+      TX(12, 248, '人數：', { fs: 34 }) + TX(12, 306, '占：', { fs: 34 }) +
+      (m > 1 ? TX(112, 248, a, { fs: 32, c: GRN, op: m === 2 ? k : 1 }) : '') + (m > 2 ? TX(112, 306, b, { fs: 32, c: GRN, op: k }) : '');
+    bigStep(h, '0 0 440 324', [{ t: '先自己寫', d: () => p(0, 1) }, { t, d: k => p(1, k) }, { t: '有幾人', d: k => p(2, k) }, { t: '占全部的幾 %', d: k => p(3, k) }], { acc: false });
+  };
+
+  const bigPlot = (o) => {
+    const L = 66, R = 412, T = 48, x0 = L + (o.cut ? 34 : 0), a = o.xs[0], z = o.xs[o.xs.length - 1];
+    const X = v => x0 + (v - a) / (z - a) * (R - x0), Y = v => o.b - v / o.ymax * (o.b - T);
+    let s = TX(6, 29, o.yl, { fs: 24 }) + TX(434, o.b + 56, o.xl, { anchor: 'end', fs: 24 });
+    for (let v = 0; v <= o.ymax; v += o.ys) s += SV.seg(L, Y(v), R, Y(v), LINE, 2) + TX(L - 8, Y(v) + 8, String(v), { anchor: 'end', fs: 23 });
+    o.xs.forEach(v => { s += SV.seg(X(v), T, X(v), o.b, LINE, 2) + TX(X(v), o.b + 28, String(v), { anchor: 'middle', fs: 24 }); });
+    s += SV.seg(L, T - 8, L, o.b, INK, 4) + SV.seg(L, o.b, 424, o.b, INK, 4);
+    if (o.cut) s += line([[L + 8, o.b - 9], [L + 14, o.b], [L + 8, o.b + 9]], INK, 3) + line([[L + 16, o.b - 9], [L + 22, o.b], [L + 16, o.b + 9]], INK, 3);
+    return { s, X, Y };
+  };
+
+  const drawSteps = (h, o, pts, t, col, end) => {
+    const g = bigPlot({ xs: [50, 60, 70, 80, 90, 100], cut: true, b: 262, xl: '成績（分）', ...o }), P = pts.map(([x, y]) => [g.X(x), g.Y(y)]);
+    const p = (n, k) => g.s + P.slice(0, n).map(([x, y], i) => dot(x, y, col, i === n - 1 ? 9 * k : 9)).join('');
+    bigStep(h, '0 0 440 380', [
+      { t: '先自己畫', d: () => p(0, 1) },
+      ...pts.map(([x, y], i) => ({ t: t(i), d: k => p(i + 1, k) + CTR(364, `(${x} , ${y})`, 38, col, k) })),
+      { t: '用線連起來', d: k => p(pts.length, 1) + `<g opacity="${k}">${line(P, col, 5)}</g>` + (end ? CTR(364, end, 27, col, k) : '') }
+    ], { acc: false });
+  };
+
+  const sportPage = (h, [use, t, ans]) => {
+    const D = [[0, 0], [2, 15], [4, 40], [6, 75], [8, 90], [10, 100]], g = bigPlot({ xs: [0, 2, 4, 6, 8, 10], ymax: 100, ys: 20, b: 228, yl: '累積相對次數（%）', xl: '運動時間（時）' });
+    bigStep(h, '0 0 440 356', [
+      { t: '先自己回答', d: () => g.s + line(D.map(([x, y]) => [g.X(x), g.Y(y)]), INK, 4) + D.map(([x, y]) => dot(g.X(x), g.Y(y), INK, 7) + (x ? TX(g.X(x) - 10, g.Y(y) - 10, String(y), { anchor: 'end', fs: 25 }) : '')).join('') },
+      { t, d: k => D.filter(([x]) => use.includes(x)).map(([x, y]) => SV.seg(g.X(x), g.Y(0), g.X(x), g.Y(y), AMB, 4) + dot(g.X(x), g.Y(y), AMB, 7 + 5 * k)).join('') },
+      { t: '寫出答案', d: k => BOX(6, 294, 428, 58, { r: 14, stroke: GRN, sw: 3, op: k }) + CTR(334, ans, 32, GRN, k) }
+    ]);
+  };
+
   window.DECK.push({
     ch: 5,
     title: '統計資料處理與圖表',
@@ -979,6 +1044,285 @@ window.DECK = window.DECK || [];
           q: '下課前一分鐘：全班 \\(40\\) 人，未滿 \\(60\\) 分 \\(10\\) 人，\\(60\\) 分以上占幾 %？',
           steps: ['以上 ＝ \\(40-10=30\\) 人', '\\(\\frac{30}{40}\\times100\\%\\)'],
           ans: '\\(75\\%\\)'
+        }
+      },
+
+      {
+        sec: '5-1', secName: '相對與累積次數分配圖表',
+        title: '重點回顧｜四個名字',
+        points: [
+          '只看<b>這一組</b>，還是<b>從頭加到這一組</b>？',
+          '問<b>有幾人</b>，還是<b>占全部的幾 %</b>？'
+        ],
+        formula: { label: '只問兩件事<span class="pgref">重點單 1・課本 印 198、203</span>', tex: '\\text{看哪一段？}\\quad\\text{問什麼？}' },
+        visual: (h) => {
+          const two = (cx, y, a, o) => a.map((s, i) => TX(cx, y + (a.length > 1 ? i * 38 - 19 : 0), s, { anchor: 'middle', fs: 32, ...o })).join('');
+          const cell = (x, y, w, H, f) => BOX(x, y, w, H, { r: 0, fill: f || '#fff', stroke: INK, sw: 2 }), G = '#eef1f6';
+          bigStep(h, '0 0 440 330', [
+            { t: '四格各叫什麼名字？', d: () => cell(4, 4, 132, 82, G) + cell(136, 4, 144, 82, G) + cell(280, 4, 156, 82, G) + cell(4, 86, 132, 120, G) + cell(136, 86, 144, 120) + cell(280, 86, 156, 120) + cell(4, 206, 132, 120, G) + cell(136, 206, 144, 120) + cell(280, 206, 156, 120) +
+              two(208, 56, ['有幾人？'], { fs: 28 }) + two(358, 56, ['占全部', '的幾 %？'], { fs: 28 }) + two(70, 156, ['只看', '這一組'], { fs: 28 }) + two(70, 276, ['從頭加到', '這一組'], { fs: 28 }) },
+            { t: '只看這一組，有幾人', d: k => two(208, 157, ['次數'], { fs: 38, c: BLU, op: k }) },
+            { t: '只看這一組，占全部的幾 %', d: k => two(358, 157, ['相對', '次數'], { c: AMB, op: k }) },
+            { t: '從頭加到這一組，有幾人', d: k => two(208, 277, ['累積', '次數'], { c: GRN, op: k }) },
+            { t: '從頭加到這一組，占全部的幾 %', d: k => two(358, 277, ['累積', '相對次數'], { c: VIO, op: k }) }
+          ]);
+        }
+      },
+      {
+        sec: '5-1', secName: '相對與累積次數分配圖表',
+        title: '重點回顧｜剛好在界線上',
+        points: [
+          '剛好在界線上的，往<b>右邊</b>那一組放。',
+          '只有<b>最後一組</b>包含 100 分。'
+        ],
+        formula: { label: '分組<span class="pgref">重點單 2・課本 印 199</span>', tex: '60\\text{ 分，放哪一組？}' },
+        visual: (h) => {
+          const X = v => 34 + (v - 50) * 7.4;
+          const put = (y, v, a, b, col) => k => `<rect x="${X(a)}" y="64" width="${(X(b) - X(a)) * k}" height="22" fill="${col}" opacity=".45"/>` + dot(X(v), 86, col, 10 * k) +
+            TX(24, y, `${v} 分 → ${a}～${b} 這一組`, { fs: 34, c: col, op: k });
+          bigStep(h, '0 0 440 330', [
+            { t: '60 分、80 分、100 分，各放哪一組？', d: () => SV.seg(24, 86, 416, 86, INK, 4) + [50, 60, 70, 80, 90, 100].map(v => SV.seg(X(v), 74, X(v), 98, INK, 4) + TX(X(v), 134, String(v), { anchor: 'middle', fs: 28 })).join('') },
+            { t: '60 在界線上，往右邊放', d: put(194, 60, 60, 70, BLU) },
+            { t: '80 在界線上，往右邊放', d: put(250, 80, 80, 90, GRN) },
+            { t: '右邊沒有下一組了，放最後一組', d: put(306, 100, 90, 100, AMB) }
+          ]);
+        }
+      },
+      {
+        sec: '5-1', secName: '相對與累積次數分配圖表',
+        title: '重點回顧｜數出次數',
+        points: [
+          '一組一組數，<b>有幾人</b>就寫多少。',
+          '數完加起來，要等於總人數。'
+        ],
+        formula: { label: '20 位學生的成績<span class="pgref">重點單 2・課本 印 199</span>', tex: '\\text{次數}=\\text{這一組有幾人}' },
+        visual: (h) => {
+          const D = [74, 63, 88, 52, 70, 95, 67, 80, 71, 60, 78, 58, 100, 65, 82, 75, 90, 68, 85, 76], CC = [VIO, BLU, GRN, AMB, RED];
+          const grp = v => Math.min(4, Math.floor((v - 50) / 10));
+          const paint = (n, k) => D.map((v, i) => { const g = grp(v), x = 48 + (i % 5) * 86, y = 34 + Math.floor(i / 5) * 42; return (g === n - 1 ? BOX(x - 34, y - 31, 68, 40, { r: 10, stroke: CC[g], sw: 3, op: k }) : '') + TX(x, y, String(v), { anchor: 'middle', fs: 31, c: g < n ? CC[g] : INK }); }).join('') +
+            bigTab(182, [{ lab: ['次數'], v: QUIZ.f, n, k }]);
+          bigStep(h, '0 0 440 314', [{ t: '先自己數', d: () => paint(0, 1) }, ...QUIZ.lo.map((a, i) => ({ t: `${a}～${a + 10}：${QUIZ.f[i]} 人${i === 4 ? '。合計 20 人' : ''}`, d: k => paint(i + 1, k) }))], { acc: false });
+        }
+      },
+      {
+        sec: '5-1', secName: '相對與累積次數分配圖表',
+        title: '重點回顧｜算相對次數',
+        points: [
+          '這一組的人數，<b>除以總人數</b>。',
+          '總人數是 <b>20</b>。'
+        ],
+        formula: { label: '相對次數<span class="pgref">重點單 2・課本 印 199</span>', tex: '\\text{這一組}\\div\\text{總次數}\\times100\\%' },
+        visual: (h) => {
+          tabFill(h, { lab: ['次數'], v: QUIZ.f }, { lab: ['相對', '次數 %'], v: QUIZ.r }, i => `${QUIZ.f[i]} ÷ 20 × 100% ＝ ${QUIZ.r[i]}%`, '全部加起來是 100%');
+        }
+      },
+      {
+        sec: '5-1', secName: '相對與累積次數分配圖表',
+        title: '重點回顧｜算累積次數',
+        points: [
+          '把次數<b>從頭加到這一組</b>。',
+          '前一格的累積，加上這一組。'
+        ],
+        formula: { label: '累積次數<span class="pgref">重點單 2・課本 印 203</span>', tex: '\\text{前一格}+\\text{這一組}' },
+        visual: (h) => {
+          tabFill(h, { lab: ['次數'], v: QUIZ.f }, { lab: ['累積', '次數'], v: QUIZ.cf }, i => i ? `${QUIZ.cf[i - 1]} ＋ ${QUIZ.f[i]} ＝ ${QUIZ.cf[i]}` : '第一格照抄：2', '最後一格 ＝ 總人數 20');
+        }
+      },
+      {
+        sec: '5-1', secName: '相對與累積次數分配圖表',
+        title: '重點回顧｜算累積相對次數',
+        points: [
+          '把相對次數<b>從頭加到這一組</b>。',
+          '前一格的累積，加上這一組。'
+        ],
+        formula: { label: '累積相對次數<span class="pgref">重點單 2・課本 印 203</span>', tex: '\\text{前一格}+\\text{這一組}' },
+        visual: (h) => {
+          tabFill(h, { lab: ['相對', '次數 %'], v: QUIZ.r }, { lab: ['累積相對', '次數 %'], v: QUIZ.cr }, i => i ? `${QUIZ.cr[i - 1]}% ＋ ${QUIZ.r[i]}% ＝ ${QUIZ.cr[i]}%` : '第一格照抄：10%', '最後一格 ＝ 100%');
+        }
+      },
+      {
+        sec: '5-1', secName: '相對與累積次數分配圖表',
+        title: '重點回顧｜說出意思',
+        points: [
+          '看成績表的 <b>60～70</b> 這一組。',
+          '說出每個數字的意思。'
+        ],
+        formula: { label: '把話說完整<span class="pgref">重點單 3・課本 印 203</span>', tex: '60\\text{～}70\\text{ 這一組}' },
+        visual: (h) => {
+          askSteps(h, '先自己說說看', [['次數 5', '這一組有 5 人', BLU, '次數：只看這一組'], ['相對次數 25%', '這一組占全部的 25%', AMB, '相對次數：只看這一組'], ['累積次數 7', '未滿 70 分的有 7 人', GRN, '累積：從頭加到這一組'], ['累積相對次數 35%', '未滿 70 分的占 35%', VIO, '累積：從頭加到這一組']]);
+        }
+      },
+      {
+        sec: '5-1', secName: '相對與累積次數分配圖表',
+        title: '重點回顧｜三種問法',
+        points: [
+          '先看題目問<b>哪一段</b>。',
+          '三種問法，都從<b>累積</b>下手。'
+        ],
+        formula: { label: '未滿、以上、中間<span class="pgref">重點單 4・課本 印 205</span>', tex: '\\text{問的是哪一段？}' },
+        visual: (h) => {
+          const Q = [['未滿', '直接看累積', GRN, 0, 6], ['以上', '全部 − 未滿的累積', BLU, 6, 10], ['中間一段', '後面的累積 − 前面的累積', AMB, 3, 6]], X = v => 190 + v * 23;
+          bigStep(h, '0 0 440 366', [
+            { t: '各要怎麼算？', d: () => Q.map(([q, , col, a, b], i) => { const y = 6 + i * 120; return BOX(6, y, 428, 112, { r: 16, sw: 3 }) + TX(20, y + 46, q, { fs: 36 }) + SV.seg(X(0), y + 36, X(10), y + 36, LINE, 14) + SV.seg(X(a), y + 36, X(b), y + 36, col, 14); }).join('') },
+            ...Q.map(([q, a, col], i) => ({ t: q, d: k => TX(20, 96 + i * 120, `→ ${a}`, { fs: 32, c: col, op: k }) }))
+          ]);
+        }
+      },
+      {
+        sec: '5-1', secName: '相對與累積次數分配圖表',
+        title: '重點回顧｜未滿 80 分',
+        points: [
+          '第 (1) 題：<b>未滿 80 分</b>，有幾人？占幾 %？',
+          '「未滿」，直接看累積。'
+        ],
+        formula: { label: '看表回答<span class="pgref">重點單 4・課本 印 205、206 隨堂</span>', tex: '\\text{未滿 }80\\text{ 分}' },
+        visual: (h) => { askTab(h, [['看加到 80 為止的那一格', [2], '13 人', '65%']]); }
+      },
+      {
+        sec: '5-1', secName: '相對與累積次數分配圖表',
+        title: '重點回顧｜80 分以上',
+        points: [
+          '第 (2) 題：<b>80 分以上</b>，有幾人？占幾 %？',
+          '「以上」，用全部去減。'
+        ],
+        formula: { label: '寫出算式<span class="pgref">重點單 4・課本 印 205、206 隨堂</span>', tex: '80\\text{ 分以上}' },
+        visual: (h) => { askTab(h, [['全部，減掉未滿 80 分的', [2, 4], '20 − 13 ＝ 7 人', '100% − 65% ＝ 35%']]); }
+      },
+      {
+        sec: '5-1', secName: '相對與累積次數分配圖表',
+        title: '重點回顧｜中間一段',
+        points: [
+          '第 (3) 題：<b>60 分以上，未滿 80 分</b>，有幾人？占幾 %？',
+          '後面的累積，減前面的累積。'
+        ],
+        formula: { label: '寫出算式<span class="pgref">重點單 4・課本 印 205、206 隨堂</span>', tex: '60\\text{ 分以上，未滿 }80\\text{ 分}' },
+        visual: (h) => { askTab(h, [['未滿 80 分的，減掉未滿 60 分的', [0, 2], '13 − 2 ＝ 11 人', '65% − 10% ＝ 55%']]); }
+      },
+      {
+        sec: '5-1', secName: '相對與累積次數分配圖表',
+        title: '重點回顧｜贏過多少？',
+        points: [
+          '第 (4) 題：小明考 <b>90 分</b>，贏過幾人？贏過幾 %？',
+          '比 90 分低的，才是小明贏過的。'
+        ],
+        formula: { label: '看表回答<span class="pgref">重點單 4・課本 印 205、206 隨堂</span>', tex: '\\text{小明考 }90\\text{ 分}' },
+        visual: (h) => { askTab(h, [['贏過的，就是未滿 90 分的人', [3], '17 人', '85%']]); }
+      },
+      {
+        sec: '5-1', secName: '相對與累積次數分配圖表',
+        title: '重點回顧｜組中點',
+        points: [
+          '畫<b>次數、相對次數</b>的圖。',
+          '點放在一組的<b>正中間</b>，叫做<b>組中點</b>。'
+        ],
+        formula: { label: '只看這一組<span class="pgref">重點單 5・課本 印 200</span>', tex: '60\\text{～}70\\text{ 的組中點？}' },
+        visual: (h) => {
+          bigStep(h, '0 0 440 330', [
+            { t: '60～70 這一組，點放在哪裡？', d: () => SV.seg(40, 170, 400, 170, INK, 4) + BOX(100, 150, 240, 20, { r: 0, fill: LINE, sw: 0.1 }) + [[100, 60], [340, 70]].map(([x, v]) => SV.seg(x, 60, x, 182, GREY, 3) + TX(x, 218, String(v), { anchor: 'middle', fs: 34 })).join('') },
+            { t: '放在正中間', d: k => SV.seg(220, 170, 220, 170 - 90 * k, BLU, 4) + dot(220, 170 - 90 * k, BLU, 12) },
+            { t: '兩端加起來，除以 2', d: k => TX(220, 218, '65', { anchor: 'middle', fs: 38, c: BLU, op: k }) + BOX(30, 246, 380, 74, { r: 16, stroke: BLU, sw: 3, op: k }) + CTR(296, '(60 ＋ 70) ÷ 2 ＝ 65', 36, BLU, k) }
+          ]);
+        }
+      },
+      {
+        sec: '5-1', secName: '相對與累積次數分配圖表',
+        title: '重點回顧｜上限和起點',
+        points: [
+          '畫<b>累積次數、累積相對次數</b>的圖。',
+          '點放在<b>上限</b>（右端）。',
+          '起點在第一組的<b>下限</b>（左端）。'
+        ],
+        formula: { label: '從頭加到這一組<span class="pgref">重點單 5・課本 印 204</span>', tex: '60\\text{～}70\\text{ 的點放哪裡？}' },
+        visual: (h) => {
+          const X = [70, 220, 370];
+          bigStep(h, '0 0 440 330', [
+            { t: '60～70 這一組，點放在哪裡？', d: () => SV.seg(30, 180, 420, 180, INK, 4) + BOX(220, 160, 150, 20, { r: 0, fill: LINE, sw: 0.1 }) + X.map((x, i) => SV.seg(x, 60, x, 192, GREY, 3) + TX(x, 228, String(50 + i * 10), { anchor: 'middle', fs: 34 })).join('') },
+            { t: '加到這一組結束為止，放在右端', d: k => SV.seg(370, 180, 370, 180 - 110 * k, GRN, 4) + dot(370, 180 - 110 * k, GRN, 12) + TX(352, 44, '上限', { anchor: 'middle', fs: 32, c: GRN, op: k }) },
+            { t: '第一組是 50～60，還沒開始加，是 0', d: k => dot(70, 180, AMB, 12 * k) + TX(70, 44, '起點', { anchor: 'middle', fs: 32, c: AMB, op: k }) + BOX(30, 250, 380, 72, { r: 16, stroke: AMB, sw: 3, op: k }) + CTR(298, '起點在 50，高度是 0', 34, AMB, k) }
+          ]);
+        }
+      },
+      {
+        sec: '5-1', secName: '相對與累積次數分配圖表',
+        title: '重點回顧｜畫相對次數圖',
+        points: [
+          '相對次數：10、25、30、20、15（%）。',
+          '點放在<b>組中點</b>。',
+          '第一個點在哪裡？'
+        ],
+        formula: { label: '畫圖 (1)<span class="pgref">重點單 6・課本 印 201 例 1</span>', tex: '\\text{相對次數分配折線圖}' },
+        visual: (h) => {
+          drawSteps(h, { ymax: 40, ys: 10, yl: '相對次數（%）' }, QUIZ.lo.map((a, i) => [a + 5, QUIZ.r[i]]), i => i ? `${QUIZ.lo[i]}～${QUIZ.lo[i] + 10} 的組中點是 ${QUIZ.lo[i] + 5}` : '50～60 的組中點是 55，高度是 10%', BLU);
+        }
+      },
+      {
+        sec: '5-1', secName: '相對與累積次數分配圖表',
+        title: '重點回顧｜畫累積相對圖',
+        points: [
+          '累積相對次數：10、35、65、85、100（%）。',
+          '點放在<b>上限</b>，記得畫<b>起點</b>。'
+        ],
+        formula: { label: '畫圖 (2)<span class="pgref">重點單 6・課本 印 206 隨堂</span>', tex: '\\text{累積相對次數分配折線圖}' },
+        visual: (h) => {
+          drawSteps(h, { ymax: 100, ys: 20, yl: '累積相對次數（%）' }, [[50, 0], ...QUIZ.lo.map((a, i) => [a + 10, QUIZ.cr[i]])], i => i ? `${QUIZ.lo[i - 1]}～${QUIZ.lo[i - 1] + 10} 的上限是 ${QUIZ.lo[i - 1] + 10}` : '起點：第一組的下限，還沒開始加', GRN, '檢查：線不往下掉，最後是 100%');
+        }
+      },
+      {
+        sec: '5-1', secName: '相對與累積次數分配圖表',
+        title: '重點回顧｜看圖回答 ①',
+        points: [
+          '某校 200 位學生一週的運動時間。',
+          '第 (1) 題：點 (4 , 40) 是什麼<b>意思</b>？'
+        ],
+        formula: { label: '看圖回答<span class="pgref">重點單 7・課本 印 208</span>', tex: '(4\\ ,\\ 40)' },
+        visual: (h) => { sportPage(h, [[4], '累積：從頭加到 4 小時', '未滿 4 小時的學生占 40%']); }
+      },
+      {
+        sec: '5-1', secName: '相對與累積次數分配圖表',
+        title: '重點回顧｜看圖回答 ②',
+        points: [
+          '某校 200 位學生一週的運動時間。',
+          '第 (2) 題：<b>6 小時以上</b>占幾 %？'
+        ],
+        formula: { label: '看圖回答<span class="pgref">重點單 7・課本 印 208</span>', tex: '6\\text{ 小時以上}' },
+        visual: (h) => { sportPage(h, [[6, 10], '全部，減掉未滿 6 小時的', '100% − 75% ＝ 25%']); }
+      },
+      {
+        sec: '5-1', secName: '相對與累積次數分配圖表',
+        title: '重點回顧｜看圖回答 ③',
+        points: [
+          '某校 200 位學生一週的運動時間。',
+          '第 (3) 題：<b>4 小時以上，未滿 6 小時</b>占幾 %？'
+        ],
+        formula: { label: '看圖回答<span class="pgref">重點單 7・課本 印 208</span>', tex: '4\\text{ 小時以上，未滿 }6\\text{ 小時}' },
+        visual: (h) => { sportPage(h, [[4, 6], '未滿 6 小時的，減掉未滿 4 小時的', '75% − 40% ＝ 35%']); }
+      },
+      {
+        sec: '5-1', secName: '相對與累積次數分配圖表',
+        title: '重點回顧｜看圖回答 ④',
+        points: [
+          '某校 <b>200 位</b>學生一週的運動時間。',
+          '第 (4) 題：上一題那一段，有<b>幾人</b>？'
+        ],
+        formula: { label: '接著上一題<span class="pgref">重點單 7・課本 印 208</span>', tex: '4\\text{ 小時以上，未滿 }6\\text{ 小時}' },
+        visual: (h) => { sportPage(h, [[4, 6], '上一題算過，占 35%', '200 × 35% ＝ 70 人']); }
+      },
+      {
+        sec: '5-1', secName: '相對與累積次數分配圖表',
+        title: '重點回顧｜線在上面',
+        points: [
+          '某校調查一週玩手機遊戲的時間，男生的線都在女生<b>上面</b>。',
+          '小新說：「所以男生的人數比較多。」他說得對嗎？為什麼？'
+        ],
+        formula: { label: '說說看<span class="pgref">重點單 8・課本 印 209</span>', tex: '\\text{累積相對次數分配折線圖}' },
+        visual: (h) => {
+          const P = (a) => a.map(([x, y]) => [64 + x * 34, 214 - y * 1.6]);
+          bigStep(h, '0 0 440 350', [
+            { t: '他說得對嗎？', d: () => TX(6, 29, '累積相對次數（%）', { fs: 24 }) + SV.seg(64, 40, 64, 214, INK, 4) + SV.seg(64, 214, 420, 214, INK, 4) + TX(420, 246, '時間', { anchor: 'end', fs: 26 }) +
+              line(P([[0, 0], [2, 40], [4, 70], [6, 88], [8, 96], [10, 100]]), BLU, 6) + line(P([[0, 0], [2, 14], [4, 36], [6, 62], [8, 84], [10, 100]]), AMB, 6) + TX(130, 84, '男生', { fs: 32, c: BLU, anchor: 'middle' }) + TX(320, 172, '女生', { fs: 32, c: AMB, anchor: 'middle' }) },
+            { t: '男生不一定比較多', d: k => TX(24, 280, '不對。', { fs: 36, c: RED, op: k }) },
+            { t: '圖上只有 %，沒有人數', d: k => TX(24, 330, '看不出男生、女生各有幾人', { fs: 32, c: RED, op: k }) }
+          ]);
         }
       },
 

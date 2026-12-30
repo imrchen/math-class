@@ -1416,7 +1416,7 @@ window.DECK = window.DECK || [];
           '把數字代進去，等號<b>成立</b>，它就是方程式的<b>解</b>。',
           '1、2、3，一個一個代。'
         ],
-        formula: { label: '哪些是解？<span class="pgref">講義 1・課本 印 156–157</span>', tex: 'x^2-5x+6=0' },
+        formula: { label: '哪些是解？<span class="pgref">重點單 1・課本 印 156–157</span>', tex: 'x^2-5x+6=0' },
         visual: (h) => {
           const Q = [['1² − 5 × 1 ＋ 6 ＝ 2', '不等於 0，不是解', RED], ['2² − 5 × 2 ＋ 6 ＝ 0', '等於 0，是解', GRN], ['3² − 5 × 3 ＋ 6 ＝ 0', '等於 0，是解', GRN]];
           bigStep(h, '0 0 440 372', [
@@ -1434,7 +1434,7 @@ window.DECK = window.DECK || [];
           '\\(3x^2\\) 是 \\(3\\times x\\times x\\)。',
           '代進去，<b>先平方</b>，再乘前面的數字。'
         ],
-        formula: { label: '小心順序<span class="pgref">講義 1・課本 印 156–157</span>', tex: '3x^2=3\\times x\\times x' },
+        formula: { label: '小心順序<span class="pgref">重點單 1・課本 印 156–157</span>', tex: '3x^2=3\\times x\\times x' },
         visual: (h) => {
           bigStep(h, '0 0 440 350', [
             { t: '先自己算', d: () => CTR(44, 'x ＝ 2，3x² ＝ ？', 38) },
@@ -1452,7 +1452,7 @@ window.DECK = window.DECK || [];
           '相乘等於 0，<b>至少一個是 0</b>。',
           '每個括號，各寫一次<b>等於 0</b>。'
         ],
-        formula: { label: '兩個括號相乘<span class="pgref">講義 2・課本 印 158</span>', tex: '(x-1)(x-2)=0' },
+        formula: { label: '兩個括號相乘<span class="pgref">重點單 2・課本 印 158</span>', tex: '(x-1)(x-2)=0' },
         visual: (h) => {
           bigStep(h, '0 0 440 350', [
             { t: '看這兩個算式', d: () => TX(20, 44, '3 × 0 ＝ 0', { fs: 34 }) + TX(420, 44, '0 × 5 ＝ 0', { fs: 34, anchor: 'end' }) },
@@ -1470,7 +1470,7 @@ window.DECK = window.DECK || [];
           '每個括號，各寫一次<b>等於 0</b>。',
           '第 (3) 題前面的 \\(x\\)，自己也是一個因式。'
         ],
-        formula: { label: '各等於 0<span class="pgref">講義 2・課本 印 158 隨堂</span>', tex: '(x-1)(x-2)=0' },
+        formula: { label: '各等於 0<span class="pgref">重點單 2・課本 印 158 隨堂</span>', tex: '(x-1)(x-2)=0' },
         visual: (h) => {
           const Q = [['(x − 3)(x − 5)', 3, 5, 'x − 3 ＝ 0 或 x − 5 ＝ 0'], ['(x ＋ 5)(x − 4)', '−5', 4, 'x ＋ 5 ＝ 0 或 x − 4 ＝ 0'], ['x(x − 3)', 0, 3, 'x ＝ 0 或 x − 3 ＝ 0'], ['(x ＋ 2)(x ＋ 6)', '−2', '−6', 'x ＋ 2 ＝ 0 或 x ＋ 6 ＝ 0']];
           fillSteps(h, '0 0 440 396', '先自己填', Q.map(([, a, b, t], i) => ({ t: `第 (${i + 1}) 題：${t}`, x: 62, y: 82 + i * 100, f: B => `x ＝ ${B(a)} 或 x ＝ ${B(b)}` })), 33,
@@ -1484,7 +1484,7 @@ window.DECK = window.DECK || [];
           '右邊不是 0，<b>不能</b>直接拆開。',
           '右邊先變成 <b>0</b>，才能拆。'
         ],
-        formula: { label: '右邊是 1<span class="pgref">講義 3・課本 印 162–163</span>', tex: '(x-2)(x-3)=1' },
+        formula: { label: '右邊是 1<span class="pgref">重點單 3・課本 印 162–163</span>', tex: '(x-2)(x-3)=1' },
         visual: (h) => {
           bigStep(h, '0 0 440 380', [
             { t: '題目', d: () => CTR(42, '(x − 2)(x − 3) ＝ 1', 36) },
@@ -1504,7 +1504,7 @@ window.DECK = window.DECK || [];
           '拆成兩個括號。',
           '兩個括號，各等於 0。'
         ],
-        formula: { label: '例題<span class="pgref">講義 3・課本 印 162–163</span>', tex: 'x^2-3x=4' },
+        formula: { label: '例題<span class="pgref">重點單 3・課本 印 162–163</span>', tex: 'x^2-3x=4' },
         visual: (h) => {
           lineSteps(h, 330, 64, 36, [['題目', 'x² − 3x ＝ 4'], ['4 搬到左邊，變成 −4', 'x² − 3x − 4 ＝ 0'], ['十字交乘：−4 和 1，相乘 −4、相加 −3', '(x − 4)(x ＋ 1) ＝ 0'], ['兩個括號，各等於 0', 'x − 4 ＝ 0 或 x ＋ 1 ＝ 0', 32], ['兩個答案', 'x ＝ 4 或 x ＝ −1', 38]]);
         }
@@ -1516,7 +1516,7 @@ window.DECK = window.DECK || [];
           '右邊先變成 <b>0</b>。',
           '拆開，兩個括號各等於 0。'
         ],
-        formula: { label: '練習 1<span class="pgref">講義 3・課本 印 162–163</span>', tex: 'x^2+2x=8' },
+        formula: { label: '練習 1<span class="pgref">重點單 3・課本 印 162–163</span>', tex: 'x^2+2x=8' },
         visual: (h) => {
           fillSteps(h, '0 0 440 330', '先自己填：x² ＋ 2x ＝ 8', [
             { t: '8 搬到左邊', y: 50, f: B => `x² ＋ 2x − ${B(8)} ＝ 0` },
@@ -1533,7 +1533,7 @@ window.DECK = window.DECK || [];
           '每一步都自己寫。',
           '卡住了，翻課本 <b>印 162 例 4</b>。'
         ],
-        formula: { label: '練習 2<span class="pgref">講義 3・課本 印 162 例 4</span>', tex: 'x^2-4x=5' },
+        formula: { label: '練習 2<span class="pgref">重點單 3・課本 印 162 例 4</span>', tex: 'x^2-4x=5' },
         visual: (h) => {
           lineSteps(h, 330, 64, 36, [['先自己寫每一步', 'x² − 4x ＝ 5'], ['5 搬到左邊，變成 −5', 'x² − 4x − 5 ＝ 0'], ['十字交乘：−5 和 1，相乘 −5、相加 −4', '(x − 5)(x ＋ 1) ＝ 0'], ['兩個括號，各等於 0', 'x − 5 ＝ 0 或 x ＋ 1 ＝ 0', 32], ['兩個答案', 'x ＝ 5 或 x ＝ −1', 38]]);
         }
@@ -1545,7 +1545,7 @@ window.DECK = window.DECK || [];
           '解題之前，<b>照順序</b>問四個問題。',
           '第一個先問：<b>右邊是 0 嗎？</b>'
         ],
-        formula: { label: '第一個問題<span class="pgref">講義 4・課本 印 159–163</span>', tex: '\\text{右邊}=0\\text{ 嗎？}' },
+        formula: { label: '第一個問題<span class="pgref">重點單 4・課本 印 159–163</span>', tex: '\\text{右邊}=0\\text{ 嗎？}' },
         visual: (h) => {
           askSteps(h, '四個問題，照順序問', [['① 右邊是 0 嗎？', '不是，就先搬過來', AMB], ['② 有公因式嗎？', '有，就先提出來', BLU], ['③ 像平方公式嗎？', '平方差、完全平方', VIO], ['④ 都不是', '用十字交乘', GRN]]);
         }
@@ -1557,7 +1557,7 @@ window.DECK = window.DECK || [];
           '先<b>不要解</b>，只說要用哪個工具。',
           '三選一：提公因式、平方公式、十字交乘。'
         ],
-        formula: { label: '只選工具<span class="pgref">講義 4・課本 印 159–163</span>', tex: '\\text{要用哪個工具？}' },
+        formula: { label: '只選工具<span class="pgref">重點單 4・課本 印 159–163</span>', tex: '\\text{要用哪個工具？}' },
         visual: (h) => {
           askSteps(h, '先自己寫要用哪個工具', [['(1) x² − 49 ＝ 0', '平方公式', GRN, '第 (1) 題：49 ＝ 7²，是平方差'], ['(2) x² ＋ 5x ＝ 0', '提公因式', GRN, '第 (2) 題：兩項都有 x'], ['(3) x² ＋ 5x ＋ 6 ＝ 0', '十字交乘', GRN, '第 (3) 題：沒有公因式，也不像平方公式'], ['(4) x² ＝ 8x', '先搬過來，再提公因式', GRN, '第 (4) 題：右邊不是 0']]);
         }
@@ -1569,7 +1569,7 @@ window.DECK = window.DECK || [];
           '右邊先變成 <b>0</b>。',
           '兩項都有 \\(x\\)，把 \\(x\\) <b>提出來</b>。'
         ],
-        formula: { label: '提公因式<span class="pgref">講義 5・課本 印 159 例 1</span>', tex: 'x^2=3x' },
+        formula: { label: '提公因式<span class="pgref">重點單 5・課本 印 159 例 1</span>', tex: 'x^2=3x' },
         visual: (h) => {
           fillSteps(h, '0 0 440 300', '先自己填：x² ＝ 3x', [
             { t: '3x 搬到左邊', y: 60, f: B => `x² − ${B('3x')} ＝ 0` },
@@ -1585,7 +1585,7 @@ window.DECK = window.DECK || [];
           '寫成<b>平方減平方</b>。',
           '兩個括號，<b>一加一減</b>。'
         ],
-        formula: { label: '平方差<span class="pgref">講義 5・課本 印 160 例 2</span>', tex: 'x^2-25=0' },
+        formula: { label: '平方差<span class="pgref">重點單 5・課本 印 160 例 2</span>', tex: 'x^2-25=0' },
         visual: (h) => {
           fillSteps(h, '0 0 440 300', '先自己填：x² − 25 ＝ 0', [
             { t: '25 是 5 的平方', y: 60, f: B => `x² − ${B(5)}² ＝ 0` },
@@ -1601,7 +1601,7 @@ window.DECK = window.DECK || [];
           '找兩個數：<b>相乘</b>是後面的數字，<b>相加</b>是 \\(x\\) 前面的數字。',
           '\\(x\\) 前面沒寫數字，就是 <b>1</b>。'
         ],
-        formula: { label: '十字交乘<span class="pgref">講義 5・課本 印 162 例 4</span>', tex: 'x^2+x-6=0' },
+        formula: { label: '十字交乘<span class="pgref">重點單 5・課本 印 162 例 4</span>', tex: 'x^2+x-6=0' },
         visual: (h) => {
           fillSteps(h, '0 0 440 330', '先自己填：x² ＋ x − 6 ＝ 0', [
             { t: '3 × (−2) ＝ −6，3 ＋ (−2) ＝ 1', y: 110, f: B => `${B(3)} 和 ${B('−2')}` },
@@ -1617,7 +1617,7 @@ window.DECK = window.DECK || [];
           '兩邊除以 \\(x\\)，會<b>少一個解</b>。',
           '搬到左邊，用<b>提公因式</b>。'
         ],
-        formula: { label: '不可以這樣做<span class="pgref">講義 5・課本 印 159 迷思診療</span>', tex: 'x^2=3x' },
+        formula: { label: '不可以這樣做<span class="pgref">重點單 5・課本 印 159 迷思診療</span>', tex: 'x^2=3x' },
         visual: (h) => {
           bigStep(h, '0 0 440 350', [
             { t: '題目', d: () => CTR(46, 'x² ＝ 3x', 42) },
@@ -1635,7 +1635,7 @@ window.DECK = window.DECK || [];
           '兩個括號<b>一樣</b>，兩個解也一樣。',
           '這樣的解，叫做<b>重根</b>。'
         ],
-        formula: { label: '完全平方<span class="pgref">講義 5・課本 印 161 例 3</span>', tex: 'x^2-6x+9=0' },
+        formula: { label: '完全平方<span class="pgref">重點單 5・課本 印 161 例 3</span>', tex: 'x^2-6x+9=0' },
         visual: (h) => {
           bigStep(h, '0 0 440 330', [
             { t: '題目', d: () => CTR(48, 'x² − 6x ＋ 9 ＝ 0', 38) },
@@ -1652,7 +1652,7 @@ window.DECK = window.DECK || [];
           '先看<b>右邊</b>，再選工具。',
           '把解寫出來。'
         ],
-        formula: { label: '第 (1) 題<span class="pgref">講義 6・課本 印 160 隨堂</span>', tex: 'x^2-9=0' },
+        formula: { label: '第 (1) 題<span class="pgref">重點單 6・課本 印 160 隨堂</span>', tex: 'x^2-9=0' },
         visual: (h) => { lineSteps(h, 300, 100, 40, [['先自己寫', 'x² − 9 ＝ 0'], ['右邊是 0；9 ＝ 3²，用平方差', '(x ＋ 3)(x − 3) ＝ 0'], ['兩個答案', 'x ＝ −3 或 x ＝ 3']]); }
       },
       {
@@ -1662,7 +1662,7 @@ window.DECK = window.DECK || [];
           '先看<b>右邊</b>，再選工具。',
           '把解寫出來。'
         ],
-        formula: { label: '第 (2) 題<span class="pgref">講義 6</span>', tex: 'x^2=7x' },
+        formula: { label: '第 (2) 題<span class="pgref">重點單 6</span>', tex: 'x^2=7x' },
         visual: (h) => { lineSteps(h, 330, 80, 40, [['先自己寫', 'x² ＝ 7x'], ['右邊不是 0，先搬過來', 'x² − 7x ＝ 0'], ['兩項都有 x，提公因式', 'x(x − 7) ＝ 0'], ['兩個答案', 'x ＝ 0 或 x ＝ 7']]); }
       },
       {
@@ -1672,7 +1672,7 @@ window.DECK = window.DECK || [];
           '先看<b>右邊</b>，再選工具。',
           '把解寫出來。'
         ],
-        formula: { label: '第 (3) 題<span class="pgref">講義 6・課本 印 161 例 3</span>', tex: 'x^2+8x+16=0' },
+        formula: { label: '第 (3) 題<span class="pgref">重點單 6・課本 印 161 例 3</span>', tex: 'x^2+8x+16=0' },
         visual: (h) => { lineSteps(h, 300, 100, 38, [['先自己寫', 'x² ＋ 8x ＋ 16 ＝ 0'], ['右邊是 0；16 ＝ 4²，8 ＝ 2 × 4，完全平方', '(x ＋ 4)(x ＋ 4) ＝ 0'], ['兩個解一樣', 'x ＝ −4（重根）']]); }
       },
       {
@@ -1682,7 +1682,7 @@ window.DECK = window.DECK || [];
           '先看<b>右邊</b>，再選工具。',
           '把解寫出來。'
         ],
-        formula: { label: '第 (4) 題<span class="pgref">講義 6・課本 印 162 隨堂</span>', tex: 'x^2=-4x+12' },
+        formula: { label: '第 (4) 題<span class="pgref">重點單 6・課本 印 162 隨堂</span>', tex: 'x^2=-4x+12' },
         visual: (h) => { lineSteps(h, 330, 80, 38, [['先自己寫', 'x² ＝ −4x ＋ 12'], ['右邊不是 0，全部搬到左邊', 'x² ＋ 4x − 12 ＝ 0'], ['十字交乘：6 和 −2，相乘 −12、相加 4', '(x ＋ 6)(x − 2) ＝ 0'], ['兩個答案', 'x ＝ −6 或 x ＝ 2']]); }
       },
       {
@@ -1692,7 +1692,7 @@ window.DECK = window.DECK || [];
           '把答案代回<b>原來的</b>題目。',
           '左邊、右邊分開算，<b>一樣</b>就對了。'
         ],
-        formula: { label: '原來的題目<span class="pgref">講義 6</span>', tex: 'x^2=-4x+12' },
+        formula: { label: '原來的題目<span class="pgref">重點單 6</span>', tex: 'x^2=-4x+12' },
         visual: (h) => {
           const card = (y, v, l, r) => [k => BOX(6, y, 428, 158, { r: 16, sw: 3, op: k }) + TX(24, y + 42, `代 x ＝ ${v}`, { fs: 32, c: BLU, op: k }),
             k => TX(24, y + 92, l, { fs: 30, op: k }) + TX(24, y + 140, r, { fs: 30, op: k }), k => TX(416, y + 42, '一樣，對了', { fs: 30, c: GRN, anchor: 'end', op: k })];
@@ -2578,7 +2578,7 @@ window.DECK = window.DECK || [];
           '\\(b^2=a\\)，\\(b\\) 就是 \\(a\\) 的<b>平方根</b>。',
           '正數的平方根有<b>兩個</b>，一正一負。'
         ],
-        formula: { label: '正數的平方根<span class="pgref">講義 1・課本 印 69</span>', tex: 'b=\\pm\\sqrt a' },
+        formula: { label: '正數的平方根<span class="pgref">重點單 1・課本 印 69</span>', tex: 'b=\\pm\\sqrt a' },
         visual: (h) => {
           bigStep(h, '0 0 440 330', [
             { t: '哪些數的平方是 9？', d: () => CTR(52, '□² ＝ 9', 42) },
@@ -2599,7 +2599,7 @@ window.DECK = window.DECK || [];
           '右邊是<b>正數</b>：答案有兩個，寫 ±。',
           '開不盡，就<b>留著根號</b>。'
         ],
-        formula: { label: '正數開回去<span class="pgref">講義 1・課本 印 70、170</span>', tex: 'x^2=a\\;\\Rightarrow\\;x=\\pm\\sqrt a' },
+        formula: { label: '正數開回去<span class="pgref">重點單 1・課本 印 70、170</span>', tex: 'x^2=a\\;\\Rightarrow\\;x=\\pm\\sqrt a' },
         visual: (h) => {
           bigStep(h, '0 0 440 330', [
             {
@@ -2620,7 +2620,7 @@ window.DECK = window.DECK || [];
           '\\(x^2=0\\)：只有 \\(0\\) 的平方是 \\(0\\)。',
           '\\(x^2=-4\\)：平方<b>不會是負的</b>。'
         ],
-        formula: { label: '先看右邊<span class="pgref">講義 1・課本 印 69</span>', tex: 'x^2=0\\qquad x^2=-4' },
+        formula: { label: '先看右邊<span class="pgref">重點單 1・課本 印 69</span>', tex: 'x^2=0\\qquad x^2=-4' },
         visual: (h) => {
           bigStep(h, '0 0 440 330', [
             { t: '先自己寫', d: () => TX(20, 60, '(4) x² ＝ 0', { fs: 36 }) + TX(20, 220, '(5) x² ＝ −4', { fs: 36 }) },
@@ -2636,7 +2636,7 @@ window.DECK = window.DECK || [];
           '把 \\(x+2\\) 看成<b>一塊</b>。',
           '右邊是正數，開回去<b>寫 ±</b>。'
         ],
-        formula: { label: '一塊的平方<span class="pgref">講義 1・課本 印 171 例 1</span>', tex: '(x+2)^2=9' },
+        formula: { label: '一塊的平方<span class="pgref">重點單 1・課本 印 171 例 1</span>', tex: '(x+2)^2=9' },
         visual: (h) => {
           bigStep(h, '0 0 440 330', [
             { t: '題目', d: () => CTR(72, '(x ＋ 2)² ＝ 9', 46) },
@@ -2660,7 +2660,7 @@ window.DECK = window.DECK || [];
           '先把 4 <b>砍一半</b>，填右邊。',
           '再<b>平方</b>，填左邊。'
         ],
-        formula: { label: '口訣<span class="pgref">講義 2・課本 印 174 例 3</span>', tex: 'x^2+4x+\\square=(x+\\square)^2' },
+        formula: { label: '口訣<span class="pgref">重點單 2・課本 印 174 例 3</span>', tex: 'x^2+4x+\\square=(x+\\square)^2' },
         visual: (h) => {
           const eq = (l, r) => CTR(58, `x² ＋ <tspan fill="${BLU}">4</tspan>x ＋ ${l} ＝ (x ＋ ${r})²`, 34);
           const Q = `<tspan fill="${AMB}">□</tspan>`, A = (v) => `<tspan fill="${GRN}">${v}</tspan>`;
@@ -2680,7 +2680,7 @@ window.DECK = window.DECK || [];
           '再填左邊：<b>平方</b>。',
           '中間是減的，右邊括號裡也是減。'
         ],
-        formula: { label: '照這一題做<span class="pgref">講義 2・課本 印 173–174</span>', tex: 'x^2+4x+4=(x+2)^2' },
+        formula: { label: '照這一題做<span class="pgref">重點單 2・課本 印 173–174</span>', tex: 'x^2+4x+4=(x+2)^2' },
         visual: (h) => {
           fillSteps(h, '0 0 440 330', '先自己填', [
             { t: '第 (1) 題：2 的一半是 1，1² ＝ 1', y: 50, f: B => `(1) x² ＋ 2x ＋ ${B(1)} ＝ (x ＋ ${B(1)})²` },
@@ -2697,7 +2697,7 @@ window.DECK = window.DECK || [];
           '等號像天平，左右要<b>一樣重</b>。',
           '只加一邊，天平就歪了。'
         ],
-        formula: { label: '兩邊都加<span class="pgref">講義 2・課本 印 175 例 4</span>', tex: '\\text{左邊}+4\\;=\\;\\text{右邊}+4' },
+        formula: { label: '兩邊都加<span class="pgref">重點單 2・課本 印 175 例 4</span>', tex: '\\text{左邊}+4\\;=\\;\\text{右邊}+4' },
         visual: (h) => {
 
           const scale = (deg, l, r, msg, col, k) => {
@@ -2730,7 +2730,7 @@ window.DECK = window.DECK || [];
           '中間砍一半、再平方，<b>兩邊都加</b>。',
           '開回去，<b>寫 ±</b>，拆成兩個答案。'
         ],
-        formula: { label: '例題<span class="pgref">講義 3・課本 印 175 隨堂</span>', tex: 'x^2+2x-1599=0' },
+        formula: { label: '例題<span class="pgref">重點單 3・課本 印 175 隨堂</span>', tex: 'x^2+2x-1599=0' },
         visual: (h) => {
           const row = (y, s, col) => k => TX(36, y, s, { fs: 32, c: col || INK, op: k });
           const one = `<tspan fill="${AMB}">1</tspan>`;
@@ -2752,7 +2752,7 @@ window.DECK = window.DECK || [];
           '4 砍一半，再平方。',
           '左邊加多少，<b>右邊也加多少</b>。'
         ],
-        formula: { label: '練習 1<span class="pgref">講義 3・課本 印 175</span>', tex: 'x^2+4x-5=0' },
+        formula: { label: '練習 1<span class="pgref">重點單 3・課本 印 175</span>', tex: 'x^2+4x-5=0' },
         visual: (h) => {
           fillSteps(h, '0 0 440 350', '先自己填：x² ＋ 4x − 5 ＝ 0', [
             { t: '數字搬到右邊', y: 44, f: B => `x² ＋ 4x ＝ ${B(5)}` },
@@ -2770,7 +2770,7 @@ window.DECK = window.DECK || [];
           '每一步都自己寫。',
           '中間是 \\(-6x\\)，括號裡也是<b>減</b>。'
         ],
-        formula: { label: '練習 2<span class="pgref">講義 3・課本 印 175</span>', tex: 'x^2-6x-16=0' },
+        formula: { label: '練習 2<span class="pgref">重點單 3・課本 印 175</span>', tex: 'x^2-6x-16=0' },
         visual: (h) => {
           const row = (y, s, col) => k => TX(30, y, s, { fs: 34, c: col || INK, op: k });
           bigStep(h, '0 0 440 380', [
@@ -2791,7 +2791,7 @@ window.DECK = window.DECK || [];
           '前面的<b>負號一起抄</b>。',
           '\\(x^2\\) 前面沒寫數字，就是 <b>1</b>。'
         ],
-        formula: { label: '先排成這樣<span class="pgref">講義 4・課本 印 156、181</span>', tex: 'ax^2+bx+c=0' },
+        formula: { label: '先排成這樣<span class="pgref">重點單 4・課本 印 156、181</span>', tex: 'ax^2+bx+c=0' },
         visual: (h) => {
           const T = (t, c) => `<tspan fill="${c}">${t}</tspan>`;
           const cell = (j, nm, v, col, k) => {
@@ -2826,13 +2826,13 @@ window.DECK = window.DECK || [];
           const hide = (n) => () => BOX(30, 60, 380, 170, { r: 22, fill: '#fff', stroke: AMB, sw: 4, dash: '12 9' }) + CTR(160, `默寫第 ${n} 次`, 44, AMB);
           bigStep(h, '0 0 440 290', [
             { t: '唸三次：b 平方，減 4ac', d: show(BLU) },
-            { t: '蓋住，寫在講義上', d: hide(1) },
+            { t: '蓋住，寫在重點單上', d: hide(1) },
             { t: '對答案', d: show(GRN) },
             { t: '再蓋住，再寫一次', d: hide(2) },
             { t: '對答案', d: show(GRN) }
           ], { acc: false });
         },
-        caption: '<span style="font-size:1.3em">講義 5・課本 印 180</span>'
+        caption: '<span style="font-size:1.3em">重點單 5・課本 印 180</span>'
       },
       {
         sec: '4-2', secName: '配方法與一元二次方程式的公式解',
@@ -2841,7 +2841,7 @@ window.DECK = window.DECK || [];
           '判別式是<b>正的</b>、<b>0</b>、還是<b>負的</b>？',
           '三種情形，三個答案。'
         ],
-        formula: { label: '判別式<span class="pgref">講義 5・課本 印 180</span>', tex: 'b^2-4ac' },
+        formula: { label: '判別式<span class="pgref">重點單 5・課本 印 180</span>', tex: 'b^2-4ac' },
         visual: (h) => {
           const R3 = [['＞ 0', '兩個不一樣的解', GRN], ['＝ 0', '兩個解一樣（重根）', AMB], ['＜ 0', '無解', RED]];
           bigStep(h, '0 0 440 372', [
@@ -2864,7 +2864,7 @@ window.DECK = window.DECK || [];
           '\\(b\\) 是負的，代進去要<b>加括號</b>。',
           '\\((-5)^2=25\\)，不是 \\(-25\\)。'
         ],
-        formula: { label: '算判別式<span class="pgref">講義 5・課本 印 181 例 8</span>', tex: 'x^2-5x+6=0' },
+        formula: { label: '算判別式<span class="pgref">重點單 5・課本 印 181 例 8</span>', tex: 'x^2-5x+6=0' },
         visual: (h) => {
           discPage(h, { e: 'x² − 5x ＋ 6 ＝ 0', abc: [1, -5, 6], sub: '(−5)² − 4 × 1 × 6', calc: '＝ 25 − 24 ＝ 1', n: '兩個不一樣的解', col: GRN });
         },
@@ -2877,7 +2877,7 @@ window.DECK = window.DECK || [];
           '照順序：抄、代、算、看。',
           '算完要寫出<b>有幾個解</b>。'
         ],
-        formula: { label: '算判別式<span class="pgref">講義 5・課本 印 181 例 8</span>', tex: 'x^2+6x+9=0' },
+        formula: { label: '算判別式<span class="pgref">重點單 5・課本 印 181 例 8</span>', tex: 'x^2+6x+9=0' },
         visual: (h) => {
           discPage(h, { e: 'x² ＋ 6x ＋ 9 ＝ 0', abc: [1, 6, 9], sub: '6² − 4 × 1 × 9', calc: '＝ 36 − 36 ＝ 0', n: '兩個解一樣（重根）', col: AMB });
         },
@@ -2890,7 +2890,7 @@ window.DECK = window.DECK || [];
           '\\(x^2\\) 和 \\(x\\) 前面都沒寫數字，都是 <b>1</b>。',
           '沒寫數字，<b>不是 0</b>。'
         ],
-        formula: { label: '算判別式<span class="pgref">講義 5・課本 印 181 例 8</span>', tex: 'x^2+x+3=0' },
+        formula: { label: '算判別式<span class="pgref">重點單 5・課本 印 181 例 8</span>', tex: 'x^2+x+3=0' },
         visual: (h) => {
           discPage(h, { e: 'x² ＋ x ＋ 3 ＝ 0', abc: [1, 1, 3], sub: '1² − 4 × 1 × 3', calc: '＝ 1 − 12 ＝ −11', n: '無解', col: RED });
         },
@@ -2903,7 +2903,7 @@ window.DECK = window.DECK || [];
           '這一題 \\(a=2\\)，不是 1。',
           '\\(4ac\\) 是<b>三個數</b>乘起來。'
         ],
-        formula: { label: '算判別式<span class="pgref">講義 5・課本 印 181 例 8</span>', tex: '2x^2-7x+3=0' },
+        formula: { label: '算判別式<span class="pgref">重點單 5・課本 印 181 例 8</span>', tex: '2x^2-7x+3=0' },
         visual: (h) => {
           discPage(h, { e: '2x² − 7x ＋ 3 ＝ 0', abc: [2, -7, 3], sub: '(−7)² − 4 × 2 × 3', calc: '＝ 49 − 24 ＝ 25', n: '兩個不一樣的解', col: GRN });
         },
@@ -2916,7 +2916,7 @@ window.DECK = window.DECK || [];
           '「分子是<b>負 b</b>，加減根號<b>判別式</b>，分母是 <b>2a</b>」',
           '判別式是負的就停，寫「<b>無解</b>」。'
         ],
-        formula: { label: '公式解<span class="pgref">講義 6・課本 印 180</span>', tex: 'x=\\dfrac{-b\\pm\\sqrt{b^2-4ac}}{2a}' },
+        formula: { label: '公式解<span class="pgref">重點單 6・課本 印 180</span>', tex: 'x=\\dfrac{-b\\pm\\sqrt{b^2-4ac}}{2a}' },
         visual: (h) => {
           bigStep(h, '0 0 440 330', [
             {
@@ -2942,7 +2942,7 @@ window.DECK = window.DECK || [];
           '\\(-b\\) 是 \\(-(-5)=5\\)。',
           '判別式前面算過了，是 <b>1</b>。'
         ],
-        formula: { label: '一起做<span class="pgref">講義 6・課本 印 181 例 8</span>', tex: 'x^2-5x+6=0' },
+        formula: { label: '一起做<span class="pgref">重點單 6・課本 印 181 例 8</span>', tex: 'x^2-5x+6=0' },
         visual: (h) => {
           bigStep(h, '0 0 440 390', [
             { t: '題目：a ＝ 1，b ＝ −5，c ＝ 6', d: () => CTR(40, 'x² − 5x ＋ 6 ＝ 0', 34) },
@@ -2966,7 +2966,7 @@ window.DECK = window.DECK || [];
           '分母是 \\(2a=2\\times2=4\\)。',
           '兩個答案，一個可能是<b>分數</b>。'
         ],
-        formula: { label: '練習 1<span class="pgref">講義 6・課本 印 181 例 8</span>', tex: '2x^2-7x+3=0' },
+        formula: { label: '練習 1<span class="pgref">重點單 6・課本 印 181 例 8</span>', tex: '2x^2-7x+3=0' },
         visual: (h) => {
           bigStep(h, '0 0 440 400', [
             { t: '先自己算：判別式前面算過了，是 25', d: () => CTR(40, '2x² − 7x ＋ 3 ＝ 0', 34) },
@@ -2988,7 +2988,7 @@ window.DECK = window.DECK || [];
           '開不盡，根號要<b>化到最簡</b>。',
           '上下同除以 2，<b>兩項都要除</b>。'
         ],
-        formula: { label: '練習 2<span class="pgref">講義 6・化簡看課本 印 81</span>', tex: 'x^2+4x+1=0' },
+        formula: { label: '練習 2<span class="pgref">重點單 6・化簡看課本 印 81</span>', tex: 'x^2+4x+1=0' },
         visual: (h) => {
           bigStep(h, '0 0 440 400', [
             { t: '先自己算：a ＝ 1，b ＝ 4，c ＝ 1', d: () => CTR(40, 'x² ＋ 4x ＋ 1 ＝ 0', 34) },
@@ -3572,7 +3572,7 @@ window.DECK = window.DECK || [];
           '應用題只有<b>四步</b>。',
           '每一題都照這個順序寫。'
         ],
-        formula: { label: '四步<span class="pgref">講義 1・課本 印 186</span>', tex: '\\text{設}\\to\\text{列}\\to\\text{解}\\to\\text{選}' },
+        formula: { label: '四步<span class="pgref">重點單 1・課本 印 186</span>', tex: '\\text{設}\\to\\text{列}\\to\\text{解}\\to\\text{選}' },
         visual: (h) => {
           const Q = [['設', '不知道的數寫成 x', '再用 x 寫出另一個數'], ['列', '找出相等的關係', '寫成方程式'], ['解', '右邊先變成 0', '再解方程式'], ['選', '放回題目，看合不合理', '寫出答案']];
           bigStep(h, '0 0 440 396', [
@@ -3588,7 +3588,7 @@ window.DECK = window.DECK || [];
           '不用計算，寫<b>合理</b>或<b>不合理</b>。',
           '再說說看為什麼。'
         ],
-        formula: { label: '先練「選」<span class="pgref">講義 2</span>', tex: '\\text{答案合理嗎？}' },
+        formula: { label: '先練「選」<span class="pgref">重點單 2</span>', tex: '\\text{答案合理嗎？}' },
         visual: (h) => {
           askSteps(h, '先自己判斷', [['(1) 長方形的寬是 −4 公尺', '不合理', RED, '第 (1) 題：邊長要是正的'], ['(2) 全校有 7.5 個班', '不合理', RED, '第 (2) 題：班級數要是整數'], ['(3) 某個整數是 −4', '合理', GRN, '第 (3) 題：整數可以是負的'], ['(4) 30 個座位，坐了 35 人', '不合理', RED, '第 (4) 題：人比座位多']]);
         }
@@ -3600,7 +3600,7 @@ window.DECK = window.DECK || [];
           '先看清楚<b>哪一個是 \\(x\\)</b>。',
           '再用 \\(x\\) 寫出另一個。'
         ],
-        formula: { label: '這一步是「設」<span class="pgref">講義 3・課本 印 186 隨堂</span>', tex: '\\text{一個是 }x\\text{，另一個是？}' },
+        formula: { label: '這一步是「設」<span class="pgref">重點單 3・課本 印 186 隨堂</span>', tex: '\\text{一個是 }x\\text{，另一個是？}' },
         visual: (h) => {
           fillSteps(h, '0 0 440 380', '先自己填', [
             { t: '第 (1) 題：10 減掉一個，就是另一個', y: 92, f: B => `另一個是 ${B('10 − x')}` },
@@ -3618,7 +3618,7 @@ window.DECK = window.DECK || [];
           '靠牆那一邊<b>不用圍</b>。',
           '「？」那一邊有多長？'
         ],
-        formula: { label: '柵欄圍三邊<span class="pgref">講義 3</span>', tex: '\\text{柵欄}=30\\text{ 公尺}' },
+        formula: { label: '柵欄圍三邊<span class="pgref">重點單 3</span>', tex: '\\text{柵欄}=30\\text{ 公尺}' },
         visual: (h) => {
           bigStep(h, '0 0 440 360', [
             { t: '看圖，先自己寫', d: () => wallFig() + CTR(206, '？', 36, AMB) },
@@ -3634,7 +3634,7 @@ window.DECK = window.DECK || [];
           '兩個數的<b>和是 12</b>，<b>乘積是 35</b>，這兩個數是多少？',
           '先設，再列。'
         ],
-        formula: { label: '一起做<span class="pgref">講義 4</span>', tex: '\\text{和}=12\\qquad\\text{乘積}=35' },
+        formula: { label: '一起做<span class="pgref">重點單 4</span>', tex: '\\text{和}=12\\qquad\\text{乘積}=35' },
         visual: (h) => {
           fillSteps(h, '0 0 440 300', '先自己填', [
             { t: '和是 12，用 12 減掉 x', y: 130, x: 74, f: B => `另一個是 ${B('12 − x')}` },
@@ -3649,7 +3649,7 @@ window.DECK = window.DECK || [];
           '兩個數的和是 12，乘積是 35，這兩個數是多少？',
           '解之前，右邊先變成 <b>0</b>。'
         ],
-        formula: { label: '解<span class="pgref">講義 4</span>', tex: 'x(12-x)=35' },
+        formula: { label: '解<span class="pgref">重點單 4</span>', tex: 'x(12-x)=35' },
         visual: (h) => {
           discPage(h, { from: 'x(12 − x) ＝ 35', e: 'x² − 12x ＋ 35 ＝ 0', abc: [1, -12, 35], sub: '(−12)² − 4 × 1 × 35', calc: '＝ 144 − 140 ＝ 4', n: '兩個不一樣的解', col: GRN });
         }
@@ -3661,7 +3661,7 @@ window.DECK = window.DECK || [];
           '判別式前面算過了，是 <b>4</b>。',
           '\\(-b\\) 是 \\(-(-12)=12\\)。'
         ],
-        formula: { label: '解<span class="pgref">講義 4</span>', tex: 'x^2-12x+35=0' },
+        formula: { label: '解<span class="pgref">重點單 4</span>', tex: 'x^2-12x+35=0' },
         visual: (h) => {
           bigStep(h, '0 0 440 390', [
             { t: '先自己代：a ＝ 1，b ＝ −12，c ＝ 35', d: () => CTR(40, 'x² − 12x ＋ 35 ＝ 0', 34) },
@@ -3679,7 +3679,7 @@ window.DECK = window.DECK || [];
           '兩個數的和是 12，乘積是 35，這兩個數是多少？',
           '兩個 \\(x\\) 都要<b>放回題目</b>。'
         ],
-        formula: { label: '選<span class="pgref">講義 4</span>', tex: 'x=7\\text{ 或 }x=5' },
+        formula: { label: '選<span class="pgref">重點單 4</span>', tex: 'x=7\\text{ 或 }x=5' },
         visual: (h) => {
           fillSteps(h, '0 0 440 330', '另一個是 12 − x，先自己算', [
             { t: '12 − 7 ＝ 5', y: 70, tag: '選', f: B => `x ＝ 7 時，另一個是 ${B(5)}` },
@@ -3695,7 +3695,7 @@ window.DECK = window.DECK || [];
           '長方形田地<b>面積 55</b> 平方公尺，長邊比短邊<b>多 6</b> 公尺，短邊是多少公尺？',
           '先設，再列。'
         ],
-        formula: { label: '練習<span class="pgref">講義 4・課本 印 187 隨堂</span>', tex: '\\text{面積}=\\text{短邊}\\times\\text{長邊}' },
+        formula: { label: '練習<span class="pgref">重點單 4・課本 印 187 隨堂</span>', tex: '\\text{面積}=\\text{短邊}\\times\\text{長邊}' },
         visual: (h) => {
           fillSteps(h, '0 0 440 370', '看圖，先自己填', [
             { t: '長邊比短邊多 6', y: 256, tag: '設', f: B => `短邊 x，長邊 ${B('x ＋ 6')}` },
@@ -3710,7 +3710,7 @@ window.DECK = window.DECK || [];
           '右邊先變成 <b>0</b>。',
           '用你最會的方法解。'
         ],
-        formula: { label: '解<span class="pgref">講義 4・課本 印 187 隨堂</span>', tex: 'x(x+6)=55' },
+        formula: { label: '解<span class="pgref">重點單 4・課本 印 187 隨堂</span>', tex: 'x(x+6)=55' },
         visual: (h) => { lineSteps(h, 330, 80, 38, [['先自己解', 'x(x ＋ 6) ＝ 55'], ['展開，55 搬到左邊', 'x² ＋ 6x − 55 ＝ 0'], ['十字交乘：11 和 −5，相乘 −55、相加 6', '(x ＋ 11)(x − 5) ＝ 0'], ['兩個答案', 'x ＝ −11 或 x ＝ 5']]); }
       },
       {
@@ -3720,7 +3720,7 @@ window.DECK = window.DECK || [];
           '\\(x\\) 是<b>短邊</b>的長度。',
           '兩個答案都合理嗎？為什麼？'
         ],
-        formula: { label: '選<span class="pgref">講義 4・課本 印 187 隨堂</span>', tex: 'x=-11\\text{ 或 }x=5' },
+        formula: { label: '選<span class="pgref">重點單 4・課本 印 187 隨堂</span>', tex: 'x=-11\\text{ 或 }x=5' },
         visual: (h) => {
           pickSteps(h, '先自己判斷', [['x ＝ −11', '不合理', '邊長要是正的', RED], ['x ＝ 5', '合理', '長邊是 5 ＋ 6 ＝ 11', GRN]], '答：短邊 5 公尺');
         }
@@ -3732,7 +3732,7 @@ window.DECK = window.DECK || [];
           '餐廳圍一塊長方形用餐區，靠牆不用圍，另外三邊用 <b>30 公尺</b>的柵欄。',
           '面積剛好 <b>100</b> 平方公尺，\\(x\\) 是多少？'
         ],
-        formula: { label: '圍柵欄<span class="pgref">講義 5・課本 印 187 例 2</span>', tex: '\\text{柵欄}=30\\qquad\\text{面積}=100' },
+        formula: { label: '圍柵欄<span class="pgref">重點單 5・課本 印 187 例 2</span>', tex: '\\text{柵欄}=30\\qquad\\text{面積}=100' },
         visual: (h) => {
           fillSteps(h, '0 0 440 370', '看圖，先自己填', [
             { t: '30 公尺減掉左右兩邊', y: 268, tag: '設', f: B => `另一邊是 ${B('30 − 2x')}` },
@@ -3747,7 +3747,7 @@ window.DECK = window.DECK || [];
           '展開，右邊先變成 <b>0</b>。',
           '每一項都能除以 2，<b>先除再拆</b>。'
         ],
-        formula: { label: '解<span class="pgref">講義 5・課本 印 187 例 2</span>', tex: 'x(30-2x)=100' },
+        formula: { label: '解<span class="pgref">重點單 5・課本 印 187 例 2</span>', tex: 'x(30-2x)=100' },
         visual: (h) => { lineSteps(h, 340, 66, 36, [['先自己解', 'x(30 − 2x) ＝ 100'], ['展開，全部搬到右邊，再左右對調', '2x² − 30x ＋ 100 ＝ 0'], ['每一項除以 2', 'x² − 15x ＋ 50 ＝ 0'], ['十字交乘：−5 和 −10，相乘 50、相加 −15', '(x − 5)(x − 10) ＝ 0'], ['兩個答案', 'x ＝ 5 或 x ＝ 10', 38]]); }
       },
       {
@@ -3757,7 +3757,7 @@ window.DECK = window.DECK || [];
           '兩個 \\(x\\) 都<b>放回去算</b>。',
           '另一邊是 \\(30-2x\\)。'
         ],
-        formula: { label: '選<span class="pgref">講義 5・課本 印 187 例 2</span>', tex: 'x=5\\text{ 或 }x=10' },
+        formula: { label: '選<span class="pgref">重點單 5・課本 印 187 例 2</span>', tex: 'x=5\\text{ 或 }x=10' },
         visual: (h) => {
           const cx = [40, 145, 250, 365], row = (y, a, o) => a.map((s, i) => s && TX(cx[i], y, s, { anchor: 'middle', fs: 32, ...o })).join('');
           bigStep(h, '0 0 440 330', [
@@ -3775,7 +3775,7 @@ window.DECK = window.DECK || [];
           '餐券買 10 張，每張 700 元。每多買 1 張，<b>每一張都便宜 10 元</b>。每筆<b>最多買 40 張</b>。',
           '小華一次花了 15000 元，買了幾張？'
         ],
-        formula: { label: '先填表<span class="pgref">講義 6・課本 印 189 例 4</span>', tex: '\\text{每張}\\times\\text{張數}=\\text{總共}' },
+        formula: { label: '先填表<span class="pgref">重點單 6・課本 印 189 例 4</span>', tex: '\\text{每張}\\times\\text{張數}=\\text{總共}' },
         visual: (h) => {
           const cx = [53, 171, 291, 389], Y = [44, 110, 176, 242];
           const row = (i, a, c, k) => a.map((s, j) => s && TX(cx[j], Y[i], s, { anchor: 'middle', fs: i && j ? 26 : i ? 22 : 23, c, op: k })).join('');
@@ -3795,7 +3795,7 @@ window.DECK = window.DECK || [];
           '總共花了 <b>15000</b> 元。',
           '展開，右邊變成 0，每一項除以 10。'
         ],
-        formula: { label: '列、解<span class="pgref">講義 6・課本 印 189 例 4</span>', tex: '\\text{每張}\\times\\text{張數}=15000' },
+        formula: { label: '列、解<span class="pgref">重點單 6・課本 印 189 例 4</span>', tex: '\\text{每張}\\times\\text{張數}=15000' },
         visual: (h) => {
           fillSteps(h, '0 0 440 340', '先自己填', [
             { t: '表格最後一列，等於 15000', y: 50, x: 62, tag: '列', fs: 26, f: B => `${B('(700 − 10x)(10 ＋ x)')} ＝ 15000` },
@@ -3812,7 +3812,7 @@ window.DECK = window.DECK || [];
           '\\(x\\) 是<b>多買</b>的張數，總共要再加 10 張。',
           '每筆<b>最多買 40 張</b>。'
         ],
-        formula: { label: '選<span class="pgref">講義 6・課本 印 189 例 4</span>', tex: 'x=20\\text{ 或 }x=40' },
+        formula: { label: '選<span class="pgref">重點單 6・課本 印 189 例 4</span>', tex: 'x=20\\text{ 或 }x=40' },
         visual: (h) => {
           pickSteps(h, '總共買幾張？先自己算', [['x ＝ 20', '合理', '總共 10 ＋ 20 ＝ 30 張', GRN], ['x ＝ 40', '不合理', '總共 50 張，最多買 40 張', RED]], '答：30 張');
         }
@@ -3824,7 +3824,7 @@ window.DECK = window.DECK || [];
           '一個<b>正數</b>的平方，比它自己多 12，這個數是多少？',
           '四步都要寫。'
         ],
-        formula: { label: '第 (1) 題<span class="pgref">講義 7</span>', tex: '\\text{設}\\to\\text{列}\\to\\text{解}\\to\\text{選}' },
+        formula: { label: '第 (1) 題<span class="pgref">重點單 7</span>', tex: '\\text{設}\\to\\text{列}\\to\\text{解}\\to\\text{選}' },
         visual: (h) => {
           fourSteps(h, ['這個數是 x', 'x² ＝ x ＋ 12', 'x² − x − 12 ＝ 0', '(x − 4)(x ＋ 3) ＝ 0', 'x ＝ 4 或 x ＝ −3', '−3 不合理', '答：4'],
             ['不知道的數寫成 x', '平方，比它自己多 12', '全部搬到左邊', '十字交乘：−4 和 3，相乘 −12、相加 −1', '兩個答案', '題目說是正數', '寫出答案']);
@@ -3837,7 +3837,7 @@ window.DECK = window.DECK || [];
           '長方形的長比寬<b>多 3</b> 公分，面積是 <b>40</b> 平方公分，寬是多少公分？',
           '四步都要寫。'
         ],
-        formula: { label: '第 (2) 題<span class="pgref">講義 7</span>', tex: '\\text{設}\\to\\text{列}\\to\\text{解}\\to\\text{選}' },
+        formula: { label: '第 (2) 題<span class="pgref">重點單 7</span>', tex: '\\text{設}\\to\\text{列}\\to\\text{解}\\to\\text{選}' },
         visual: (h) => {
           fourSteps(h, ['寬 x 公分，長 x ＋ 3 公分', 'x(x ＋ 3) ＝ 40', 'x² ＋ 3x − 40 ＝ 0', '(x ＋ 8)(x − 5) ＝ 0', 'x ＝ −8 或 x ＝ 5', '−8 不合理', '答：5 公分'],
             ['寬是 x，長比寬多 3', '寬乘長，等於面積', '展開，40 搬到左邊', '十字交乘：8 和 −5，相乘 −40、相加 3', '兩個答案', '邊長要是正的', '寫出答案']);
