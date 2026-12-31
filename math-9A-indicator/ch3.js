@@ -295,6 +295,56 @@ window.DECK = window.DECK || [];
     show(0);
   };
 
+  window.FIGS_REPLACE = window.FIGS_REPLACE || {};
+  {
+    const P = (x, y, l, dir, d0) => ({ x, y, label: '$' + l + '$', dir, d0 });
+    window.FIGS_REPLACE['3-1 基礎2'] = [{ type: 'polygon-group', unit: 46, shapes: [{
+      points: [P(-0.93, 1, 'A', [-0.3, -1], 15), P(2.55, 1, 'B', [0.3, -1], 15), P(-2.55, -1, 'C', [-0.3, 1], 15), P(0.93, -1, 'D', [0.3, 1], 15),
+        P(1.07, 1, 'E', [0, -1], 15), P(-1.07, -1, 'F', [0, 1], 15), P(0, 0, 'G', [1, 0.18], 24),
+        { x: 0, y: 1.9 }],
+      outlines: [[0, 1, 6], [2, 3, 6]], fill: '#DCF0E4',
+      segments: [{ from: 4, to: 5 }] }] }];
+  }
+
+  {
+    const f = (((window.SOLUTIONS || {})['3-1'] || {})['基礎3'] || {}).fig;
+    if (f && f.shapes && f.shapes.length === 1) {
+      const DIR = { $E$: [-0.92, -0.39], $F$: [0.92, 0.39], $G$: [-0.08, 1] };
+      const sh = f.shapes[0], top = Math.max(...sh.points.map(p => p.y));
+      const pts = sh.points.map(p => DIR[p.label] ? Object.assign({}, p, { dir: DIR[p.label], d0: 15 }) : p);
+      window.FIGS_REPLACE['3-1 基礎3'] = [Object.assign({}, f, { unit: 60,
+        shapes: [Object.assign({}, sh, { points: pts.concat({ x: 1.6, y: top + 0.5 }) })] })];
+    }
+  }
+
+  {
+    const f = (((window.SOLUTIONS || {})['3-1'] || {})['基礎4'] || {}).fig;
+    if (f && f.shapes && f.shapes.length === 1) {
+      const sh = f.shapes[0], right = Math.max(...sh.points.map(p => p.x));
+      window.FIGS_REPLACE['3-1 基礎4'] = [Object.assign({}, f, { unit: 64,
+        shapes: [Object.assign({}, sh, { points: sh.points.concat({ x: right + 1.2, y: 1.5 }) })] })];
+    }
+  }
+
+  {
+    const f = (((window.SOLUTIONS || {})['3-1'] || {})['精熟1'] || {}).fig;
+    if (f && f.shapes && f.shapes.length === 1) {
+      const sh = f.shapes[0], ys = sh.points.map(p => p.y), top = Math.max(...ys), h = top - Math.min(...ys);
+      window.FIGS_REPLACE['3-1 精熟1'] = [Object.assign({}, f, {
+        shapes: [Object.assign({}, sh, { points: sh.points.concat({ x: sh.points[0].x, y: top + h * 0.22 }) })] })];
+    }
+  }
+
+  {
+    const d = ((window.SOLUTIONS || {})['3-1'] || {})['基礎2'];
+    const q = d ? d.q.split('\n') : [], n = q.length;
+    const k = d ? d.steps.findIndex(t => t.includes('由①可知')) : -1;
+    if (n > 2 && k > 0 && /^① 在 .*中：$/.test(q[n - 2]) && /^② 在 .*中：$/.test(q[n - 1])) {
+      d.steps = [q[n - 2], ...d.steps.slice(0, k), q[n - 1], ...d.steps.slice(k)];
+      d.q = q.slice(0, n - 2).join('\n');
+    }
+  }
+
   window.DECK.push({
     ch: 3,
     title: '推理證明與三角形的心',

@@ -25867,32 +25867,32 @@ window.SOLUTIONS = {
    "ans": "故 \\(\\angle B=\\angle C\\)（對應角相等）　故 \\(\\overline{EG}=\\overline{GF}\\)（對應邊相等）",
    "fig": {
     "type": "polygon-group",
-    "unit": 86,
+    "unit": 68,
     "shapes": [
      {
       "points": [
        {
-        "x": -2,
+        "x": -0.93,
         "y": 1,
         "label": "$A$"
        },
        {
-        "x": 2,
+        "x": 2.55,
         "y": 1,
         "label": "$B$"
        },
        {
-        "x": -2,
+        "x": -2.55,
         "y": -1,
         "label": "$C$"
        },
        {
-        "x": 2,
+        "x": 0.93,
         "y": -1,
         "label": "$D$"
        },
        {
-        "x": 0.4,
+        "x": 1.07,
         "y": 1,
         "label": "$E$",
         "nudge": [
@@ -25901,7 +25901,7 @@ window.SOLUTIONS = {
         ]
        },
        {
-        "x": -0.4,
+        "x": -1.07,
         "y": -1,
         "label": "$F$",
         "nudge": [
@@ -25914,26 +25914,30 @@ window.SOLUTIONS = {
         "y": 0,
         "label": "$G$",
         "nudge": [
-         14,
-         -4
+         20,
+         6
         ]
        }
       ],
-      "outline": [],
+      "outlines": [
+       [
+        0,
+        1,
+        6
+       ],
+       [
+        2,
+        3,
+        6
+       ]
+      ],
       "segments": [
-       {
-        "from": 0,
-        "to": 3
-       },
-       {
-        "from": 1,
-        "to": 2
-       },
        {
         "from": 4,
         "to": 5
        }
-      ]
+      ],
+      "fill": "#DCF0E4"
      }
     ],
     "placement": "right"
@@ -25954,7 +25958,7 @@ window.SOLUTIONS = {
    "ans": "故四邊形 \\(AECF\\) 為平行四邊形（兩條對角線互相平分）",
    "fig": {
     "type": "polygon-group",
-    "unit": 64,
+    "unit": 74,
     "shapes": [
      {
       "points": [
@@ -26001,8 +26005,8 @@ window.SOLUTIONS = {
         "y": 1,
         "label": "$G$",
         "nudge": [
-         10,
-         14
+         -7,
+         23
         ]
        }
       ],
@@ -26028,6 +26032,14 @@ window.SOLUTIONS = {
        {
         "from": 2,
         "to": 5
+       },
+       {
+        "from": 0,
+        "to": 5
+       },
+       {
+        "from": 2,
+        "to": 4
        }
       ],
       "rightAngles": [
@@ -26069,7 +26081,7 @@ window.SOLUTIONS = {
    "ans": "故 \\(\\angle 1=\\angle 2\\)　③ \\(\\overline{BE}：\\overline{CF}=\\overline{AB}：\\overline{AC}=1：\\sqrt{2}\\)",
    "fig": {
     "type": "polygon-group",
-    "unit": 58,
+    "unit": 84,
     "shapes": [
      {
       "points": [
@@ -26079,90 +26091,72 @@ window.SOLUTIONS = {
         "label": "$A$"
        },
        {
-        "x": -1.0,
-        "y": 1.268,
-        "label": "$B$",
-        "nudge": [
-         -18,
-         4
-        ]
+        "x": -0.86,
+        "y": 1.51,
+        "label": "$B$"
        },
        {
-        "x": 0.732,
-        "y": 0.268,
-        "label": "$C$",
-        "nudge": [
-         -4,
-         18
-        ]
+        "x": 0.63,
+        "y": 0.65,
+        "label": "$C$"
        },
        {
-        "x": 1.732,
-        "y": 2.0,
-        "label": "$D$",
-        "nudge": [
-         14,
-         4
-        ]
+        "x": 1.49,
+        "y": 2.14,
+        "label": "$D$"
        },
        {
         "x": 0,
         "y": 0,
-        "label": "$E$",
-        "nudge": [
-         -4,
-         18
-        ]
+        "label": "$E$"
        },
        {
         "x": 3,
         "y": 0,
-        "label": "$F$",
-        "nudge": [
-         12,
-         10
-        ]
+        "label": "$F$"
        },
        {
         "x": 3,
         "y": 3,
-        "label": "$G$",
-        "nudge": [
-         12,
-         -4
-        ]
+        "label": "$G$"
        }
       ],
       "outlines": [
        [
         0,
         1,
-        2,
-        3
+        4
        ],
        [
         0,
-        4,
-        5,
-        6
+        2,
+        5
        ]
       ],
       "segments": [
        {
-        "from": 0,
+        "from": 1,
         "to": 2
        },
        {
-        "from": 0,
-        "to": 5
-       },
-       {
-        "from": 1,
-        "to": 4
-       },
-       {
         "from": 2,
+        "to": 3
+       },
+       {
+        "from": 3,
+        "to": 0
+       },
+       {
+        "from": 4,
         "to": 5
+       },
+       {
+        "from": 5,
+        "to": 6
+       },
+       {
+        "from": 6,
+        "to": 0
        }
       ],
       "angles": [
@@ -26172,7 +26166,11 @@ window.SOLUTIONS = {
          1,
          4
         ],
-        "text": "$1$"
+        "text": "$1$",
+        "nudge": [
+         -5,
+         19
+        ]
        },
        {
         "at": 0,
@@ -26188,9 +26186,14 @@ window.SOLUTIONS = {
          4,
          2
         ],
-        "text": "$3$"
+        "text": "$3$",
+        "nudge": [
+         6,
+         44
+        ]
        }
-      ]
+      ],
+      "fill": "#DCF0E4"
      }
     ],
     "placement": "right"
@@ -26375,6 +26378,10 @@ window.SOLUTIONS = {
        {
         "from": 4,
         "to": 2
+       },
+       {
+        "from": 4,
+        "to": 5
        }
       ],
       "rightAngles": [
@@ -26394,7 +26401,11 @@ window.SOLUTIONS = {
          5,
          1
         ],
-        "text": "$1$"
+        "text": "$1$",
+        "nudge": [
+         -8,
+         38
+        ]
        },
        {
         "at": 0,
@@ -26413,7 +26424,17 @@ window.SOLUTIONS = {
         "text": "$3$"
        }
       ],
-      "fill": "#E8DCF0"
+      "fill": "#E8DCF0",
+      "polygons": [
+       {
+        "points": [
+         0,
+         5,
+         1
+        ],
+        "fill": "#E8DCF0"
+       }
+      ]
      }
     ],
     "placement": "right"
