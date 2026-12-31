@@ -293,6 +293,9 @@ window.DECK = window.DECK || [];
     ]);
   };
 
+  const S43 = (window.SOLUTIONS || {})['4-3'] || {};
+  Object.keys(S43).forEach(t => { if (/^承上，(解 \$[^$]*\$|判斷 \$[^$]*\$ 與 \$[^$]*\$ 哪一個合理)。$/.test(S43[t].q || '')) S43[t].q = ''; });
+
   window.DECK.push({
     ch: 4,
     title: '一元二次方程式',
