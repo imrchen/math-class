@@ -336,12 +336,73 @@ window.DECK = window.DECK || [];
   }
 
   {
-    const d = ((window.SOLUTIONS || {})['3-1'] || {})['基礎2'];
-    const q = d ? d.q.split('\n') : [], n = q.length;
-    const k = d ? d.steps.findIndex(t => t.includes('由①可知')) : -1;
-    if (n > 2 && k > 0 && /^① 在 .*中：$/.test(q[n - 2]) && /^② 在 .*中：$/.test(q[n - 1])) {
-      d.steps = [q[n - 2], ...d.steps.slice(0, k), q[n - 1], ...d.steps.slice(k)];
-      d.q = q.slice(0, n - 2).join('\n');
+    const PF = '【證明】';
+    const MOVE = {
+      '3-1': {
+        '課P140': { at: [0], lb: [PF] },
+        '課P141': { at: [0], lb: [PF] },
+        '課P144': { at: [0], lb: [PF] },
+        '課P145': { at: [0, /^在 .*CDE.*BEF/], lb: [PF, ''] },
+        '課P147': { at: [0], lb: [PF] },
+        '基礎1': { at: [0, /周長/], lb: [PF + '① ', '【解】② '], end1: true },
+        '基礎2': { at: [0, /由①可知/], lb: [PF + '① ', PF + '② '], end1: true },
+        '基礎3': { at: [0, 'end'], lb: [PF, ''] },
+        '基礎4': { at: [0, /^由正方形/], lb: [PF + '① ', PF + '② '], end1: true },
+        '基礎5': { at: [0, /^\\\(\\angle ADC=（/], lb: [PF, ''] },
+        '基礎7': { at: [0], lb: [PF] },
+        '精熟1': { at: [0, /對應邊相等/], lb: [PF + '① ', PF + '② '], end1: true },
+        '精熟2': { at: [0], lb: [PF] },
+        '自評1': { at: [0], lb: [PF] },
+        '自評2': { at: [/AE\}=.*AB\}/], lb: [PF + '② '], end1: true },
+        '自評3': { at: [/由①可知/], lb: [PF + '② '], end1: true },
+        '自評4': { at: [0], lb: [PF] },
+        '自評5': { at: [0], lb: [PF] }
+      },
+      '3-2': { '課P178': { at: [0], lb: [PF] } }
+    };
+    const HEAD = /^(?:[①②]\s*)?(?:【證明】\s*)?(?:[①②]\s*)?/;
+    for (const sec in MOVE) for (const tag in MOVE[sec]) {
+      const d = ((window.SOLUTIONS || {})[sec] || {})[tag], m = MOVE[sec][tag], n = m.at.length;
+      if (!d || !d.q || !d.steps) continue;
+      const q = d.q.split('\n'), tail = q.slice(-n);
+      const pos = m.at.map(a => a === 0 ? 0 : a === 'end' ? d.steps.length : d.steps.findIndex(t => a.test(t)));
+      if (q.length <= n || pos.some(p => p < 0) || !tail.every(t => /^(【證明】|[①②]|承上|由①)/.test(t))) continue;
+
+      const st = d.steps.map((t, k) => /^[①②]/.test(t) && !(k === 0 && pos[0] === 0)
+        ? t.replace(/^([①②])\s*(?:【證明】)?\s*/, PF + '$1 ') : t);
+      const out = [];
+      for (let k = 0; k <= st.length; k++) {
+        let pre = '';
+        pos.forEach((p, i) => {
+          if (p !== k) return;
+          const body = tail[i].replace(HEAD, '').trim();
+          if (m.end1 && i === n - 1) out.push(d.ans.split('　')[0]);
+          if (body) out.push(m.lb[i] + body); else pre = m.lb[i];
+        });
+        if (k < st.length) out.push(pre + st[k]);
+      }
+      d.steps = out;
+      d.q = q.slice(0, -n).join('\n');
+    }
+  }
+
+  {
+    const d = ((window.SOLUTIONS || {})['3-1'] || {})['課P143'];
+    if (d && d.steps) d.steps = d.steps.map(t => t.replace(/^([①②]) (?=在 )/, '【證明】$1 '));
+  }
+
+  {
+    const d = ((window.SOLUTIONS || {})['3-1'] || {})['自評3'];
+    const down = (f) => {
+      if (!f || !f.shapes || f.shapes.length !== 1) return f;
+      const sh = f.shapes[0], xs = sh.points.map(p => p.x), ys = sh.points.map(p => p.y);
+      const top = Math.max(...ys), h = top - Math.min(...ys);
+      return Object.assign({}, f, { shapes: [Object.assign({}, sh, {
+        points: sh.points.concat({ x: (Math.min(...xs) + Math.max(...xs)) / 2, y: top + h * 0.3 }) })] });
+    };
+    if (d && d.fig) {
+      d.fig = down(d.fig);
+      if (d.solfigs) d.solfigs = d.solfigs.map(s => Object.assign({}, s, { fig: down(s.fig) }));
     }
   }
 
@@ -1075,7 +1136,7 @@ window.DECK = window.DECK || [];
             { src: '習作', page: '印 43、44', sub: '基礎題，今天寫完', tags: ['基礎1', '基礎2', '基礎3'] }
           ]);
         },
-        caption: '基礎 1 的答案是周長 \\(12\\)：關鍵是先看出 \\(BD=DE\\)。'
+        caption: '每題點開有逐行詳解——<b>先自己寫，再點開對</b>。'
       },
 
       {
