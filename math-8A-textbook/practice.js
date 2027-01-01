@@ -689,6 +689,8 @@ window.PRACTICE = (function () {
         last.steps = last.steps.concat(p.steps);
         last.ans = [last.ans, p.ans].filter(Boolean).filter((v, i, a) => a.indexOf(v) === i).join('　');
         last.fig = last.fig || p.fig;
+
+        if (last.table && p.table && JSON.stringify(last.table) !== JSON.stringify(p.table)) last.tableSol = p.table;
         last.table = last.table || p.table;
         last.figSol = last.figSol || p.figSol;
       } else out.push({ q: p.q, steps: p.steps.slice(), ans: p.ans, fig: p.fig, table: p.table, figSol: p.figSol });
@@ -708,12 +710,13 @@ window.PRACTICE = (function () {
       const svg = figSvg(p);
       const lines = [...p.steps.map(t => ({ t: tex(t), q: QNUM.test(String(t)) })),
                      ...(p.table && isFill(p.q) ? [{ t: tblHtml(p.table) }] : []),
+                     ...(p.tableSol ? [{ t: tblHtml(p.tableSol) }] : []),
                      ...(svg && p.figSol ? [{ t: solFigHtml(svg) }] : []),
                      ...(p.ans ? [{ t: '答：' + tex(p.ans), fin: 1 }] : [])];
 
       const n = lines.length + (svg ? 3 : 0);
-      const fs = n <= 7 ? 20 : n <= 10 ? 18 : 16;
-      const gap = n <= 7 ? 26 : n <= 10 ? 18 : 11;
+      const fs = p.tableSol ? 22 : n <= 7 ? 20 : n <= 10 ? 18 : 16;
+      const gap = p.tableSol ? 10 : n <= 7 ? 26 : n <= 10 ? 18 : 11;
       const more = ps.length > 1;
 
       h.innerHTML = `<div style="width:97%;margin:0 auto;display:flex;flex-direction:column;gap:10px">
@@ -728,13 +731,13 @@ window.PRACTICE = (function () {
           </span>
         </div>
         <div style="display:flex;gap:12px;align-items:flex-start;padding:10px 14px">
-          <div class="p-qtext" style="flex:1 1 0;min-width:0;font-size:18px;color:${INK};line-height:1.5">${qHtml(p.q)}
+          <div class="p-qtext" style="flex:1 1 0;min-width:0;font-size:${p.tableSol ? 20 : 18}px;color:${INK};line-height:1.5">${qHtml(p.q)}
             ${p.table && !isFill(p.q) ? `<div style="margin-top:6px">${tblHtml(p.table)}</div>` : ''}
             ${p.fig && !svg ? `<div style="margin-top:6px;font-size:13px;font-weight:900;color:#8a5a00;background:#fff4d6;border:1px solid #f0dba8;border-radius:8px;padding:4px 10px;display:inline-block">⚠ ocho 沒有這張圖，請看紙本 ${d0.page}</div>` : ''}</div>
           ${svg && !p.figSol ? `<div class="q-fig" style="flex:0 0 40%;max-width:40%;height:var(--pf-h,220px);display:flex;align-items:center;justify-content:center">${svg}</div>` : ''}
         </div>
       </div>
-      <div style="background:#fff;border:1.5px solid ${T.border};border-radius:14px;padding:13px 18px var(--pf-pb,22px);display:flex;flex-direction:column;gap:min(${gap}px,var(--pf-gap,${gap}px));min-height:var(--pf-min,${Math.max(130, lines.length * 52)}px)">
+      <div style="background:#fff;border:1.5px solid ${T.border};border-radius:14px;padding:13px 18px var(--pf-pb,22px);display:flex;flex-direction:column;gap:min(${gap}px,var(--pf-gap,${gap}px));min-height:var(--pf-min,${p.tableSol ? 0 : Math.max(130, lines.length * 52)}px)">
         ${lines.map((l, i) => `<div class="${l.q ? 'q-ask' : 'q-line'}" data-i="${i}" style="${l.q ? '' : 'visibility:hidden;'}font-size:${l.fin ? fs + 2 : fs}px;
           font-weight:${l.fin ? 900 : l.q ? 800 : 700};color:${l.fin ? GRN : INK};line-height:1.45${l.q ? '' : ';padding-left:18px'}">${l.t}</div>`).join('')}
       </div>
@@ -880,6 +883,46 @@ window.PRACTICE = (function () {
     else setTimeout(go, 60);
   }
 
+  const LIST_MAX = 1.6;
+  function listFit(h, st) {
+    const vis = h.parentElement;
+    if (!vis || !vis.classList.contains('slide-visual') || !st.querySelector(':scope > .p-sol')) return;
+    if (parseFloat(vis.style.getPropertyValue('--ts-hz')) > 1) vis.style.removeProperty('--ts-hz');
+    const ans = [...st.querySelectorAll('.p-ans')], rows = [...st.querySelectorAll('.p-row')];
+    const was = ans.map(e => e.style.maxWidth), open = !!ans[0] && ans[0].style.opacity === '1';
+    const cs = window.getComputedStyle(h);
+    const have = h.clientHeight - (parseFloat(cs.paddingTop) || 0) - (parseFloat(cs.paddingBottom) || 0);
+    st.style.zoom = '';
+
+    const wide = [...st.querySelectorAll('.p-row > span:nth-child(2) mjx-container')];
+    const mw = (k) => wide.map(e => e.getBoundingClientRect().width / k);
+    st.style.setProperty('--pl-z', '1');
+    ans.forEach(e => { e.style.maxWidth = '0'; });
+    const w0 = mw(1);
+    const best = () => {
+      for (let k = Math.round(LIST_MAX * 20); k > 20; k--) {
+        st.style.setProperty('--pl-z', (k / 20).toFixed(2));
+        if (st.scrollHeight <= have && rows.every(r => r.scrollWidth <= r.clientWidth + 1)
+          && mw(k / 20).every((w, i) => w >= w0[i] * 0.97)) return k / 20;
+      }
+      return 1;
+    };
+    ans.forEach(e => { e.style.maxWidth = 'none'; });
+    let z = best();
+    ans.forEach((e, i) => { e.style.maxWidth = was[i]; });
+    if (!open) { const zc = best(); if (z < zc * 0.75) z = zc; }
+    st.style.setProperty('--pl-z', z.toFixed(2));
+    st.dataset.plSize = [vis.clientWidth, vis.clientHeight].join('x');
+  }
+  if (typeof window !== 'undefined' && window.addEventListener && !window.__plFit) {
+    window.__plFit = true;
+    window.addEventListener('resize', () => {
+      const vis = document.querySelector('#slide > .slide-visual');
+      const h = vis && vis.querySelector(':scope > .visual-host'), st = h && h.firstElementChild;
+      if (st && st.dataset.plSize && st.dataset.plSize !== [vis.clientWidth, vis.clientHeight].join('x')) listFit(h, st);
+    });
+  }
+
   const pFit = (h) => {
     if (typeof window === 'undefined') return;
     const stack = h.firstElementChild;
@@ -908,6 +951,7 @@ window.PRACTICE = (function () {
     }
     stack.style.width = '';
     stack.style.margin = '';
+    listFit(h, stack);
     tighten(h, stack);
 
     const need = stack.scrollHeight, have = h.clientHeight - pad;

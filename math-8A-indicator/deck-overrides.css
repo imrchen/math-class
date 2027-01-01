@@ -243,3 +243,9 @@
   --edition: #1f6f78;
   --edition-soft: #e7f0ef;
 }
+
+/* ===== 練習列表放大（Roger 2027-01-01）=====
+   practice.js 的 pFit 會清掉 stack 的 inline 寬度，題目短的卡片就縮成右欄的一半寬；這裡固定撐滿。
+   倍率 --pl-z 由 practice.js 的 listFit 逐頁算。只作用在投影片上，放大層照舊自己放大。 */
+.slide-visual > .visual-host > div:has(> .p-sol) { width: 100%; }
+.slide-visual > .visual-host > div:has(> .p-sol) > * { zoom: var(--pl-z, 1); }
