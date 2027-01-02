@@ -2147,6 +2147,7 @@ window.DECK = window.DECK || [];
       {
         sec: '4-3', secName: '一元二次方程式的應用',
         title: '加練 1｜交叉道路（題目）',
+        ask: true,
         points: [
           '<span style="font-size:1.25em">正方形花園每邊長 \\(70\\) 公尺，在園內開闢兩條<b>同寬</b>的交叉道路，其餘空地做為花圃。</span>',
           '<span style="font-size:1.25em">已知花圃的面積為 \\(3600\\) 平方公尺，則：</span>',
@@ -2193,6 +2194,7 @@ window.DECK = window.DECK || [];
       {
         sec: '4-3', secName: '一元二次方程式的應用',
         title: '加練 2｜農地涼亭（題目）',
+        ask: true,
         points: [
           '<span style="font-size:1.25em">阿土伯有一塊農地，長比寬多 \\(10\\) 公尺。</span>',
           '<span style="font-size:1.25em">在農地內部建一座涼亭，涼亭與農地四周的垂直距離都是 \\(5\\) 公尺，剩下的農地作為菜園。</span>',
@@ -2233,6 +2235,7 @@ window.DECK = window.DECK || [];
       {
         sec: '4-3', secName: '一元二次方程式的應用',
         title: '加練 3｜墾丁旅遊（題目）',
+        ask: true,
         points: [
           '<span style="font-size:1.25em">某旅行社舉辦墾丁兩天一夜的旅遊，預定人數為 \\(20\\) 人，每人收費 \\(6000\\) 元。</span>',
           '<span style="font-size:1.25em">當人數達 \\(20\\) 人後，每增加 \\(1\\) 人，<b>每人</b>可便宜 \\(100\\) 元。</span>',
@@ -2266,6 +2269,7 @@ window.DECK = window.DECK || [];
       {
         sec: '4-3', secName: '一元二次方程式的應用',
         title: '加練 4｜冬令營（題目）',
+        ask: true,
         points: [
           '<span style="font-size:1.25em">青山國中舉辦冬令營，預定人數為 \\(15\\) 人，每人收費 \\(2000\\) 元。</span>',
           '<span style="font-size:1.25em">當人數達 \\(15\\) 人後，每增加 \\(1\\) 人，<b>每人</b>可少收 \\(50\\) 元。</span>',
@@ -2299,6 +2303,7 @@ window.DECK = window.DECK || [];
       {
         sec: '4-3', secName: '一元二次方程式的應用',
         title: '加練 5｜買明信片（題目）',
+        ask: true,
         points: [
           '<span style="font-size:1.25em">阿和購買明信片，已知每張價格為購買張數的 \\(2\\) 倍。</span>',
           '<span style="font-size:1.25em">結帳時，店員說：「若再多買 \\(6\\) 張，每張可少 \\(5\\) 元，只要 \\(450\\) 元。」</span>',
@@ -2333,6 +2338,7 @@ window.DECK = window.DECK || [];
       {
         sec: '4-3', secName: '一元二次方程式的應用',
         title: '加練 6｜蘋果禮盒（題目）',
+        ask: true,
         points: [
           '<span style="font-size:1.25em">某水果批發商將一批蘋果分裝成數個禮盒，已知每盒的蘋果顆數比總禮盒數少 \\(6\\)。</span>',
           '<span style="font-size:1.25em">若賣出 \\(8\\) 盒後，蘋果總數剩下 \\(16\\) 顆。</span>',
@@ -2366,6 +2372,7 @@ window.DECK = window.DECK || [];
       {
         sec: '4-3', secName: '一元二次方程式的應用',
         title: '加練 7｜重疊的紙（題目）',
+        ask: true,
         points: [
           '<span style="font-size:1.25em">桌面上有兩張長方形紙張重疊，重疊的部分（圖中陰影）為<b>正方形</b>。</span>',
           '<span style="font-size:1.25em">已知兩張紙重疊後的總面積是 \\(1003\\) 平方公分，那麼陰影部分的正方形邊長是多少公分？</span>',

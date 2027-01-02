@@ -447,7 +447,7 @@ window.PRACTICE = (function () {
         row.querySelector('.p-go').style.opacity = '.55';
         row.onmouseenter = () => { row.style.background = T.hover; };
         row.onmouseleave = () => { row.style.background = ''; };
-        row.onclick = () => detail(h, sec, tag, render, opt);
+        row.onclick = () => { h.__row = row.querySelector('.p-tag + span').innerHTML; detail(h, sec, tag, render, opt); };
       });
       pRelabel(h, sec);
       if (all) quadButtons(h, sec);
@@ -865,6 +865,41 @@ window.PRACTICE = (function () {
     return out;
   }
 
+  const setAsk = (h, live, get) => { h.__ask = get; h.__ask.live = live; };
+  function webAsk(w) {
+    const { item, set } = w, ps = w.part ? [w.part] : item.parts || [];
+    const top = [item.context, item.stem].filter(Boolean).map(br).join('<br>'), tbl = webTable(item, false);
+    const late = !top && ps.length && /下表/.test(ps[0].stem || '');
+    const figs = [].concat(item.figures || [], ...ps.map(n => n.figures || []));
+    return { html: `<div class="rq-p">${top}${late ? '' : tbl}${webOptions(item)}</div>` + ps.map((n, i) =>
+               `<div class="rq-p">${n.lead ? br(n.lead) + '<br>' : ''}${n.label} ${br(n.stem)}${late && !i ? tbl : ''}${webTable(n, false)}${webOptions(n)}</div>`).join(''),
+             figs: figs.map(f => webSvg({ set }, [f, 0])) };
+  }
+
+  const ASK_DROP = { '第4章 會9 續一': 1, '第5章 總素2 續': 1, '補充2 補3 續一': 1, '1-3 延伸 續': 1, '1-3 延伸另解 續': 1, '段3 核4-1概4-1 續': 1 };
+  const ASK_KEEP = { '第3章 總素1 續': 1 };
+  const askLine = (l) => !/承上/.test(l) || (!/繼續|解法。$|下列各[式題]。$/.test(l) && /承上題|[①-⑳？＿]|[(（]\d[)）]|下列/.test(l));
+
+  const blankTable = (t) => t.some(r => r.includes('')) ? t : t.map((r, i) => i < 2 ? r : r.map((c, j) => j ? '' : c));
+  function qAsk(sec, tag) {
+    const base = tag.replace(SUBRE, ''), all = S(sec), lines = [], tables = [], figs = [];
+    const add = (a, x) => { if (x && !a.includes(x)) a.push(x); };
+    for (const suf of all[base] ? CONT : []) {
+      const d = all[base + suf], id = sec + ' ' + base + suf;
+      if (!d || ASK_DROP[id]) continue;
+      String(d.q || '').split('\n').forEach(l => { if (suf && !ASK_KEEP[id] && !askLine(l)) return;
+        const m = /^([^：$]{4,}：)[②-⑳(]/.exec(l);
+        add(lines, (suf && m && lines.join().includes(m[1]) ? l.slice(m[1].length) : l).trim()); });
+      if (d.table) add(tables, tblHtml(isFill(d.q) ? blankTable(d.table) : d.table));
+      if (!d.figSol) add(figs, figSvg(d));
+    }
+    return { stem: lines.join('\n'), asks: merged(sec, base) ? merged(sec, base).steps : [], tex, extra: tables.join(''), figs };
+  }
+  function segAsk(sec, tag) {
+    const w = webOf(sec, tag);
+    return w ? webAsk(w) : qAsk(sec, tag);
+  }
+
   function detailSegments(h, sec, tag, back) {
     const ps = webParts(sec, tag) || parts(sec, tag);
     if (!ps.length) return false;
@@ -928,6 +963,7 @@ window.PRACTICE = (function () {
         if (x.fills) document.querySelectorAll('#bdLayer .bd-q .p-fill').forEach(e => { e.style.visibility = k > p.lines.length ? 'visible' : 'hidden'; });
       }));
       next.onclick = st.next;
+      setAsk(h, next, () => segAsk(sec, tag));
       h.querySelector('.q-all').onclick = st.all;
       h.querySelector('.q-back').onclick = back;
       const go = (i) => { idx = i; render(); };
@@ -978,6 +1014,13 @@ window.PRACTICE = (function () {
     const next = h.querySelector('.p-next');
     const st = steps(h, els, next);
     next.onclick = st.next;
+
+    const row = SUBRE.test(tag) ? h.__row : '';
+    setAsk(h, next, () => {
+      const a = qAsk(sec, tag);
+      if (!row) return a;
+      return Object.assign(a, { row, stem: !a.stem || (d.q && !/承上/.test(d.q)) ? d.q : a.stem });
+    });
     h.querySelector('.p-all').onclick = st.all;
     h.querySelector('.p-back').onclick = back;
     MJx(h);

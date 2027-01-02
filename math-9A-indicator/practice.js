@@ -129,6 +129,7 @@ window.PRACTICE = (function () {
 
     const rep = (window.FIGS_REPLACE || {})[sec + ' ' + tag];
     if (rep && rep.length) d = Object.assign({}, d, { fig: rep[0], figs: rep, solfigs: [] });
+    const own = d.figs && d.figs.length ? d.figs : (d.fig ? [d.fig] : []);
     const extra = (window.FIGS_EXTRA || {})[sec + ' ' + tag];
     if (extra && extra.length) d = Object.assign({}, d, { figs: (d.figs && d.figs.length ? d.figs : (d.fig ? [d.fig] : [])).concat(extra) });
 
@@ -236,6 +237,19 @@ window.PRACTICE = (function () {
 
     if (figBox) figBox.__board = { fig: () => figAt(k), k: () => k, total, next: stepNext, prev: stepPrev };
 
+    const askStem = () => {
+      const plain = l => l.replace(/^\s*[①-⑳]\s*|[求。，\s]/g, ''), out = [];
+      for (const l of String(d.q || '').split('\n')) {
+        if (/^九下/.test(sec)) { if (!/^承上，大長方形/.test(l)) out.push(l); continue; }
+        if (out.length && /承上|【證明】|【解】|^([①-⑳]\s*)?(原書|連接|作 |設|\\\(\\because|在 .*中：$|求圓心角 .*（)/.test(l)) break;
+        if (!out.some(x => plain(x) === plain(l))) out.push(l);
+      }
+      return out.join('\n');
+    };
+
+    h.__ask = () => ({ stem: askStem(), asks: (window.ASK_LINES || {})[sec + ' ' + tag] || d.steps, tex: t => String(t).replace(/\n/g, '<br>'), extra: '',
+      figs: own.filter(canDraw).map((f, i) => window.FIG.render(f, { accentStep: i ? window.FIG.accentCount(f) : 0 })) });
+    h.__ask.live = next;
     h.__steps = { k: () => k, total, next: stepNext, prev: stepPrev, live: next };
     h.querySelector('.q-all').onclick = () => { k = total; paint(); };
     h.querySelector('.q-back').onclick = back;

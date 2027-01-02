@@ -1,4 +1,10 @@
 window.DECK = window.DECK || [];
+
+window.ASK_LINES = {
+  '1-3 課P58': [],
+  '1-1 課P14': ['① 若 \\(\\frac{x}{4}=\\frac{y}{6}=\\frac{z}{3}\\)，則 \\(x：y：z=\\) ？',
+    '② 由 \\(x：y：z=5：6：7\\)，可得 \\(\\frac{x}{5}=\\frac{y}{\\square}=\\frac{z}{\\triangle}\\)']
+};
 (function () {
   const C = '#2563eb';
 
