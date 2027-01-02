@@ -2168,28 +2168,33 @@ window.DECK = window.DECK || [];
         points: [
           '<span style="font-size:1.25em">四塊花圃都是<b>等腰直角三角形</b>，最長邊是 \\(70-2x\\)。</span>',
           '<span style="font-size:1.25em">把道路拿掉，四塊往中間靠，拼成一個<b>正方形</b>。</span>',
-          '<span style="font-size:1.25em">兩個解都寫出來，再檢查<b>合不合</b>。</span>'
+          '<span style="font-size:1.25em">兩個解都寫出來，再檢查<b>合不合</b>。</span>',
+          '<span style="font-size:1.25em">(2) 角上兩段 \\(x\\) 夾直角，道路寬就是<b>斜邊</b>。</span>'
         ],
         formula: { label: '等量關係', tex: '(70-2x)^2=3600' },
         visual: (h) => {
           const M = { anchor: 'middle' }, X = 22, Y = 30, S = 150, t = 18, w = S - 2 * t, X2 = 278, Y2 = Y + t;
-          SV.stepper(h, '0 0 440 326', [
+          const Q = [[288, 30], [362, 30], [362, 104]], line = (a, c, k, w) => `<g opacity="${k}">` + SV.seg(a[0], a[1], c[0], c[1], RED, w) + '</g>';
+
+          const P = [
             { t: '花圃最長邊：70 扣掉兩段 x', d: k => crossGarden(X, Y, S, t, k, 15) + `<g opacity="${k}">` + SV.seg(X + t, Y, X + S - t, Y, RED, 4) + '</g>' + TX(X + S / 2, Y - 10, '70 − 2x', { ...M, fs: 18, c: RED, op: k }) },
-            { t: '四塊靠在一起，拼成正方形', d: k => TX(225, Y + S / 2 + 8, '→', { ...M, fs: 30, c: GREY, op: k }) + `<g opacity="${k}"><rect x="${X2}" y="${Y2}" width="${w}" height="${w}" fill="#d7ebe2" stroke="${INK}" stroke-width="2.2"/>` + SV.seg(X2, Y2, X2 + w, Y2 + w, INK, 1.6) + SV.seg(X2 + w, Y2, X2, Y2 + w, INK, 1.6) + '</g>'
-              + TX(X2 + w / 2, Y2 - 10, '70 − 2x', { ...M, fs: 18, c: RED, op: k }) + TX(X2 + w / 2, Y2 + w + 24, '面積 3600', { ...M, fs: 18, c: GRN, op: k }) },
+            { t: '四塊靠在一起，拼成正方形', d: (k, out) => `<g opacity="${1 - out}">` + TX(225, Y + S / 2 + 8, '→', { ...M, fs: 30, c: GREY, op: k }) + `<g opacity="${k}"><rect x="${X2}" y="${Y2}" width="${w}" height="${w}" fill="#d7ebe2" stroke="${INK}" stroke-width="2.2"/>` + SV.seg(X2, Y2, X2 + w, Y2 + w, INK, 1.6) + SV.seg(X2 + w, Y2, X2, Y2 + w, INK, 1.6) + '</g>'
+              + TX(X2 + w / 2, Y2 - 10, '70 − 2x', { ...M, fs: 18, c: RED, op: k }) + TX(X2 + w / 2, Y2 + w + 24, '面積 3600', { ...M, fs: 18, c: GRN, op: k }) + '</g>' },
             { t: '用面積列式', d: k => TX(220, 212, '(70 − 2x)² ＝ 3600', { ...M, fs: 20, op: k }) },
             { t: '平方開回去，正負都要寫', d: k => TX(220, 238, '70 − 2x ＝ 60 或 70 − 2x ＝ −60', { ...M, fs: 18, op: k }) },
             { t: '兩個解都寫出來', d: k => TX(220, 264, 'x ＝ 5 或 x ＝ 65', { ...M, fs: 20, op: k }) },
             { t: '檢查：花園一邊只有 70', d: k => TX(220, 290, '兩段 65 是 130，比 70 長，65 不合', { ...M, fs: 17, c: RED, op: k }) },
-            { t: '(1) 的答案', d: k => TX(220, 318, 'x ＝ 5', { ...M, fs: 23, c: GRN, op: k }) }
-          ]);
+            { t: '(1) 的答案', d: k => TX(220, 318, '(1) x ＝ 5', { ...M, fs: 23, c: GRN, op: k }) },
+            { t: '(2) 角上兩段都是 5，夾直角；道路寬是斜邊', d: k => line([X + S - t, Y], [X + S, Y], k, 4) + line([X + S, Y], [X + S, Y + t], k, 4) + line([X + S - t, Y], [X + S, Y + t], k, 4)
+              + `<g opacity="${k}"><polygon points="${Q.join(' ')}" fill="#e2e8f0" stroke="${INK}" stroke-width="2.4" stroke-linejoin="round"/><path d="M348,30 L348,44 L362,44" fill="none" stroke="${GREY}" stroke-width="2"/></g>` + line(Q[0], Q[2], k, 4.5)
+              + TX(325, 20, '5', { ...M, fs: 20, op: k }) + TX(372, 74, '5', { fs: 20, op: k }) + TX(314, 86, '道路寬', { anchor: 'end', fs: 18, c: RED, op: k }) },
+            { t: '用畢氏定理', d: k => TX(330, 136, '寬² ＝ 5² ＋ 5² ＝ 50', { ...M, fs: 18, op: k }) },
+            { t: '(2) 的答案：道路寬 5 根號 2 公尺', d: k => TX(330, 168, `(2) 寬 ＝ ${RT('50')} ＝ 5${RT('2')}`, { ...M, fs: 21, c: GRN, op: k }) }
+          ];
+          SV.stepper(h, '0 0 440 326', P.map((p, i) => ({ t: p.t, d: k => P.slice(0, i + 1).map((q, n) => q.d(n < i ? 1 : k, i < 7 ? 0 : i > 7 ? 1 : k)).join('') })), { acc: false });
+          h.querySelector('.steps-r').addEventListener('input', () => radBars(h));
         },
-        caption: '(2) 的道路寬在左邊的範例，用畢氏定理。',
-        example: {
-          q: '(2) 角上兩段都是 \\(5\\)，夾直角，道路寬就是斜邊。',
-          steps: ['寬\\(^2=5^2+5^2=50\\)', '寬 \\(=\\sqrt{50}=5\\sqrt2\\)'],
-          ans: '\\(x=5\\)，道路寬 \\(5\\sqrt2\\) 公尺'
-        }
+        caption: '先求 \\(x\\)，再用畢氏定理求道路寬。'
       },
       {
         sec: '4-3', secName: '一元二次方程式的應用',
