@@ -58,21 +58,188 @@ window.PRACTICE = (function () {
   const solFigHtml = (svg) => `<div class="q-fig" style="height:min(190px,var(--pf-h,190px));display:flex;align-items:center;justify-content:center">${svg}</div>`;
 
   const cellHtml = (c) => {
+
+    if (c && typeof c === 'object') return `<span class="p-fill" style="color:${GRN};font-weight:900;visibility:${c.on ? 'visible' : 'hidden'}">${cellHtml(c.fill)}</span>`;
     const segs = String(c == null ? '' : c).replace(/～/g, '～\u0000').replace(/（/g, '\u0000（').split('\u0000').filter(Boolean);
     const ok = segs.every(s => (s.match(/\$/g) || []).length % 2 === 0);
     return (ok ? segs : [String(c == null ? '' : c)]).map(s => `<span style="white-space:nowrap">${tex(s)}</span>`).join('');
   };
-  const tblHtml = (rows) => `<table class="p-tbl" style="border-collapse:collapse;font-size:16px;margin:2px 0;color:${INK}">${
-    (rows || []).map((r, i) => `<tr>${r.map((c, j) => `<td style="border:1.5px solid ${T.border};padding:3px 8px;text-align:center;${
-      j === 0 ? 'font-weight:800;background:#f3f6fb;' : ''}${i === 0 ? 'font-weight:800;' : ''}">${cellHtml(c)}</td>`).join('')}</tr>`).join('')}</table>`;
+
+  const markTd = (c) => {
+    const td = (css, html, name, span) => `<td${span > 1 ? ` colspan="${span}"` : ''} aria-label="${name}" style="${css}">${html}</td>`;
+    const box = `border:1.5px solid ${T.border};`;
+    if (c.mark === 'slash') return td(`${box}background:linear-gradient(to top right,transparent calc(50% - .9px),${GREY} calc(50% - .9px),${GREY} calc(50% + .9px),transparent calc(50% + .9px))`, '', '斜線（不用填）');
+    if (c.mark === 'ink') return td(`${box}padding:1px 4px;text-align:center`, `<svg viewBox="0 0 60 28" style="width:3.2em;height:1.5em;max-width:none;display:inline-block;vertical-align:middle"><path d="M8 15C4 8 13 3 20 6C25 0 36 1 40 5C48 2 57 8 53 14C58 20 49 26 42 23C36 29 25 27 21 23C13 27 3 22 8 15Z" fill="${INK}"/><circle cx="4" cy="6" r="2" fill="${INK}"/><circle cx="56" cy="24" r="1.8" fill="${INK}"/></svg>`, '墨漬');
+    const edge = (side, d) => `<svg viewBox="0 0 10 40" preserveAspectRatio="none" style="position:absolute;top:0;${side}:0;width:.6em;height:100%;max-width:none"><path d="${d}" fill="none" stroke="${GREY}" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>`;
+    return td(`position:relative;border-style:solid hidden hidden hidden;border-width:1.5px;border-color:${T.border};background:${T.hover}`,
+      edge('left', 'M1 0L7 6L2 12L8 19L3 25L9 32L5 40') + edge('right', 'M9 0L4 7L8 13L2 20L7 27L1 33L5 40'), '撕毀', c.span);
+  };
+  const tblHtml = (rows, plain) => `<table class="p-tbl" style="border-collapse:collapse;font-size:16px;margin:2px 0;color:${INK}">${
+    (rows || []).map((r, i) => `<tr>${r.map((c, j) => c && c.mark ? markTd(c) : `<td style="border:1.5px solid ${T.border};padding:3px 8px;text-align:center;${
+      j === 0 && !plain ? 'font-weight:800;background:#f3f6fb;' : ''}${c && typeof c === 'object' ? 'background:#fff4d6;' : ''}${i === 0 && !plain ? 'font-weight:800;' : ''}">${cellHtml(c)}</td>`).join('')}</tr>`).join('')}</table>`;
 
   const fitTables = (h) => h.querySelectorAll('.p-tbl').forEach(t => {
     t.style.zoom = '';
     const w = t.parentElement && t.parentElement.clientWidth;
     if (w && t.scrollWidth > w) t.style.zoom = (w / t.scrollWidth * 0.98).toFixed(3);
+    if (!window.QUESTIONS) return;
+    t.style.transform = ''; t.style.marginBottom = '2px';
+
+    const pw = t.parentElement ? t.parentElement.getBoundingClientRect().width : 0;
+    if (w && t.getBoundingClientRect().width > pw + 1) {
+      t.style.zoom = '';
+      const k = pw / t.getBoundingClientRect().width * 0.98;
+      t.style.transformOrigin = '0 0'; t.style.transform = `scale(${k.toFixed(3)})`;
+      t.style.marginBottom = (2 - t.offsetHeight * (1 - k)).toFixed(1) + 'px';
+    }
   });
 
+  function settleFit(h) {
+    const st = h.firstElementChild, vis = h.closest('.slide-visual');
+    if (!st || !h.querySelector('.q-line')) return;
+    fitTables(h);
+    if (!vis) return;
+    vis.style.removeProperty('--pf-s'); vis.style.removeProperty('--pf-mb');
+    st.style.transform = '';
+    const k = roomOf(h) / st.getBoundingClientRect().height;
+    if (k >= 1) return;
+    st.style.transformOrigin = 'top center'; st.style.transform = 'scale(var(--pf-s,1))'; st.style.marginBottom = 'var(--pf-mb,0px)';
+    vis.style.setProperty('--pf-mb', (-st.offsetHeight * (1 - k)).toFixed(1) + 'px');
+    vis.style.setProperty('--pf-s', k.toFixed(3));
+  }
+
+  const roomOf = (h) => {
+    const cs = window.getComputedStyle(h), pad = (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0);
+    return h.getBoundingClientRect().height * (h.clientHeight - pad) / h.clientHeight - 4;
+  };
+
+  function watchFit(h, st) {
+    if (h.__fitRO) h.__fitRO.disconnect();
+    if (!window.ResizeObserver) return settleFit(h);
+    h.__fitRO = new ResizeObserver(() => { if (h.firstElementChild === st) settleFit(h); });
+    h.__fitRO.observe(st); h.__fitRO.observe(h);
+  }
+
+  function webOf(sec, tag) {
+    const sets = ((typeof window !== 'undefined' && window.QUESTIONS) || {})[sec] || [];
+    const t = tag.replace(SUBRE, ''), set = sets.find(x => x.items[t]), item = set && set.items[t];
+    if (!item) return null;
+    const m = SUBRE.test(tag) ? /[①-⑫]/.exec(tag) : null;
+    const part = m ? (item.parts || [])[m[0].charCodeAt(0) - 0x2460] : null;
+    return m && !part ? null : { set, item, part };
+  }
+
+  const toDollar = (t) => String(t || '').replace(/\\\(([\s\S]*?)\\\)/g, (_, x) => '$' + x + '$');
+  function webMerged(w) {
+    const ns = w.part ? [w.part] : (w.item.parts || [w.item]);
+    const join = (f) => ns.map(n => (ns.length > 1 ? n.label + ' ' : '') + (n[f] || '見詳解').replace(/\n\s*/g, '')).join('　');
+    return { src: w.set.src[w.item.number.group], page: '印 ' + [].concat(w.item.page).join('、'),
+             q: toDollar([w.item.context, w.item.stem].concat(w.item.parts ? ns.map(n => n.label + ' ' + (n.stem || '')) : []).filter(Boolean).join('\n')),
+             steps: [].concat(...(w.item.parts && !w.part ? [w.item] : []).concat(ns).map(n => (n.steps || []).filter(s => s.text).map(s => toDollar(s.text)))),
+             ans: toDollar(join('answer')), key: toDollar(join('key')), fig: null };
+  }
+
+  const FILL = /(完成|填)[^。]*表/;
+  const MARK = { '＼': 'slash', '【墨漬】': 'ink', '【撕毀】': 'torn' };
+
+  const webTable = (n, filled) => !n.table ? '' : `<div style="margin-top:6px">${tblHtml(n.table.map((r, i) => r.reduce((out, c, j) => {
+    const last = out[out.length - 1];
+    if (MARK[c] === 'torn' && last && last.mark === 'torn') last.span++;
+    else if (MARK[c]) out.push({ mark: MARK[c], span: 1 });
+    else out.push(c === '' && (i || j) && n.answer_table ? { fill: n.answer_table[i][j], on: filled } : c);
+    return out;
+  }, [])), n.table.every(r => r.every(c => /^(\\\()?[\d.]+(\\\))?$/.test(c))))}</div>`;
+
+  const br = (t) => String(t || '').replace(/\n/g, '<br>');
+
+  function webOptions(n) {
+    if (!n.options) return '';
+    const inline = n.options.every(o => texWide(toDollar(o.text)) <= 6);
+    return `<div class="p-opts" style="margin-top:7px;display:flex;${inline ? 'flex-wrap:wrap;gap:4px 26px' : 'flex-direction:column;gap:3px'}">${
+      n.options.map(o => `<div style="display:flex;gap:6px"><span style="flex:0 0 auto;font-weight:800">(${o.label})</span><span>${br(o.text)}</span></div>`).join('')}</div>`;
+  }
+
+  function webParts(sec, tag) {
+    const w = webOf(sec, tag);
+    if (!w) return null;
+    const { item, set } = w, out = [];
+
+    const nodes = item.parts ? (item.steps ? [{ shared: true, steps: item.steps }] : []).concat(item.parts) : [item];
+    const len = (n) => n.steps.filter(s => s.kind !== 'break').length;
+    const total = nodes.reduce((a, n) => a + len(n), 0);
+    const fillAt = item.answer_table ? (item.parts ? nodes.findIndex(n => FILL.test(n.stem || '')) : 0) : -1;
+    let before = 0;
+    nodes.forEach((node, ni) => {
+      const L = len(node), chunks = [[]];
+      node.steps.forEach(s => { if (s.kind === 'break') chunks.push([]); else chunks[chunks.length - 1].push(s); });
+      const segs = [];
+      chunks.filter(c => c.length).forEach(c => {
+        const last = segs[segs.length - 1];
+        if (last && (L <= 7 || last.length + c.length <= 7)) last.push(...c); else segs.push(c.slice());
+      });
+      let from = 0;
+      segs.forEach((lines, si) => {
+        const end = si === segs.length - 1;
+        out.push({ web: { set, item, node: item.parts && !node.shared ? node : null, own: node, sub: !!item.parts, before, total, L, from, end,
+                          fills: end && (ni === fillAt || (!!item.parts && !!node.answer_table)), filled: fillAt >= 0 && ni > fillAt },
+                   lines, ans: end ? node.answer || '' : '' });
+        from += lines.length;
+      });
+      before += L;
+    });
+    return w.part ? out.filter(p => p.web.own === w.part) : out;
+  }
+
+  function webFigs(x, n, answered) {
+    const sols = (x.own.solution_figures || []).filter(f => f.from_line == null ? answered : n >= f.from_line);
+    const stepOf = (f, cnt, all) => { let k = 0; for (let j = 1; j <= f.steps; j++) if (all ? cnt >= all - Math.floor((f.steps - j) * all / f.steps) : answered) k = j; return k; };
+    const top = x.sub ? (x.item.figures || []).map(f => [f, stepOf(f, x.before + n, x.total)]) : [];
+    if (sols.length) {
+      const at = (f) => f.from_line == null ? Infinity : f.from_line, late = Math.max(...sols.map(at));
+      return sols.filter(f => at(f) === late).map(f => [f, f.from_line == null ? f.steps : f.step_lines.filter(l => l <= n).length]);
+    }
+    return top.concat((x.own.figures || []).map(f => [f, stepOf(f, n, x.L)]));
+  }
+
+  function webSvg(x, [f, k]) {
+    const box = document.createElement('div');
+    box.innerHTML = x.set.figs[f.file];
+    box.querySelectorAll('[data-step],[data-until]').forEach(g => {
+      const s = g.getAttribute('data-step'), u = g.getAttribute('data-until');
+      if ((s && +s > k) || (u && +u <= k)) g.setAttribute('display', 'none'); else g.removeAttribute('display');
+    });
+    const svg = box.firstElementChild;
+    svg.removeAttribute('width'); svg.removeAttribute('height');
+    svg.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;max-height:none';
+    return `<div style="position:relative;flex:${f.width} 1 0;min-width:0;height:100%">${box.innerHTML}</div>`;
+  }
+
+  function webCard(x) {
+    const figs = (x.sub ? x.item.figures || [] : []).concat(x.own.figures || [], x.own.solution_figures || []);
+    const f = figs[0], ratio = f ? f.width / f.height : 1, said = [x.item.context, x.item.stem, x.own.stem].join('');
+    const below = !!f && (ratio > 2 || /下圖/.test(said));
+
+    const swap = ratio > 2 && figs.some(g => g.width / g.height <= 2);
+
+    const legend = !!f && [...x.set.figs[f.file].matchAll(/<text x="([\d.]+)[^"]*" y="([\d.]+)[^>]*>[一-龥]/g)].some(m => +m[2] < 32 && +m[1] > f.width * 0.55);
+    const pad = legend ? 48 : 26;
+    const fig = !f ? '' : `<div class="q-fig" style="${swap ? 'margin-top:8px;width:100%;height:var(--pf-h,230px)' : below
+      ? `margin-top:8px;width:100%;aspect-ratio:${f.width}/${f.height};max-height:var(--pf-h,${ratio > 2 ? 300 : 230}px)`
+      // 上面留一條給「只看圖」鈕，才不會蓋到折線最右上那一點的數字
+      : `flex:0 0 42%;max-width:42%;height:calc(var(--pf-h,220px) + ${pad}px);padding-top:${pad}px;box-sizing:border-box`};display:flex;gap:12px"></div>`;
+    const n = x.node, top = [x.item.context, x.item.stem].filter(Boolean).map(br).join('<br>'), table = webTable(x.item, x.filled);
+
+    const late = !top && n && /下表/.test(n.stem || '');
+    return `<div style="display:${below ? 'block' : 'flex'};gap:12px;align-items:flex-start;padding:10px 14px">
+          <div class="p-qtext" style="flex:1 1 0;min-width:0;font-size:18px;color:${INK};line-height:1.5">${top ? `<div>${top}</div>` : ''}${late ? '' : table}${webOptions(x.item)}${
+            n ? `<div style="margin-top:7px">${n.lead ? br(n.lead) + '<br>' : ''}${n.label} ${br(n.stem)}</div>${late ? table : ''}${webTable(n, false)}${webOptions(n)}` : ''}</div>
+          ${fig}
+        </div>`;
+  }
+
   function merged(sec, tag) {
+    const w = webOf(sec, tag);
+    if (w) return webMerged(w);
     const all = S(sec);
     if (SUBRE.test(tag) && all[tag]) {
       const d = all[tag];
@@ -214,7 +381,7 @@ window.PRACTICE = (function () {
         `</div>`;
       h.querySelectorAll('.q-row').forEach(r => {
         const tag = r.dataset.tag;
-        if (!S(sec)[tag]) { r.style.cursor = ''; r.querySelector('span:last-child').remove(); return; }
+        if (!S(sec)[tag] && !webOf(sec, tag)) { r.style.cursor = ''; r.querySelector('span:last-child').remove(); return; }
         r.onmouseenter = () => { r.style.background = T.hover; };
         r.onmouseleave = () => { r.style.background = ''; };
         r.onclick = () => detail(h, sec, tag, render, opt);
@@ -530,7 +697,7 @@ window.PRACTICE = (function () {
                             stepWord: va ? '下一步' : '下一回合', cols: 2, rows: 1, groups });
   }
   function ldRowButton(r, sec, tag) {
-    if (typeof document === 'undefined') return;
+    if (typeof document === 'undefined' || webOf(sec, tag)) return;
     const all = S(sec), subs = [];
     for (const no of CIRC) { if (all[tag + ' ' + no]) subs.push(no); else break; }
     if (!subs.length) return;
@@ -548,7 +715,7 @@ window.PRACTICE = (function () {
   }
 
   function quadRowButton(r, sec, tag) {
-    if (typeof document === 'undefined' || r.querySelector('.p-quad')) return;
+    if (typeof document === 'undefined' || r.querySelector('.p-quad') || webOf(sec, tag)) return;
     const all = S(sec), subs = [];
     for (const no of CIRC) { if (all[tag + ' ' + no]) subs.push(no); else break; }
     if (subs.length < 2) return;
@@ -699,30 +866,31 @@ window.PRACTICE = (function () {
   }
 
   function detailSegments(h, sec, tag, back) {
-    const ps = parts(sec, tag);
+    const ps = webParts(sec, tag) || parts(sec, tag);
     if (!ps.length) return false;
     const d0 = merged(sec, tag);
     const col = SRCCOL[d0.src] || C;
     let idx = 0;
 
     const render = () => {
-      const p = ps[idx];
+      const p = ps[idx], x = p.web;
       const svg = figSvg(p);
-      const lines = [...p.steps.map(t => ({ t: tex(t), q: QNUM.test(String(t)) })),
+      const lines = x ? [...p.lines.map(s => ({ t: br(s.text), more: s.kind === 'more' })), ...(p.ans ? [{ t: '答：' + br(p.ans), fin: 1 }] : [])] : [...p.steps.map(t => ({ t: tex(t), q: QNUM.test(String(t)) })),
                      ...(p.table && isFill(p.q) ? [{ t: tblHtml(p.table) }] : []),
                      ...(p.tableSol ? [{ t: tblHtml(p.tableSol) }] : []),
                      ...(svg && p.figSol ? [{ t: solFigHtml(svg) }] : []),
                      ...(p.ans ? [{ t: '答：' + tex(p.ans), fin: 1 }] : [])];
 
-      const n = lines.length + (svg ? 3 : 0);
+      const n = lines.length + (svg || (x && webFigs(x, x.L, true).length) ? 3 : 0);
       const fs = p.tableSol ? 22 : n <= 7 ? 20 : n <= 10 ? 18 : 16;
+
       const gap = p.tableSol ? 10 : n <= 7 ? 26 : n <= 10 ? 18 : 11;
       const more = ps.length > 1;
 
       h.innerHTML = `<div style="width:97%;margin:0 auto;display:flex;flex-direction:column;gap:10px">
       <div style="background:#fff;border:1.5px solid ${T.border};border-radius:14px;overflow:hidden">
         <div style="display:flex;justify-content:space-between;align-items:center;background:${col};padding:5px 13px">
-          <span style="font-size:13.5px;font-weight:900;color:#fff">${d0.src}　${rowLabel(tag, d0)}</span>
+          <span style="font-size:13.5px;font-weight:900;color:#fff">${d0.src}　${rowLabel(tag, d0)}${x && x.node && tag.replace(SUBRE, '') === tag ? ' ' + x.node.label : ''}</span>
           <span style="display:flex;gap:7px;align-items:center">
             ${more ? `<button class="q-prev-part" ${idx ? '' : 'disabled'} style="border:0;background:rgba(255,255,255,${idx ? '.28' : '.10'});color:#fff;font-weight:900;font-size:13px;border-radius:7px;padding:1px 8px;cursor:${idx ? 'pointer' : 'default'};opacity:${idx ? 1 : .5}">‹</button>
             <span style="font-size:12.5px;font-weight:900;color:#fff;opacity:.92">第 ${idx + 1}／${ps.length} 段</span>
@@ -730,16 +898,16 @@ window.PRACTICE = (function () {
             <span style="font-size:13px;font-weight:900;color:#fff;background:rgba(255,255,255,.22);border-radius:8px;padding:1px 9px">${d0.page}</span>
           </span>
         </div>
-        <div style="display:flex;gap:12px;align-items:flex-start;padding:10px 14px">
+        ${x ? webCard(x) : `<div style="display:flex;gap:12px;align-items:flex-start;padding:10px 14px">
           <div class="p-qtext" style="flex:1 1 0;min-width:0;font-size:${p.tableSol ? 20 : 18}px;color:${INK};line-height:1.5">${qHtml(p.q)}
             ${p.table && !isFill(p.q) ? `<div style="margin-top:6px">${tblHtml(p.table)}</div>` : ''}
             ${p.fig && !svg ? `<div style="margin-top:6px;font-size:13px;font-weight:900;color:#8a5a00;background:#fff4d6;border:1px solid #f0dba8;border-radius:8px;padding:4px 10px;display:inline-block">⚠ ocho 沒有這張圖，請看紙本 ${d0.page}</div>` : ''}</div>
           ${svg && !p.figSol ? `<div class="q-fig" style="flex:0 0 40%;max-width:40%;height:var(--pf-h,220px);display:flex;align-items:center;justify-content:center">${svg}</div>` : ''}
-        </div>
+        </div>`}
       </div>
-      <div style="background:#fff;border:1.5px solid ${T.border};border-radius:14px;padding:13px 18px var(--pf-pb,22px);display:flex;flex-direction:column;gap:min(${gap}px,var(--pf-gap,${gap}px));min-height:var(--pf-min,${p.tableSol ? 0 : Math.max(130, lines.length * 52)}px)">
+      <div style="background:#fff;border:1.5px solid ${T.border};border-radius:14px;padding:13px 18px var(--pf-pb,22px);display:flex;flex-direction:column;gap:min(${gap}px,var(--pf-gap,${gap}px));min-height:var(--pf-min,${p.tableSol ? 0 : x && n > 10 ? 130 : Math.max(130, lines.length * 52)}px)">
         ${lines.map((l, i) => `<div class="${l.q ? 'q-ask' : 'q-line'}" data-i="${i}" style="${l.q ? '' : 'visibility:hidden;'}font-size:${l.fin ? fs + 2 : fs}px;
-          font-weight:${l.fin ? 900 : l.q ? 800 : 700};color:${l.fin ? GRN : INK};line-height:1.45${l.q ? '' : ';padding-left:18px'}">${l.t}</div>`).join('')}
+          font-weight:${l.fin ? 900 : l.q ? 800 : 700};color:${l.fin ? GRN : INK};line-height:1.45${l.q ? '' : `;padding-left:${l.more ? 46 : 18}px`}">${l.t}</div>`).join('')}
       </div>
       <div style="display:flex;gap:8px;justify-content:center;align-items:center">
         <button class="q-next" style="border:1.5px solid ${C};background:${C};color:#fff;font-weight:900;font-size:13px;border-radius:999px;padding:5px 20px;cursor:pointer">下一行</button>
@@ -749,7 +917,16 @@ window.PRACTICE = (function () {
 
       const els = [...h.querySelectorAll('.q-line')];
       const next = h.querySelector('.q-next');
-      const st = steps(h, els, next);
+      if (x && x.fills) els.splice(p.lines.length, 0, [...h.querySelectorAll('.p-fill')]);
+
+      const box = h.querySelector('.q-fig');
+      let was = '';
+      const st = steps(h, els, next, x && ((k) => {
+        const figs = webFigs(x, x.from + Math.min(k, p.lines.length), x.end && k >= els.length);
+        const key = figs.map(([f, s]) => f.file + ':' + s).join('|');
+        if (box && key !== was) { was = key; box.innerHTML = figs.map(f => webSvg(x, f)).join(''); }
+        if (x.fills) document.querySelectorAll('#bdLayer .bd-q .p-fill').forEach(e => { e.style.visibility = k > p.lines.length ? 'visible' : 'hidden'; });
+      }));
       next.onclick = st.next;
       h.querySelector('.q-all').onclick = st.all;
       h.querySelector('.q-back').onclick = back;
@@ -758,7 +935,7 @@ window.PRACTICE = (function () {
       if (prevB && idx > 0) prevB.onclick = () => go(idx - 1);
       if (nextB && idx < ps.length - 1) nextB.onclick = () => go(idx + 1);
       MJx(h);
-      fit(h);
+      fit(h, 0, !!x);
     };
 
     render();
@@ -808,10 +985,11 @@ window.PRACTICE = (function () {
     return true;
   }
 
-  function steps(h, els, next) {
+  function steps(h, els, next, after) {
     let shown = 0;
     const paint = () => {
-      els.forEach((e, i) => { e.style.visibility = i < shown ? 'visible' : 'hidden'; });
+      els.forEach((e, i) => [].concat(e).forEach(o => { o.style.visibility = i < shown ? 'visible' : 'hidden'; }));
+      if (after) after(shown);
       const done = shown >= els.length;
       next.disabled = done; next.style.opacity = done ? '.4' : ''; next.style.cursor = done ? 'default' : 'pointer';
     };
@@ -822,10 +1000,11 @@ window.PRACTICE = (function () {
       all: () => { shown = els.length; paint(); },
     };
     h.__steps = st;
+    if (after) after(0);
     return st;
   }
 
-  const PF = ['--pf-side', '--pf-w', '--pf-pr', '--pf-h', '--pf-gap', '--pf-pb', '--pf-min'];
+  const PF = ['--pf-side', '--pf-w', '--pf-pr', '--pf-h', '--pf-gap', '--pf-pb', '--pf-min', '--pf-s', '--pf-mb'];
   const BASE_FLOOR = CFG.fitFloor;
   const TIGHT = [[220], [200], [180], [160], [160, 18], [160, 14], [140, 14], [140, 10], [120, 10], [100, 8]];
   function tighten(h, st) {
@@ -865,7 +1044,7 @@ window.PRACTICE = (function () {
     });
   }
 
-  function fit(h, floor) {
+  function fit(h, floor, grow) {
     if (typeof window === 'undefined' || typeof setTimeout !== 'function') return;
     const go = () => {
       const st = h.firstElementChild;
@@ -877,7 +1056,15 @@ window.PRACTICE = (function () {
       const pad = (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0);
       const need = st.scrollHeight, have = h.clientHeight - pad;
       if (have > 0 && need > have) st.style.zoom = Math.max(floor || CFG.fitFloor, (have / need) * 0.985).toFixed(3);
+      if (grow) {
+        for (let z = parseFloat(st.style.zoom) || 1, was; z < 1;) {
+          was = st.style.zoom; z = Math.min(1, z + 0.01); st.style.zoom = z.toFixed(3);
+          if (h.scrollHeight > h.clientHeight || st.getBoundingClientRect().height > roomOf(h)) { st.style.zoom = was; break; }
+        }
+        CFG.fitFloor = Math.max(CFG.fitFloor, parseFloat(st.style.zoom) || 1);
+      }
       if (window.dispatchEvent) window.dispatchEvent(new Event('resize'));
+      if (window.QUESTIONS && h.querySelector('.q-line')) watchFit(h, st);
     };
     if (window.MathJax && window.MathJax.typesetPromise) window.MathJax.typesetPromise([h]).then(go).catch(go);
     else setTimeout(go, 60);

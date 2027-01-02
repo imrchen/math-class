@@ -2,6 +2,9 @@ window.DECK = window.DECK || [];
 (function () {
   const C = '#be123c';
 
+  const webNo = (items) => typeof window === 'undefined' || !window.QUESTIONS ? items
+    : items.map(([no, tag]) => [(no === '1' ? '1 ②' : no).replace(/[①-⑫]/, ch => String.fromCharCode(ch.charCodeAt(0) - 0x2460 + 0x2474)), tag]);
+
   const RED = '#be123c', GRN = '#065f46', BLU = '#1e40af', VIO = '#6d28d9', AMB = '#92400e';
   const INK = '#0b1220', GREY = '#475569', LINE = '#94a3b8', XO_BAD = '#e0849b', XO_GOOD = '#5fb28e';
 
@@ -201,8 +204,8 @@ window.DECK = window.DECK || [];
             h.innerHTML = '<div>對答案（需 practice.js）</div>'; return;
           }
           PRACTICE.answerKey(h, '5-1', [
-            { label: '基礎 1、2（印 65、66）', cols: 3, items: [['1', '基礎1 ②'], ['2 ②', '基礎2 ②'], ['2 ③', '基礎2 ③']] },
-            { label: '基礎 4（印 67）', cols: 3, items: [['4 ①', '基礎4 ①'], ['4 ②', '基礎4 ②'], ['4 ③', '基礎4 ③']] }
+            { label: '基礎 1、2（印 65、66）', cols: 3, items: webNo([['1', '基礎1 ②'], ['2 ②', '基礎2 ②'], ['2 ③', '基礎2 ③']]) },
+            { label: '基礎 4（印 67）', cols: 3, items: webNo([['4 ①', '基礎4 ①'], ['4 ②', '基礎4 ②'], ['4 ③', '基礎4 ③']]) }
           ]);
         },
         caption: '先改完，再看詳解。'
@@ -220,8 +223,8 @@ window.DECK = window.DECK || [];
             h.innerHTML = '<div>對答案（需 practice.js）</div>'; return;
           }
           PRACTICE.answerKey(h, '5-1', [
-            { label: '基礎 5、6（印 68）', cols: 3, items: [['5 ①', '基礎5 ①'], ['5 ②', '基礎5 ②'], ['5 ③', '基礎5 ③'], ['6 ①', '基礎6 ①'], ['6 ②', '基礎6 ②']] },
-            { label: '精熟（印 69）', cols: 3, items: [['精 ①', '精熟1 ①'], ['精 ②', '精熟1 ②'], ['精 ③', '精熟1 ③']] }
+            { label: '基礎 5、6（印 68）', cols: 3, items: webNo([['5 ①', '基礎5 ①'], ['5 ②', '基礎5 ②'], ['5 ③', '基礎5 ③'], ['6 ①', '基礎6 ①'], ['6 ②', '基礎6 ②']]) },
+            { label: '精熟（印 69）', cols: 3, items: webNo([['精 ①', '精熟1 ①'], ['精 ②', '精熟1 ②'], ['精 ③', '精熟1 ③']]) }
           ]);
         },
         caption: '先改完，再看詳解。'
